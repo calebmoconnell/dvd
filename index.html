@@ -441,6 +441,20 @@
     let maxRuntime = null;
     // Standalone "Episodes" toggle
     let onlyEpisodes = false;
+    // Maps discovered JSON keys -> URL param aliases (and vice versa)
+    let keyToUrlParam = {};
+    let urlParamToKey = {};
+
+    // Shorthand URL parameter mapping matching ?e=0&g=comedy&l=big&c=U&s=Narnia&p=BBC&r=100
+    const KEY_ALIASES = {
+      genre: 'g',
+      genres: 'g',
+      location: 'l',
+      condition: 'c',
+      series: 's',
+      producer: 'p',
+      producers: 'p'
+    };
 
     mobileFilterToggle.addEventListener('click', () => {
       sidebar.classList.toggle('open');
@@ -559,6 +573,8 @@
     // Build sidebar filter sections dynamically from all JSON keys
     function buildSidebarFilters(items) {
       filterContainer.innerHTML = '';
+      keyToUrlParam = {};
+      urlParamToKey = {};
 
       // Keys excluded from categorical sidebar lists
       const excludedKeys = new Set([
@@ -626,6 +642,13 @@
       // Render categorical checkbox groups (all collapsed by default)
       keyValueCounts.forEach((countsMap, key) => {
         if (countsMap.size === 0) return;
+
+        // Register URL parameter alias for this key
+        const lowerKey = key.toLowerCase();
+        const urlParam = KEY_ALIASES[lowerKey] || lowerKey;
+        keyToUrlParam[key] = urlParam;
+        urlParamToKey[urlParam.toLowerCase()] = key;
+        urlParamToKey[lowerKey] = key;
 
         const details = document.createElement('details');
         details.className = 'filter-group';
@@ -719,6 +742,125 @@
       }
     }
 
+    // Write active filter state into the URL query string (?e=1&g=comedy&l=big&c=U&s=Narnia&p=BBC&r=100)
+    function syncFiltersToUrl() {
+      const params = new URLSearchParams();
+
+      if (onlyEpisodes) {
+        params.set('e', '1');
+      }
+
+      Object.entries(activeFilters).forEach(([key, valuesSet]) => {
+        if (valuesSet && valuesSet.size > 0) {
+          const paramName = keyToUrlParam[key] || key.toLowerCase();
+          params.set(paramName, Array.from(valuesSet).join(','));
+        }
+      });
+
+      if (maxRuntime !== null && !isNaN(maxRuntime)) {
+        params.set('r', String(maxRuntime));
+      }
+
+      const query = searchInput.value.trim();
+      if (query !== '') {
+        params.set('q', query);
+      }
+
+      const paramString = params.toString();
+      // Keep readable commas and spaces/characters while safely encoding &, =, #
+      const formattedQuery = paramString
+        ? '?' + paramString.replace(/%2C/gi, ',')
+        : window.location.pathname;
+
+      if (window.location.search !== (paramString ? '?' + paramString : '')) {
+        window.history.replaceState(null, '', formattedQuery);
+      }
+    }
+
+    // Read filter state from the URL query string and update sidebar UI
+    function loadFiltersFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+
+      // Reset current state first
+      Object.keys(activeFilters).forEach(k => delete activeFilters[k]);
+      maxRuntime = null;
+      onlyEpisodes = false;
+      searchInput.value = '';
+
+      filterContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.checked = false;
+      });
+      const maxEl = document.getElementById('runtime-max');
+      if (maxEl) maxEl.value = '';
+
+      params.forEach((rawValue, rawParam) => {
+        const param = rawParam.toLowerCase();
+        const val = rawValue.trim();
+        if (val === '') return;
+
+        // 1. Episodes toggle (e=1 or e=true)
+        if (param === 'e' || param === 'episodes') {
+          onlyEpisodes = val === '1' || val.toLowerCase() === 'true';
+          const epCheckbox = document.getElementById('has-episodes-checkbox');
+          if (epCheckbox) epCheckbox.checked = onlyEpisodes;
+          return;
+        }
+
+        // 2. Max running time (r=100)
+        if (param === 'r' || param === 'runtime' || param === 'running_time') {
+          const parsed = parseInt(val, 10);
+          if (!isNaN(parsed) && parsed >= 0) {
+            maxRuntime = parsed;
+            if (maxEl) {
+              maxEl.value = parsed;
+              const parentDetails = maxEl.closest('details');
+              if (parentDetails) parentDetails.open = true;
+            }
+          }
+          return;
+        }
+
+        // 3. Search input (q=...)
+        if (param === 'q' || param === 'search') {
+          searchInput.value = val;
+          return;
+        }
+
+        // 4. Categorical sidebar filters (g, l, c, s, p, or full JSON key)
+        const jsonKey = urlParamToKey[param];
+        if (jsonKey) {
+          // Support comma-separated multiple values (e.g. ?g=comedy,drama)
+          const requestedValues = val.split(',').map(v => v.trim()).filter(Boolean);
+          const checkboxes = Array.from(
+            filterContainer.querySelectorAll(`input[type="checkbox"][data-filter-key="${CSS.escape(jsonKey)}"]`)
+          );
+
+          requestedValues.forEach(reqVal => {
+            const lowerReq = reqVal.toLowerCase();
+            // Match exact value (case-insensitive) or formatted condition label (e.g., "good" -> "G")
+            const matchingCheckbox = checkboxes.find(cb => {
+              const cbValLower = cb.value.toLowerCase();
+              const labelLower = jsonKey.toLowerCase() === 'condition'
+                ? formatConditionLabel(cb.value).toLowerCase()
+                : cbValLower;
+              return cbValLower === lowerReq || labelLower === lowerReq;
+            });
+
+            if (matchingCheckbox) {
+              matchingCheckbox.checked = true;
+              if (!activeFilters[jsonKey]) {
+                activeFilters[jsonKey] = new Set();
+              }
+              activeFilters[jsonKey].add(matchingCheckbox.value);
+
+              const parentDetails = matchingCheckbox.closest('details');
+              if (parentDetails) parentDetails.open = true;
+            }
+          });
+        }
+      });
+    }
+
     function hasAnyActiveFilter() {
       const hasSearch = searchInput.value.trim() !== '';
       const hasCheckboxes = Object.keys(activeFilters).length > 0;
@@ -741,11 +883,15 @@
       applyFilters();
     });
 
-    function applyFilters() {
+    function applyFilters(updateUrl = true) {
       const query = searchInput.value.trim().toLowerCase();
       const filterKeys = Object.keys(activeFilters);
 
       clearFiltersBtn.disabled = !hasAnyActiveFilter();
+
+      if (updateUrl) {
+        syncFiltersToUrl();
+      }
 
       const filtered = allItems.filter(item => {
         // 1. Search query match
@@ -955,7 +1101,14 @@
       });
     }
 
-    searchInput.addEventListener('input', applyFilters);
+    searchInput.addEventListener('input', () => applyFilters(true));
+
+    window.addEventListener('popstate', () => {
+      if (allItems.length > 0) {
+        loadFiltersFromUrl();
+        applyFilters(false);
+      }
+    });
 
     fetch(jsonUrl)
       .then(response => {
@@ -989,7 +1142,8 @@
 
         if (allItems.length > 0) {
           buildSidebarFilters(allItems);
-          renderGrid(allItems);
+          loadFiltersFromUrl();
+          applyFilters(false);
         } else {
           status.textContent = 'JSON loaded, but no "image" fields were found. Check the browser console (F12) to see the JSON structure.';
           console.log('Loaded JSON data:', data);
