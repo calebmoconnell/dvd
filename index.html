@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>DVD Image Grid</title>
+  <title>DVD Library</title>
   <style>
     * {
       box-sizing: border-box;
@@ -883,7 +883,7 @@
       }
 
       const paramString = params.toString();
-      // Keep readable commas while safely encoding &, =, #
+      // Keep readable commas while safely encoding &, =, #; strip '?' completely when empty
       const formattedQuery = paramString
         ? '?' + paramString.replace(/%2C/gi, ',')
         : window.location.pathname;
@@ -1028,7 +1028,8 @@
       const hasSearch = searchInput.value.trim() !== '';
       const hasCheckboxes = Object.keys(activeFilters).length > 0;
       const hasMaxRuntime = maxRuntime !== null && !isNaN(maxRuntime);
-      return hasSearch || hasCheckboxes || hasMaxRuntime || onlyEpisodes;
+      const hasCustomSort = currentSort !== 'az';
+      return hasSearch || hasCheckboxes || hasMaxRuntime || onlyEpisodes || hasCustomSort;
     }
 
     clearFiltersBtn.addEventListener('click', () => {
@@ -1036,6 +1037,8 @@
       Object.keys(activeFilters).forEach(k => delete activeFilters[k]);
       maxRuntime = null;
       onlyEpisodes = false;
+      currentSort = 'az';
+      sortSelect.value = 'az';
 
       filterContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => {
         cb.checked = false;
@@ -1043,7 +1046,9 @@
       const maxEl = document.getElementById('runtime-max');
       if (maxEl) maxEl.value = '';
 
-      applyFilters();
+      applyFilters(true);
+      // Ensure everything from '?' onwards is completely removed from the URL
+      window.history.replaceState(null, '', window.location.pathname);
     });
 
     function applyFilters(updateUrl = true) {
