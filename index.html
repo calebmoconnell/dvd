@@ -1257,7 +1257,7 @@
         // 5. Categorical sidebar filters (g, l, c, s, p, or full JSON key)
         const jsonKey = urlParamToKey[param];
         if (jsonKey) {
-          // Support comma-separated multiple values (e.g. ?g=comedy,drama)
+          // Support comma-separated multiple values (e.g. ?g=comedy,detective)
           const requestedValues = val.split(',').map(v => v.trim()).filter(Boolean);
           const checkboxes = Array.from(
             filterContainer.querySelectorAll(`input[type="checkbox"][data-filter-key="${CSS.escape(jsonKey)}"]`)
@@ -1364,11 +1364,11 @@
           return false;
         }
 
-        // 3. Categorical sidebar filters (AND across variables, OR within a variable)
+        // 3. Categorical sidebar filters (AND across variables, AND within a variable)
         for (const key of filterKeys) {
           const selectedSet = activeFilters[key];
-          const itemVals = getItemValuesForKey(item, key);
-          const matchesField = itemVals.some(v => selectedSet.has(v));
+          const itemVals = new Set(getItemValuesForKey(item, key));
+          const matchesField = Array.from(selectedSet).every(selectedVal => itemVals.has(selectedVal));
           if (!matchesField) {
             return false;
           }
