@@ -15,7 +15,66 @@
       color: #222;
     }
 
-    /* Layout Wrapper */
+    /* Genre Landing View */
+    .genre-landing {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 32px 20px;
+    }
+    .genre-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+      gap: 20px;
+    }
+    .genre-card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      height: 280px;
+      border-radius: 8px;
+      overflow: hidden;
+      background-color: #2b2b2b;
+      background-size: cover;
+      background-position: center;
+      text-decoration: none;
+      color: #fff;
+      padding: 20px;
+      box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .genre-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 10px 22px rgba(0, 0, 0, 0.28);
+    }
+    .genre-card::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        to top,
+        rgba(0, 0, 0, 0.88) 0%,
+        rgba(0, 0, 0, 0.4) 55%,
+        rgba(0, 0, 0, 0.15) 100%
+      );
+      z-index: 1;
+    }
+    .genre-card-content {
+      position: relative;
+      z-index: 2;
+    }
+    .genre-card-title {
+      font-size: 20px;
+      font-weight: 700;
+      margin: 0 0 4px;
+      text-shadow: 0 1px 4px rgba(0, 0, 0, 0.6);
+    }
+    .genre-card-count {
+      font-size: 13px;
+      color: rgba(255, 255, 255, 0.85);
+    }
+
+    /* Layout Wrapper (Filter View) */
     .app-layout {
       display: flex;
       min-height: 100vh;
@@ -182,8 +241,8 @@
       align-items: center;
       flex-wrap: wrap;
     }
+    .back-genres-btn,
     .mobile-filter-toggle {
-      display: none;
       padding: 10px 12px;
       font-size: 14px;
       background: #fff;
@@ -191,6 +250,17 @@
       border-radius: 6px;
       cursor: pointer;
       white-space: nowrap;
+      color: #222;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      transition: background-color 0.15s ease, border-color 0.15s ease;
+    }
+    .back-genres-btn:hover,
+    .mobile-filter-toggle:hover {
+      background: #f9f9f9;
+      border-color: #999;
+    }
+    .mobile-filter-toggle {
+      display: none;
     }
     .search-container {
       flex: 1 1 220px;
@@ -389,6 +459,14 @@
     }
 
     @media (max-width: 520px) {
+      .genre-grid {
+        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        gap: 12px;
+      }
+      .genre-card {
+        height: 210px;
+        padding: 14px;
+      }
       .modal-image {
         flex: 1 1 100%;
         max-width: 160px;
@@ -399,7 +477,15 @@
 </head>
 <body>
 
-  <div class="app-layout">
+  <!-- Default Genre Selection Screen -->
+  <section id="genre-landing" class="genre-landing">
+    <div id="genre-grid" class="genre-grid">
+      <div style="color:#666;">Loading genres...</div>
+    </div>
+  </section>
+
+  <!-- Filter & Grid View -->
+  <div class="app-layout" id="app-layout" style="display: none;">
     <!-- Left Filter Sidebar -->
     <aside class="sidebar" id="sidebar" aria-label="Filter DVDs">
       <div class="sidebar-header">
@@ -414,6 +500,7 @@
     <!-- Main Grid Area -->
     <main class="main-content">
       <div class="top-bar">
+        <button type="button" class="back-genres-btn" id="back-genres-btn" title="Back to genre overview">&larr; Genres</button>
         <button type="button" class="mobile-filter-toggle" id="mobile-filter-toggle">Filters</button>
         <div class="search-container">
           <input type="search" id="search-input" placeholder="Search for a DVD" aria-label="Search for a DVD">
@@ -454,6 +541,11 @@
     const jsonUrl = 'https://calebmoconnell.github.io/dvd/data.json';
     const baseUrl = 'https://calebmoconnell.github.io/dvd/';
 
+    const genreLanding = document.getElementById('genre-landing');
+    const genreGrid = document.getElementById('genre-grid');
+    const appLayout = document.getElementById('app-layout');
+    const backGenresBtn = document.getElementById('back-genres-btn');
+
     const searchInput = document.getElementById('search-input');
     const sortSelect = document.getElementById('sort-select');
     const grid = document.getElementById('image-grid');
@@ -479,6 +571,8 @@
     let maxRuntime = null;
     // Standalone "Episodes" toggle
     let onlyEpisodes = false;
+    // Flag indicating user is in the filter view even if no specific filters are active (?all=1)
+    let isAllView = false;
     // Current sort mode ('az', 'za', 'rt_asc', 'rt_desc', 'series_position')
     let currentSort = 'az';
     // Maps discovered JSON keys -> URL param aliases (and vice versa)
@@ -497,6 +591,12 @@
       producer: 'p',
       producers: 'p'
     };
+
+    function resolveImageUrl(imgPath) {
+      return imgPath.startsWith('http')
+        ? imgPath
+        : baseUrl + imgPath.replace(/^\.?\//, '');
+    }
 
     mobileFilterToggle.addEventListener('click', () => {
       sidebar.classList.toggle('open');
@@ -682,6 +782,124 @@
       return values;
     }
 
+    // Build the default genre selection screen with random cover backgrounds + "All" card
+    function buildGenreLanding(items) {
+      genreGrid.innerHTML = '';
+
+      const genreKey = urlParamToKey['g'] || 'genre';
+      const genreItemsMap = new Map();
+
+      items.forEach(item => {
+        const genres = getItemValuesForKey(item, genreKey);
+        genres.forEach(g => {
+          if (!genreItemsMap.has(g)) {
+            genreItemsMap.set(g, []);
+          }
+          genreItemsMap.get(g).push(item);
+        });
+      });
+
+      const sortedGenres = Array.from(genreItemsMap.keys()).sort((a, b) =>
+        a.localeCompare(b, undefined, { sensitivity: 'base', numeric: true })
+      );
+
+      // Build cards: "All" first, followed by each genre
+      const cards = [
+        { label: 'All', paramKey: 'all', paramVal: '1', pool: items }
+      ];
+
+      sortedGenres.forEach(genreName => {
+        cards.push({
+          label: genreName,
+          paramKey: 'g',
+          paramVal: genreName,
+          pool: genreItemsMap.get(genreName)
+        });
+      });
+
+      cards.forEach(({ label, paramKey, paramVal, pool }) => {
+        const card = document.createElement('a');
+        card.className = 'genre-card';
+
+        const params = new URLSearchParams();
+        params.set(paramKey, paramVal);
+        card.href = '?' + params.toString().replace(/%2C/gi, ',');
+
+        // Pick a random item from this genre's pool for the background image
+        if (pool && pool.length > 0) {
+          const randomItem = pool[Math.floor(Math.random() * pool.length)];
+          const bgUrl = resolveImageUrl(randomItem.image);
+          card.style.backgroundImage = `url("${bgUrl.replace(/"/g, '\\"')}")`;
+        }
+
+        const contentDiv = document.createElement('div');
+        contentDiv.className = 'genre-card-content';
+
+        const titleEl = document.createElement('div');
+        titleEl.className = 'genre-card-title';
+        titleEl.textContent = label;
+
+        const countEl = document.createElement('div');
+        countEl.className = 'genre-card-count';
+        countEl.textContent = `${pool.length} ${pool.length === 1 ? 'title' : 'titles'}`;
+
+        contentDiv.appendChild(titleEl);
+        contentDiv.appendChild(countEl);
+        card.appendChild(contentDiv);
+
+        card.addEventListener('click', (e) => {
+          // Allow middle-click / Ctrl+click / Cmd+click to open in a new tab normally
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+          e.preventDefault();
+          navigateToGenre(paramKey === 'all' ? null : paramVal);
+        });
+
+        genreGrid.appendChild(card);
+      });
+    }
+
+    // Switch between the default genre landing screen and the filter view
+    function updateViewVisibility() {
+      const hasUrlParams = window.location.search.replace(/^\?/, '').trim() !== '';
+      const showFilterView = hasUrlParams || hasAnyActiveFilter();
+
+      if (showFilterView) {
+        genreLanding.style.display = 'none';
+        appLayout.style.display = 'flex';
+      } else {
+        appLayout.style.display = 'none';
+        genreLanding.style.display = 'block';
+      }
+    }
+
+    // Navigate from a genre card into the filter view
+    function navigateToGenre(genreName) {
+      resetFilterState();
+
+      if (genreName) {
+        const genreKey = urlParamToKey['g'] || 'genre';
+        const checkboxes = Array.from(
+          filterContainer.querySelectorAll(`input[type="checkbox"][data-filter-key="${CSS.escape(genreKey)}"]`)
+        );
+        const matchingCheckbox = checkboxes.find(
+          cb => cb.value.toLowerCase() === genreName.toLowerCase()
+        );
+
+        if (matchingCheckbox) {
+          matchingCheckbox.checked = true;
+          activeFilters[genreKey] = new Set([matchingCheckbox.value]);
+          const parentDetails = matchingCheckbox.closest('details');
+          if (parentDetails) parentDetails.open = true;
+        }
+      } else {
+        isAllView = true;
+      }
+
+      applyFilters(true, true);
+      updateViewVisibility();
+      window.scrollTo(0, 0);
+    }
+
     // Build sidebar filter sections dynamically from all JSON keys
     function buildSidebarFilters(items) {
       filterContainer.innerHTML = '';
@@ -717,6 +935,7 @@
       episodesCheckbox.id = 'has-episodes-checkbox';
       episodesCheckbox.addEventListener('change', () => {
         onlyEpisodes = episodesCheckbox.checked;
+        isAllView = true;
         applyFilters();
       });
 
@@ -798,6 +1017,8 @@
                 delete activeFilters[key];
               }
             }
+            // Keep the user in the filter view even if they uncheck all boxes
+            isAllView = true;
             applyFilters();
           });
 
@@ -845,6 +1066,7 @@
 
         maxInput.addEventListener('input', () => {
           maxRuntime = maxInput.value !== '' ? parseInt(maxInput.value, 10) : null;
+          isAllView = true;
           applyFilters();
         });
 
@@ -854,8 +1076,20 @@
       }
     }
 
+    function hasSpecificFilterCriteria() {
+      const hasSearch = searchInput.value.trim() !== '';
+      const hasCheckboxes = Object.keys(activeFilters).length > 0;
+      const hasMaxRuntime = maxRuntime !== null && !isNaN(maxRuntime);
+      const hasCustomSort = currentSort !== 'az';
+      return hasSearch || hasCheckboxes || hasMaxRuntime || onlyEpisodes || hasCustomSort;
+    }
+
+    function hasAnyActiveFilter() {
+      return isAllView || hasSpecificFilterCriteria();
+    }
+
     // Write active filter & sort state into the URL query string
-    function syncFiltersToUrl() {
+    function syncFiltersToUrl(pushHistory = false) {
       const params = new URLSearchParams();
 
       if (onlyEpisodes) {
@@ -882,6 +1116,11 @@
         params.set('sort', currentSort);
       }
 
+      // Preserve ?all=1 when in the filter view with no other active criteria
+      if (isAllView && params.toString() === '') {
+        params.set('all', '1');
+      }
+
       const paramString = params.toString();
       // Keep readable commas while safely encoding &, =, #; strip '?' completely when empty
       const formattedQuery = paramString
@@ -889,18 +1128,19 @@
         : window.location.pathname;
 
       if (window.location.search !== (paramString ? '?' + paramString : '')) {
-        window.history.replaceState(null, '', formattedQuery);
+        if (pushHistory) {
+          window.history.pushState(null, '', formattedQuery);
+        } else {
+          window.history.replaceState(null, '', formattedQuery);
+        }
       }
     }
 
-    // Read filter & sort state from the URL query string and update UI
-    function loadFiltersFromUrl() {
-      const params = new URLSearchParams(window.location.search);
-
-      // Reset current state first
+    function resetFilterState() {
       Object.keys(activeFilters).forEach(k => delete activeFilters[k]);
       maxRuntime = null;
       onlyEpisodes = false;
+      isAllView = false;
       searchInput.value = '';
       currentSort = 'az';
       sortSelect.value = 'az';
@@ -910,10 +1150,24 @@
       });
       const maxEl = document.getElementById('runtime-max');
       if (maxEl) maxEl.value = '';
+    }
+
+    // Read filter & sort state from the URL query string and update UI
+    function loadFiltersFromUrl() {
+      const params = new URLSearchParams(window.location.search);
+
+      resetFilterState();
 
       params.forEach((rawValue, rawParam) => {
         const param = rawParam.toLowerCase();
         const val = rawValue.trim();
+
+        // 0. Explicit "All" view (?all=1 or ?g=all)
+        if (param === 'all' || (param === 'g' && val.toLowerCase() === 'all')) {
+          isAllView = true;
+          return;
+        }
+
         if (val === '') return;
 
         // 1. Episodes toggle (e=1 or e=true)
@@ -927,6 +1181,7 @@
         // 2. Max running time (r=100)
         if (param === 'r' || param === 'runtime' || param === 'running_time') {
           const parsed = parseInt(val, 10);
+          const maxEl = document.getElementById('runtime-max');
           if (!isNaN(parsed) && parsed >= 0) {
             maxRuntime = parsed;
             if (maxEl) {
@@ -991,16 +1246,7 @@
 
     // Navigate to a specific series filter view sorted by series_position
     function filterBySeries(seriesName) {
-      Object.keys(activeFilters).forEach(k => delete activeFilters[k]);
-      maxRuntime = null;
-      onlyEpisodes = false;
-      searchInput.value = '';
-
-      filterContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-        cb.checked = false;
-      });
-      const maxEl = document.getElementById('runtime-max');
-      if (maxEl) maxEl.value = '';
+      resetFilterState();
 
       const seriesKey = urlParamToKey['s'] || 'series';
       const checkboxes = Array.from(
@@ -1021,44 +1267,39 @@
       sortSelect.value = 'series_position';
 
       closeModal();
-      applyFilters(true);
+      applyFilters(true, true);
+      updateViewVisibility();
     }
 
-    function hasAnyActiveFilter() {
-      const hasSearch = searchInput.value.trim() !== '';
-      const hasCheckboxes = Object.keys(activeFilters).length > 0;
-      const hasMaxRuntime = maxRuntime !== null && !isNaN(maxRuntime);
-      const hasCustomSort = currentSort !== 'az';
-      return hasSearch || hasCheckboxes || hasMaxRuntime || onlyEpisodes || hasCustomSort;
+    // Clear all active filters while remaining in the filter view (?all=1)
+    function clearAllFilters() {
+      resetFilterState();
+      isAllView = true;
+      applyFilters(true, false);
+      updateViewVisibility();
     }
 
-    clearFiltersBtn.addEventListener('click', () => {
-      searchInput.value = '';
-      Object.keys(activeFilters).forEach(k => delete activeFilters[k]);
-      maxRuntime = null;
-      onlyEpisodes = false;
-      currentSort = 'az';
-      sortSelect.value = 'az';
+    function returnToGenreLanding() {
+      resetFilterState();
+      // Remove everything from '?' onwards from the URL
+      if (window.location.search !== '') {
+        window.history.pushState(null, '', window.location.pathname);
+      }
+      updateViewVisibility();
+      window.scrollTo(0, 0);
+    }
 
-      filterContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-        cb.checked = false;
-      });
-      const maxEl = document.getElementById('runtime-max');
-      if (maxEl) maxEl.value = '';
+    backGenresBtn.addEventListener('click', returnToGenreLanding);
+    clearFiltersBtn.addEventListener('click', clearAllFilters);
 
-      applyFilters(true);
-      // Ensure everything from '?' onwards is completely removed from the URL
-      window.history.replaceState(null, '', window.location.pathname);
-    });
-
-    function applyFilters(updateUrl = true) {
+    function applyFilters(updateUrl = true, pushHistory = false) {
       const query = searchInput.value.trim().toLowerCase();
       const filterKeys = Object.keys(activeFilters);
 
-      clearFiltersBtn.disabled = !hasAnyActiveFilter();
+      clearFiltersBtn.disabled = !hasSpecificFilterCriteria();
 
       if (updateUrl) {
-        syncFiltersToUrl();
+        syncFiltersToUrl(pushHistory);
       }
 
       const filtered = allItems.filter(item => {
@@ -1277,9 +1518,7 @@
       itemsToRender.forEach(obj => {
         const img = document.createElement('img');
 
-        const resolvedSrc = obj.image.startsWith('http')
-          ? obj.image
-          : baseUrl + obj.image.replace(/^\.?\//, '');
+        const resolvedSrc = resolveImageUrl(obj.image);
 
         img.src = resolvedSrc;
         img.alt = obj.title || obj.name || 'DVD Cover';
@@ -1292,10 +1531,14 @@
       });
     }
 
-    searchInput.addEventListener('input', () => applyFilters(true));
+    searchInput.addEventListener('input', () => {
+      isAllView = true;
+      applyFilters(true);
+    });
 
     sortSelect.addEventListener('change', () => {
       currentSort = sortSelect.value;
+      isAllView = true;
       applyFilters(true);
     });
 
@@ -1303,6 +1546,7 @@
       if (allItems.length > 0) {
         loadFiltersFromUrl();
         applyFilters(false);
+        updateViewVisibility();
       }
     });
 
@@ -1334,15 +1578,17 @@
 
         if (allItems.length > 0) {
           buildSidebarFilters(allItems);
+          buildGenreLanding(allItems);
           loadFiltersFromUrl();
           applyFilters(false);
+          updateViewVisibility();
         } else {
-          status.textContent = 'JSON loaded, but no "image" fields were found. Check the browser console (F12) to see the JSON structure.';
+          genreGrid.innerHTML = '<div>JSON loaded, but no "image" fields were found.</div>';
           console.log('Loaded JSON data:', data);
         }
       })
       .catch(error => {
-        status.textContent = 'Failed to load JSON: ' + error.message;
+        genreGrid.innerHTML = '<div>Failed to load JSON: ' + error.message + '</div>';
         console.error(error);
       });
   </script>
