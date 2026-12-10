@@ -132,6 +132,9 @@
     .standalone-filter {
       border-bottom: 1px solid #eee;
       padding: 8px 0 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
     }
     .standalone-filter label {
       display: flex;
@@ -142,10 +145,18 @@
       color: #333;
       user-select: none;
     }
+    .standalone-filter label.sub-option {
+      font-weight: 400;
+      font-size: 12px;
+      color: #555;
+      gap: 8px;
+      line-height: 1.3;
+    }
     .standalone-filter input[type="checkbox"] {
       margin: 0;
       cursor: pointer;
       accent-color: #333;
+      flex-shrink: 0;
     }
 
     /* Filter Sections */
@@ -511,7 +522,7 @@
             <option value="za">Sort: Alphabetical (Z–A)</option>
             <option value="rt_asc">Sort: Running time (Shortest)</option>
             <option value="rt_desc">Sort: Running time (Longest)</option>
-            <option value="series_position">Sort: Series position</option>
+            <option value="series_position">Sort: Series Order</option>
           </select>
         </div>
       </div>
@@ -571,6 +582,8 @@
     let maxRuntime = null;
     // Standalone "Episodes" toggle
     let onlyEpisodes = false;
+    // Ignore max running time limit for items tagged with "episodes"
+    let ignoreRuntimeForEpisodes = false;
     // Flag indicating user is in the filter view even if no specific filters are active (?all=1)
     let isAllView = false;
     // Current sort mode ('az', 'za', 'rt_asc', 'rt_desc', 'series_position')
@@ -920,7 +933,7 @@
         'seriespositions'
       ]);
 
-      // Standalone "Episodes" tick box
+      // Standalone "Episodes" tick box + "Ignore long running time for DVDs with episodes"
       const episodesRow = document.createElement('div');
       episodesRow.className = 'standalone-filter';
 
@@ -942,6 +955,27 @@
       episodesLabel.appendChild(episodesText);
       episodesLabel.appendChild(episodesCheckbox);
       episodesRow.appendChild(episodesLabel);
+
+      const ignoreRtLabel = document.createElement('label');
+      ignoreRtLabel.htmlFor = 'ignore-episodes-runtime-checkbox';
+      ignoreRtLabel.className = 'sub-option';
+
+      const ignoreRtText = document.createElement('span');
+      ignoreRtText.textContent = 'Ignore long running time for DVDs with episodes';
+
+      const ignoreRtCheckbox = document.createElement('input');
+      ignoreRtCheckbox.type = 'checkbox';
+      ignoreRtCheckbox.id = 'ignore-episodes-runtime-checkbox';
+      ignoreRtCheckbox.addEventListener('change', () => {
+        ignoreRuntimeForEpisodes = ignoreRtCheckbox.checked;
+        isAllView = true;
+        applyFilters();
+      });
+
+      ignoreRtLabel.appendChild(ignoreRtText);
+      ignoreRtLabel.appendChild(ignoreRtCheckbox);
+      episodesRow.appendChild(ignoreRtLabel);
+
       filterContainer.appendChild(episodesRow);
 
       // Discover all keys across all items
@@ -1081,7 +1115,7 @@
       const hasCheckboxes = Object.keys(activeFilters).length > 0;
       const hasMaxRuntime = maxRuntime !== null && !isNaN(maxRuntime);
       const hasCustomSort = currentSort !== 'az';
-      return hasSearch || hasCheckboxes || hasMaxRuntime || onlyEpisodes || hasCustomSort;
+      return hasSearch || hasCheckboxes || hasMaxRuntime || onlyEpisodes || ignoreRuntimeForEpisodes || hasCustomSort;
     }
 
     function hasAnyActiveFilter() {
@@ -1094,6 +1128,10 @@
 
       if (onlyEpisodes) {
         params.set('e', '1');
+      }
+
+      if (ignoreRuntimeForEpisodes) {
+        params.set('ie', '1');
       }
 
       Object.entries(activeFilters).forEach(([key, valuesSet]) => {
@@ -1140,6 +1178,7 @@
       Object.keys(activeFilters).forEach(k => delete activeFilters[k]);
       maxRuntime = null;
       onlyEpisodes = false;
+      ignoreRuntimeForEpisodes = false;
       isAllView = false;
       searchInput.value = '';
       currentSort = 'az';
@@ -1175,6 +1214,14 @@
           onlyEpisodes = val === '1' || val.toLowerCase() === 'true';
           const epCheckbox = document.getElementById('has-episodes-checkbox');
           if (epCheckbox) epCheckbox.checked = onlyEpisodes;
+          return;
+        }
+
+        // 1b. Ignore long running time for episodes toggle (ie=1 or ie=true)
+        if (param === 'ie' || param === 'ignore_episodes_runtime') {
+          ignoreRuntimeForEpisodes = val === '1' || val.toLowerCase() === 'true';
+          const ignoreRtCheckbox = document.getElementById('ignore-episodes-runtime-checkbox');
+          if (ignoreRtCheckbox) ignoreRtCheckbox.checked = ignoreRuntimeForEpisodes;
           return;
         }
 
@@ -1312,8 +1359,10 @@
           }
         }
 
+        const itemHasEpisodes = hasTag(item, 'episodes');
+
         // 2. Standalone "Episodes" filter
-        if (onlyEpisodes && !hasTag(item, 'episodes')) {
+        if (onlyEpisodes && !itemHasEpisodes) {
           return false;
         }
 
@@ -1329,8 +1378,10 @@
 
         // 4. Maximum running time filter
         if (maxRuntime !== null && !isNaN(maxRuntime)) {
-          const mins = getItemRuntimeMinutes(item);
-          if (mins === null || mins > maxRuntime) return false;
+          if (!(ignoreRuntimeForEpisodes && itemHasEpisodes)) {
+            const mins = getItemRuntimeMinutes(item);
+            if (mins === null || mins > maxRuntime) return false;
+          }
         }
 
         return true;
@@ -1412,7 +1463,7 @@
         seriesLink.className = 'series-link';
         seriesLink.href = `?${seriesParams.toString()}`;
         seriesLink.textContent = seriesText;
-        seriesLink.title = `View all "${seriesText}" DVDs sorted by series position`;
+        seriesLink.title = `View all "${seriesText}" DVDs sorted by series order`;
         seriesLink.addEventListener('click', (e) => {
           // Allow middle-click / Ctrl+click / Cmd+click to open in a new tab normally
           if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
