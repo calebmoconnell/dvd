@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>DVD Image Grid</title>
+  <style>
+    body {
+      font-family: sans-serif;
+      margin: 20px;
+      background-color: #f4f4f4;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+      gap: 16px;
+    }
+    .grid img {
+      width: 100%;
+      height: auto;
+      display: block;
+      border-radius: 4px;
+      box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+    }
+  </style>
+</head>
+<body>
+
+  <div id="image-grid" class="grid"></div>
+
+  <script>
+    fetch('https://calebmoconnell.github.io/dvd/data.json')
+      .then(response => response.json())
+      .then(data => {
+        const grid = document.getElementById('image-grid');
+        // Handles both an array of objects or an object containing an array
+        const items = Array.isArray(data) ? data : (data.items || Object.values(data).find(Array.isArray) || []);
+
+        items.forEach(item => {
+          if (item.image) {
+            const img = document.createElement('img');
+            img.src = item.image;
+            img.alt = item.title || 'DVD Cover';
+            img.loading = 'lazy';
+            grid.appendChild(img);
+          }
+        });
+      })
+      .catch(error => console.error('Error loading JSON:', error));
+  </script>
+
+</body>
+</html>
