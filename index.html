@@ -180,6 +180,7 @@
       gap: 10px;
       margin-bottom: 18px;
       align-items: center;
+      flex-wrap: wrap;
     }
     .mobile-filter-toggle {
       display: none;
@@ -192,7 +193,7 @@
       white-space: nowrap;
     }
     .search-container {
-      flex: 1;
+      flex: 1 1 220px;
     }
     #search-input {
       width: 100%;
@@ -206,6 +207,25 @@
       transition: border-color 0.2s ease, box-shadow 0.2s ease;
     }
     #search-input:focus {
+      border-color: #666;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.14);
+    }
+    .sort-container {
+      flex-shrink: 0;
+    }
+    #sort-select {
+      padding: 10px 12px;
+      font-size: 14px;
+      border: 1px solid #ccc;
+      border-radius: 6px;
+      background-color: #fff;
+      color: #222;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.08);
+      outline: none;
+      cursor: pointer;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    #sort-select:focus {
       border-color: #666;
       box-shadow: 0 2px 6px rgba(0,0,0,0.14);
     }
@@ -311,6 +331,14 @@
       line-height: 1.4;
       color: #444;
     }
+    .series-link {
+      color: #1a73e8;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .series-link:hover {
+      text-decoration: underline;
+    }
     .modal-description {
       margin-top: 0;
       margin-bottom: 16px;
@@ -390,6 +418,15 @@
         <div class="search-container">
           <input type="search" id="search-input" placeholder="Search for a DVD" aria-label="Search for a DVD">
         </div>
+        <div class="sort-container">
+          <select id="sort-select" aria-label="Sort DVDs">
+            <option value="az">Sort: Alphabetical (A–Z)</option>
+            <option value="za">Sort: Alphabetical (Z–A)</option>
+            <option value="rt_asc">Sort: Running time (Shortest)</option>
+            <option value="rt_desc">Sort: Running time (Longest)</option>
+            <option value="series_position">Sort: Series position</option>
+          </select>
+        </div>
       </div>
       <div id="status">Loading images...</div>
       <div id="image-grid" class="grid"></div>
@@ -418,6 +455,7 @@
     const baseUrl = 'https://calebmoconnell.github.io/dvd/';
 
     const searchInput = document.getElementById('search-input');
+    const sortSelect = document.getElementById('sort-select');
     const grid = document.getElementById('image-grid');
     const status = document.getElementById('status');
     const filterContainer = document.getElementById('filter-container');
@@ -441,9 +479,13 @@
     let maxRuntime = null;
     // Standalone "Episodes" toggle
     let onlyEpisodes = false;
+    // Current sort mode ('az', 'za', 'rt_asc', 'rt_desc', 'series_position')
+    let currentSort = 'az';
     // Maps discovered JSON keys -> URL param aliases (and vice versa)
     let keyToUrlParam = {};
     let urlParamToKey = {};
+
+    const VALID_SORT_MODES = new Set(['az', 'za', 'rt_asc', 'rt_desc', 'series_position']);
 
     // Shorthand URL parameter mapping matching ?e=0&g=comedy&l=big&c=U&s=Narnia&p=BBC&r=100
     const KEY_ALIASES = {
@@ -505,6 +547,76 @@
       }
 
       return parts.join(' ');
+    }
+
+    function getItemRuntimeMinutes(item) {
+      const rtKey = Object.keys(item).find(k => ['running_time', 'runningtime'].includes(k.toLowerCase()));
+      if (!rtKey) return null;
+      const mins = parseInt(item[rtKey], 10);
+      return (!isNaN(mins) && mins > 0) ? mins : null;
+    }
+
+    function getItemSeriesPosition(item) {
+      const posKey = Object.keys(item).find(k =>
+        ['series_position', 'seriesposition', 'seriespositions'].includes(k.toLowerCase())
+      );
+      if (!posKey || item[posKey] === null || item[posKey] === undefined) return null;
+
+      const raw = Array.isArray(item[posKey]) ? item[posKey][0] : item[posKey];
+      const str = String(raw).trim();
+      if (str === '' || str === '0') return null;
+
+      const num = parseFloat(str);
+      return !isNaN(num) ? num : str;
+    }
+
+    function compareItemsAlphabetically(a, b) {
+      const nameA = String(a.name || a.title || '').trim();
+      const nameB = String(b.name || b.title || '').trim();
+      return nameA.localeCompare(nameB, undefined, { sensitivity: 'base', numeric: true });
+    }
+
+    function sortItems(items) {
+      const sorted = [...items];
+      sorted.sort((a, b) => {
+        if (currentSort === 'za') {
+          return compareItemsAlphabetically(b, a);
+        }
+        if (currentSort === 'rt_asc' || currentSort === 'rt_desc') {
+          const rtA = getItemRuntimeMinutes(a);
+          const rtB = getItemRuntimeMinutes(b);
+
+          // Keep items with missing/zero running time at the end
+          if (rtA === null && rtB === null) return compareItemsAlphabetically(a, b);
+          if (rtA === null) return 1;
+          if (rtB === null) return -1;
+
+          if (rtA !== rtB) {
+            return currentSort === 'rt_asc' ? rtA - rtB : rtB - rtA;
+          }
+          return compareItemsAlphabetically(a, b);
+        }
+        if (currentSort === 'series_position') {
+          const posA = getItemSeriesPosition(a);
+          const posB = getItemSeriesPosition(b);
+
+          // Keep items without a series position at the end
+          if (posA === null && posB === null) return compareItemsAlphabetically(a, b);
+          if (posA === null) return 1;
+          if (posB === null) return -1;
+
+          if (typeof posA === 'number' && typeof posB === 'number') {
+            if (posA !== posB) return posA - posB;
+          } else {
+            const cmp = String(posA).localeCompare(String(posB), undefined, { sensitivity: 'base', numeric: true });
+            if (cmp !== 0) return cmp;
+          }
+          return compareItemsAlphabetically(a, b);
+        }
+        // Default: 'az'
+        return compareItemsAlphabetically(a, b);
+      });
+      return sorted;
     }
 
     function extractFieldText(item, keyNames, prefixRegex) {
@@ -742,7 +854,7 @@
       }
     }
 
-    // Write active filter state into the URL query string (?e=1&g=comedy&l=big&c=U&s=Narnia&p=BBC&r=100)
+    // Write active filter & sort state into the URL query string
     function syncFiltersToUrl() {
       const params = new URLSearchParams();
 
@@ -766,8 +878,12 @@
         params.set('q', query);
       }
 
+      if (currentSort && currentSort !== 'az') {
+        params.set('sort', currentSort);
+      }
+
       const paramString = params.toString();
-      // Keep readable commas and spaces/characters while safely encoding &, =, #
+      // Keep readable commas while safely encoding &, =, #
       const formattedQuery = paramString
         ? '?' + paramString.replace(/%2C/gi, ',')
         : window.location.pathname;
@@ -777,7 +893,7 @@
       }
     }
 
-    // Read filter state from the URL query string and update sidebar UI
+    // Read filter & sort state from the URL query string and update UI
     function loadFiltersFromUrl() {
       const params = new URLSearchParams(window.location.search);
 
@@ -786,6 +902,8 @@
       maxRuntime = null;
       onlyEpisodes = false;
       searchInput.value = '';
+      currentSort = 'az';
+      sortSelect.value = 'az';
 
       filterContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => {
         cb.checked = false;
@@ -826,7 +944,17 @@
           return;
         }
 
-        // 4. Categorical sidebar filters (g, l, c, s, p, or full JSON key)
+        // 4. Sort order (sort=az|za|rt_asc|rt_desc|series_position)
+        if (param === 'sort') {
+          const normalizedSort = val.toLowerCase();
+          if (VALID_SORT_MODES.has(normalizedSort)) {
+            currentSort = normalizedSort;
+            sortSelect.value = normalizedSort;
+          }
+          return;
+        }
+
+        // 5. Categorical sidebar filters (g, l, c, s, p, or full JSON key)
         const jsonKey = urlParamToKey[param];
         if (jsonKey) {
           // Support comma-separated multiple values (e.g. ?g=comedy,drama)
@@ -859,6 +987,41 @@
           });
         }
       });
+    }
+
+    // Navigate to a specific series filter view sorted by series_position
+    function filterBySeries(seriesName) {
+      Object.keys(activeFilters).forEach(k => delete activeFilters[k]);
+      maxRuntime = null;
+      onlyEpisodes = false;
+      searchInput.value = '';
+
+      filterContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+        cb.checked = false;
+      });
+      const maxEl = document.getElementById('runtime-max');
+      if (maxEl) maxEl.value = '';
+
+      const seriesKey = urlParamToKey['s'] || 'series';
+      const checkboxes = Array.from(
+        filterContainer.querySelectorAll(`input[type="checkbox"][data-filter-key="${CSS.escape(seriesKey)}"]`)
+      );
+      const matchingCheckbox = checkboxes.find(
+        cb => cb.value.toLowerCase() === seriesName.toLowerCase()
+      );
+
+      if (matchingCheckbox) {
+        matchingCheckbox.checked = true;
+        activeFilters[seriesKey] = new Set([matchingCheckbox.value]);
+        const parentDetails = matchingCheckbox.closest('details');
+        if (parentDetails) parentDetails.open = true;
+      }
+
+      currentSort = 'series_position';
+      sortSelect.value = 'series_position';
+
+      closeModal();
+      applyFilters(true);
     }
 
     function hasAnyActiveFilter() {
@@ -920,15 +1083,15 @@
 
         // 4. Maximum running time filter
         if (maxRuntime !== null && !isNaN(maxRuntime)) {
-          const rtKey = Object.keys(item).find(k => ['running_time', 'runningtime'].includes(k.toLowerCase()));
-          const mins = rtKey ? parseInt(item[rtKey], 10) : NaN;
-          if (isNaN(mins) || mins > maxRuntime) return false;
+          const mins = getItemRuntimeMinutes(item);
+          if (mins === null || mins > maxRuntime) return false;
         }
 
         return true;
       });
 
-      renderGrid(filtered);
+      const sortedAndFiltered = sortItems(filtered);
+      renderGrid(sortedAndFiltered);
     }
 
     function createDetailRow(key, value, item) {
@@ -989,7 +1152,30 @@
 
       const seriesText = extractFieldText(item, ['series'], /^Series:\s*/i);
       if (seriesText) {
-        modalSeries.innerHTML = `<span class="detail-label">Series:</span> <span>${seriesText}</span>`;
+        modalSeries.innerHTML = '';
+
+        const seriesLabelSpan = document.createElement('span');
+        seriesLabelSpan.className = 'detail-label';
+        seriesLabelSpan.textContent = 'Series: ';
+
+        const seriesParams = new URLSearchParams();
+        seriesParams.set('s', seriesText);
+        seriesParams.set('sort', 'series_position');
+
+        const seriesLink = document.createElement('a');
+        seriesLink.className = 'series-link';
+        seriesLink.href = `?${seriesParams.toString()}`;
+        seriesLink.textContent = seriesText;
+        seriesLink.title = `View all "${seriesText}" DVDs sorted by series position`;
+        seriesLink.addEventListener('click', (e) => {
+          // Allow middle-click / Ctrl+click / Cmd+click to open in a new tab normally
+          if (e.metaKey || e.ctrlKey || e.shiftKey || e.button !== 0) return;
+          e.preventDefault();
+          filterBySeries(seriesText);
+        });
+
+        modalSeries.appendChild(seriesLabelSpan);
+        modalSeries.appendChild(seriesLink);
         modalSeries.style.display = 'block';
       } else {
         modalSeries.innerHTML = '';
@@ -1103,6 +1289,11 @@
 
     searchInput.addEventListener('input', () => applyFilters(true));
 
+    sortSelect.addEventListener('change', () => {
+      currentSort = sortSelect.value;
+      applyFilters(true);
+    });
+
     window.addEventListener('popstate', () => {
       if (allItems.length > 0) {
         loadFiltersFromUrl();
@@ -1132,11 +1323,7 @@
 
         collectItems(data);
 
-        items.sort((a, b) => {
-          const nameA = String(a.name || a.title || '').trim();
-          const nameB = String(b.name || b.title || '').trim();
-          return nameA.localeCompare(nameB, undefined, { sensitivity: 'base', numeric: true });
-        });
+        items.sort(compareItemsAlphabetically);
 
         allItems = items;
 
