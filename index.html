@@ -1432,7 +1432,8 @@
       modalTitle.textContent = item.title || item.name || 'Details';
       modalBody.innerHTML = '';
 
-      const genreText = extractFieldText(item, ['genre', 'genres'], /^Genres?:\s*/i);
+      const rawGenreText = extractFieldText(item, ['genre', 'genres'], /^Genres?:\s*/i);
+      const genreText = rawGenreText ? rawGenreText.split(',')[0].trim() : '';
       const producerText = extractFieldText(item, ['producer', 'producers'], /^Producers?:\s*/i);
       const episodesText = hasTag(item, 'episodes') ? 'Episodes' : '';
       const subtitleParts = [genreText, producerText, episodesText].filter(Boolean);
