@@ -12,11 +12,11 @@
         "good_condition": "U",
         "series": "Chronicles of Narnia (BBC)",
         "series_postion": 1,
-        "tags": "Narnia",
+        "tags": "Narnia,CS Lewis",
         "producer": "BBC",
         "running_time": 165,
-        "image": 0,
-        "description": "Four wartime evacuees—Peter, Susan, Edmund, and Lucy—stumble through an old wardrobe into the magical land of Narnia. Trapped in eternal winter by the evil White Witch, the children must join forces with the noble lion Aslan to fulfill an ancient prophecy and free Narnia forever."
+        "image": "https://m.media-amazon.com/images/I/51jcZL44fgL._AC_UF894,1000_QL80_.jpg",
+        "description": "Step through the wardrobe into the magical land of Narnia! Evacuated from wartime London to a sprawling country estate, four siblings—Peter, Susan, Edmund, and Lucy—discover a secret portal to a winter-bound world ruled by the tyrannical White Witch. With the help of talking beasts and the noble lion Aslan, the children must fulfill an ancient prophecy and battle the forces of evil to restore summer to Narnia in this beloved BBC adaptation of C.S. Lewis's timeless classic."
       },
       "B": {
         "title": "The Mummy",
@@ -29,8 +29,8 @@
         "tags": "Egypt",
         "producer": "Universal",
         "running_time": 120,
-        "image": 0,
-        "description": "Deep in the Egyptian desert, a ragtag team of treasure hunters and an adventurous librarian accidentally awaken Imhotep, a cursed high priest entombed alive for three thousand years. With terrifying ancient plagues unleashed upon the world, only they can stop the undead monster before he regenerates fully."
+        "image": "https://m.media-amazon.com/images/I/81GSKtCEFzL._AC_UF894,1000_QL80_.jpg",
+        "description": "Deep in the Egyptian desert, a team of treasure hunters and an intrepid librarian (Rachel Weisz) accidentally awaken Imhotep, a cursed high priest entombed for three thousand years. With the power of the ten plagues at his command, the undead monster begins to regenerate—and only dashing adventurer Rick O'Connell (Brendan Fraser) stands between a relentless ancient evil and the end of the modern world."
       },
       "C": {
         "title": "The Hardy Bucks Movie",
@@ -43,8 +43,8 @@
         "tags": 0,
         "producer": "Universal",
         "running_time": 86,
-        "image": 0,
-        "description": "Eddie Durkan and the lads from Castletown pack their bags for the road trip of a lifetime to follow the Irish football team at the Euros in Poland. Dodging local gangsters, outrageous mishaps, and their arch-nemesis The Viper, the boys turn a continental adventure into pure chaos."
+        "image": "https://m.media-amazon.com/images/I/91rTnCQhiVL._AC_UF350,350_QL80_.jpg",
+        "description": "Castletown's finest slackers are taking their nonsense on the road! When Ireland's Euro 2012 fever hits peak madness, Eddie Durkan, Buzz, and the rest of the Hardy Bucks pack up a battered campervan and head across Europe to Poland. Dodging angry locals, shady deals, and their own sheer incompetence, the lads embark on an outrageous, alcohol-fueled road trip where nothing goes according to plan."
       },
       "D": {
         "title": "12 Years a Slave",
@@ -57,8 +57,8 @@
         "tags": "America",
         "producer": 0,
         "running_time": 128,
-        "image": 0,
-        "description": "Based on the incredible true story of Solomon Northup, a free Black man from upstate New York who is abducted and sold into slavery in the pre-Civil War American South. Facing unimaginable cruelty and desperate to reunite with his family, Solomon fights to survive and hold onto his dignity."
+        "image": "https://m.media-amazon.com/images/I/71b+zia-nQL._AC_UF894,1000_QL80_.jpg",
+        "description": "Based on an incredible true story of survival and resilience. In pre-Civil War America, Solomon Northup (Chiwetel Ejiofor), a free Black man living in upstate New York, is drugged, kidnapped, and sold into slavery in the Deep South. Stripped of his identity and subjected to unimaginable cruelty under ruthless plantation owner Edwin Epps (Michael Fassbender), Solomon fights not only to stay alive, but to retain his dignity and find a way back to freedom."
       },
       "E": {
         "title": "Jabberwocky",
@@ -68,11 +68,11 @@
         "good_condition": "U",
         "series": 0,
         "series_postion": 0,
-        "tags": "Mediaeval",
+        "tags": "Mediaeval,Michael Palin",
         "producer": "Columbia",
         "running_time": 101,
-        "image": 0,
-        "description": "From the twisted imagination of Monty Python's Terry Gilliam comes a hilariously filthy Dark Ages misadventure. Michael Palin stars as Dennis Cooper, a naive young barrel-maker who travels to the city to seek his fortune, only to be drafted into slaying a monstrous, bloodthirsty beast terrorizing the kingdom."
+        "image": "https://m.media-amazon.com/images/I/81P63bNIGXL._AC_UF894,1000_QL80_.jpg",
+        "description": "Gadzooks! These be terrible times in the kingdom of Bruno the Questionable! At the darkest hour of the Dark Ages, a hideous, bloodthirsty monster known as the Jabberwock is terrorizing the countryside. Enter Dennis Cooper (Michael Palin), a dim-witted apprentice barrel-maker who only wants to win the heart of his village sweetheart, only to find himself accidentally thrust onto a perilous quest to slay the beast in Terry Gilliam's hilariously grimy medieval farce."
       },
       "F": {
         "title": "Keeping Mum",
@@ -82,11 +82,11 @@
         "good_condition": "U",
         "series": 0,
         "series_postion": 0,
-        "tags": "0",
+        "tags": "Maggie Smith,Rowan Atkinson",
         "producer": 0,
         "running_time": 99,
         "image": "https://m.media-amazon.com/images/I/81Whm7XB2cL._AC_UF894,1000_QL80_.jpg",
-        "description": "In the sleepy English village of Little Wallop, a distracted vicar (Rowan Atkinson) is completely oblivious to his neglected wife's affair and his rebellious children's antics. Enter Grace (Maggie Smith), a sweet-natured new housekeeper with a deadly secret and a ruthless approach to solving family problems."
+        "description": "Walter Goodfellow (Rowan Atkinson), the well-meaning vicar of Little Wallop, is so obsessed with writing the perfect sermon that he is completely oblivious to his wife Gloria's (Kristin Scott Thomas) affair with her brash golf instructor (Patrick Swayze) and his children's wild escapades. Praying for salvation, Gloria welcomes Grace (Maggie Smith)—a sweet, grey-haired new housekeeper who has her own unique definition of keeping house, and a darkly lethal way of solving the family's problems."
       },
       "G": {
         "title": "The Eagle has Landed",
@@ -100,7 +100,7 @@
         "producer": "ITV",
         "running_time": 145,
         "image": "https://m.media-amazon.com/images/I/81qMynF8IoL._AC_UF894,1000_QL80_.jpg",
-        "description": "November 1943: A crack squad of German paratroopers disguised as Polish soldiers infiltrates a quiet Norfolk village on a daring mission to kidnap Winston Churchill. Starring Michael Caine, Donald Sutherland, and Robert Duvall in an explosive World War II thriller."
+        "description": "November 1943: a Nazi strike force plots to kidnap Winston Churchill while he rests at a remote Norfolk country house. Masterminded by Colonel Radl (Robert Duvall), the daring operation sends elite German paratroopers led by Colonel Steiner (Michael Caine) and Irish operative Liam Devlin (Donald Sutherland) behind enemy lines disguised as Polish airmen. Everything runs like clockwork—until an unforeseen accident blows their cover in a sleepy English village."
       },
       "H": {
         "title": "Die hard 2",
@@ -114,7 +114,7 @@
         "producer": "Fox",
         "running_time": 118,
         "image": "https://m.media-amazon.com/images/I/51V65BFFY8L._AC_UF894,1000_QL80_.jpg",
-        "description": "John McClane is just trying to pick up his wife at Washington Dulles Airport on Christmas Eve when rogue military mercenaries seize control of the terminal's landing systems. With planes circling low on fuel in a blinding blizzard, it's up to McClane to take down the terrorists single-handedly."
+        "description": "On a snowy Christmas Eve in Washington, D.C., a rogue team of elite military commandos led by a ruthless mercenary (William Sadler) seizes Dulles International Airport to rescue a South American drug lord from extradition. With thousands of holiday travelers trapped in the air and fuel running out, the terrorists have planned for every contingency except one: off-duty NYPD cop John McClane (Bruce Willis), gripped with a deadly sense of déjà vu."
       },
       "I": {
         "title": "Sightseers",
@@ -128,7 +128,7 @@
         "producer": "Studiocanal",
         "running_time": 85,
         "image": "https://m.media-amazon.com/images/I/91oZ76jmaRL._AC_UF894,1000_QL80_.jpg",
-        "description": "Chris wants to show his new girlfriend Tina his world—the Crich Tramway Museum, the Ribblehead Viaduct, and the Keswick Pencil Museum. However, idyllic British caravanning quickly turns into a bloody spree when litterbugs, noisy teenagers, and bad drivers incur the couple's lethal wrath."
+        "description": "Caravan enthusiast Chris (Steve Oram) wants to show his new girlfriend Tina (Alice Lowe) his world on a romantic road trip across the British Isles, taking in the wonders of the Crich Tramway Museum, the Ribblehead Viaduct, and the Keswick Pencil Museum. It doesn't take long for the dream to sour: litterbugs, noisy teenagers, and Tina's meddling mother soon conspire to shatter Chris's holiday—and push the couple onto a pitch-black, blood-soaked spree."
       },
       "J": {
         "title": "Downfall",
@@ -142,7 +142,7 @@
         "producer": 0,
         "running_time": 149,
         "image": "https://m.media-amazon.com/images/I/81TEiQtGx4L._AC_UF894,1000_QL80_.jpg",
-        "description": "Berlin, April 1945. As the Soviet Red Army closes in on the crumbling capital of the Third Reich, Adolf Hitler and his inner circle retreat deep underground into the Führerbunker. Told through the eyes of his personal secretary Traudl Junge, this gripping drama chronicles the final, delirious ten days of the Nazi regime."
+        "description": "Berlin, April 1945. As the Soviet Red Army closes in and reduces the German capital to rubble, Adolf Hitler (Bruno Ganz) retreats into his subterranean bunker with his closest inner circle. Witnessed through the eyes of his young private secretary Traudl Junge, this gripping, Oscar-nominated drama chronicles the final ten days of the Third Reich as delusion, fanaticism, and despair consume the Führer's command."
       },
       "K": {
         "title": "The Name of the Rose",
@@ -152,11 +152,11 @@
         "good_condition": "U",
         "series": 0,
         "series_postion": 0,
-        "tags": "Monastery,Murder",
+        "tags": "Sean Connery,Monastery,Murder",
         "producer": 0,
         "running_time": 126,
         "image": "https://m.media-amazon.com/images/I/51b6ZdqlvAL._AC_UF894,1000_QL80_.jpg",
-        "description": "In 1327, an intellectually brilliant Franciscan friar (Sean Connery) and his young novice arrive at an isolated Benedictine abbey in northern Italy, only to find the monks gripped by fear after a series of bizarre, brutal deaths. Using logic and reason, they must solve the murders before the ruthless Inquisition arrives."
+        "description": "In an isolated 14th-century Benedictine abbey, monks are dying in bizarre, gruesome circumstances that superstitious brothers blame on the Devil and the Book of Revelation. Summoned to investigate, sharp-witted Franciscan friar William of Baskerville (Sean Connery) and his young novice Adso (Christian Slater) follow a trail of forbidden manuscripts and secret passages—racing to unmask a killer before the feared Grand Inquisitor arrives."
       },
       "L": {
         "title": "Solaris",
@@ -166,11 +166,11 @@
         "good_condition": "U",
         "series": 0,
         "series_postion": 0,
-        "tags": "0",
+        "tags": "Geroge Clooney",
         "producer": "Fox",
         "running_time": 94,
         "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcROF9lSuYqtHqonJrqo-fWAJyxxzzgAGmYu48VLkZiCZe2SIWa1rnLWchw&s=10",
-        "description": "Sent to investigate a mysterious psychological crisis aboard a space station orbiting the enigmatic planet Solaris, psychologist Chris Kelvin (George Clooney) encounters the impossible: the physical manifestation of his late wife. Haunted by grief and memory, he is forced to question the nature of love and reality."
+        "description": "Aboard a lonely space station orbiting a mysterious ocean planet, terrified crewmembers are haunted by inexplicable phenomena—including physical manifestations of people from their pasts. When psychologist Chris Kelvin (George Clooney) arrives to investigate and comes face-to-face with his late wife (Natascha McElhone), he confronts an alien intelligence that holds the key to humanity's deepest desires... and darkest regrets."
       },
       "M": {
         "title": "The God Particle",
@@ -184,7 +184,7 @@
         "producer": 0,
         "running_time": 80,
         "image": "https://files.thegoodbook.com/img/1RHNDG1q8gbGup4peSk6p6j8Vw2jpzrXo/w1000h700.8a767277.64779a03.webp",
-        "description": "When a brilliant, skeptical physicist moves into a quiet country parish and unexpectedly falls for the charming local vicar, science and faith collide in hilarious and heartwarming ways. A witty British romantic comedy exploring big questions of the universe and the mysteries of the heart."
+        "description": "A skeptical quantum physicist and a small-town vicar walk into a bar—and spark an unexpected collision of science, faith, and romance. Joining forces to unravel a perplexing local mystery, the unlikely duo discovers that the biggest questions in the universe might just have answers closer to home than either of them ever imagined."
       },
       "N": {
         "title": "Norman Wisdom: Just my Luck",
@@ -198,7 +198,7 @@
         "producer": "ITV",
         "running_time": 82,
         "image": "https://m.media-amazon.com/images/I/71s3gcgx2GL._AC_UF894,1000_QL80_.jpg",
-        "description": "Bumbling jeweller's assistant Norman Hackett risks his last pound on an ambitious six-horse accumulator bet to buy a diamond pendant for the girl of his dreams. As the races unfold, Norman sets off a chain reaction of slapstick disasters trying to ensure his long-shot horses cross the finish line first."
+        "description": "Lovable slapstick legend Norman Wisdom stars as Norman, a shy jeweller's assistant secretly head-over-heels for Anne, the pretty girl who works across the street. Desperate to earn enough money to buy her a necklace and declare his love, Norman places an ambitious six-horse accumulator bet—setting off a chaotic chain of misadventures at the racetrack, on the golf course, and everywhere in between."
       },
       "O": {
         "title": "A Bridge too Far",
@@ -208,11 +208,11 @@
         "good_condition": "U",
         "series": 0,
         "series_postion": 0,
-        "tags": "WW2",
+        "tags": "Operation Market Garden,WW2",
         "producer": "MGM",
         "running_time": 169,
         "image": "https://m.media-amazon.com/images/I/51FXSVFMGGL._AC_UF894,1000_QL80_.jpg",
-        "description": "Featuring an all-star international cast, Richard Attenborough's epic war drama recounts Operation Market Garden—the audacious September 1944 Allied airborne offensive to capture key bridges across occupied Holland and end World War II by Christmas, a bold gamble that ended in heroic tragedy at Arnhem."
+        "description": "September 1944. Flush with success after D-Day, Allied commanders launch Operation Market Garden—an audacious airborne assault to seize key bridges in occupied Holland and end World War II by Christmas. Featuring an all-star cast including Sean Connery, Michael Caine, Gene Hackman, and Anthony Hopkins, Richard Attenborough's monumental war epic recounts how faulty intelligence, fierce German resistance, and bad luck turned a bold gamble into a legendary stand at Arnhem."
       },
       "P": {
         "title": "Marchlands",
@@ -226,7 +226,7 @@
         "producer": "ITV",
         "running_time": 224,
         "image": "https://m.media-amazon.com/images/I/71u01HkHX4L._AC_UF894,1000_QL80_.jpg",
-        "description": "Three different families living in the same Yorkshire house across three decades—1968, 1987, and 2010—are mysteriously linked by the spirit of a young girl who drowned under unexplained circumstances. As long-buried secrets rise to the surface, each generation edges closer to uncovering the truth."
+        "description": "One house. Three eras. A secret that refuses to stay buried. Gripping and atmospheric, Marchlands weaves together the lives of three different families living under the same roof in 1968, 1987, and 2010—all haunted by the restless spirit of eight-year-old Alice, who drowned under mysterious circumstances in 1967 and will not rest until the truth is uncovered."
       },
       "Q": {
         "title": "True Detective",
@@ -236,11 +236,11 @@
         "good_condition": "U",
         "series": 0,
         "series_postion": 0,
-        "tags": "Episodes",
+        "tags": "Woody Harrelson,Episodes",
         "producer": "HBO",
         "running_time": 439,
         "image": "https://cdn.hmv.com/r/w-640/hmv/files/d9/d91f2f47-4235-4aef-85fc-c5f8c1482b72.jpg",
-        "description": "In 1995, Louisiana State Police detectives Martin Hart (Woody Harrelson) and Rustin Cohle (Matthew McConaughey) investigate a ritualistic murder in the bayou. Seventeen years later, when the case is reopened, the estranged partners must confront the darkness of the killer—and their own haunted pasts."
+        "description": "In 1995, Louisiana State Police detectives Martin Hart (Woody Harrelson) and Rustin Cohle (Matthew McConaughey) are paired to investigate the bizarre, ritualistic murder of a young woman in the haunting bayous of the Deep South. Seventeen years later, when a chillingly similar crime surfaces, the estranged former partners are separately interrogated—unraveling a dark web of corruption, obsession, and personal ruin."
       },
       "R": {
         "title": "The Country House Revealed",
@@ -254,7 +254,7 @@
         "producer": "BBC",
         "running_time": 354,
         "image": "https://m.media-amazon.com/images/I/51e-nZa--9L._AC_UF894,1000_QL80_.jpg",
-        "description": "Architectural historian Dan Cruickshank unlocks the doors to six of Britain's most extraordinary, rarely seen stately homes. Exploring hidden archives, secret passages, and centuries of scandal, this BBC series uncovers the fascinating human stories behind these magnificent estates."
+        "description": "Architectural historian Dan Cruickshank unlocks the closed doors of six of Britain's most extraordinary private stately homes. Granted unprecedented access to hidden rooms, family archives, and eccentric treasures, Cruickshank uncovers the forgotten scandals, visionary builders, and remarkable human stories behind these magnificent estates."
       },
       "S": {
         "title": "The Passenger",
@@ -268,7 +268,7 @@
         "producer": "Sony",
         "running_time": 121,
         "image": "https://m.media-amazon.com/images/I/61m9MyV+WkL._AC_UF894,1000_QL80_.jpg",
-        "description": "Disillusioned television journalist David Locke (Jack Nicholson) is covering a guerrilla war in North Africa when he discovers a fellow hotel guest dead in his room. Seizing a chance to escape his stagnant life, Locke swaps identities with the dead man—unaware he has stepped into the shoes of a wanted arms dealer."
+        "description": "Burned out by his life and career while covering a civil war in North Africa, disillusioned journalist David Locke (Jack Nicholson) swaps identities with a fellow hotel guest who has suddenly died. Using the dead man's appointment book as his itinerary, Locke drifts across Europe with a mysterious young woman (Maria Schneider)—only to discover he has stepped straight into the shoes of a wanted arms dealer."
       },
       "T": {
         "title": "Where Angels Fear to Tread",
@@ -278,11 +278,11 @@
         "good_condition": "U",
         "series": 0,
         "series_postion": 0,
-        "tags": "Edwardian,History",
+        "tags": "E M Forster,Edwardian,History",
         "producer": 0,
         "running_time": 108,
         "image": "https://m.media-amazon.com/images/I/51Y1X1JDGXL._AC_UF894,1000_QL80_.jpg",
-        "description": "Adapted from E.M. Forster's classic novel, a proper Edwardian widow shocks her snobby English in-laws when she impulsively marries a handsome, penniless Italian during a holiday in Tuscany. When tragedy strikes, her rigid British relatives descend on Italy to rescue her infant son from his passionate father."
+        "description": "Recently widowed and eager to escape her oppressive Edwardian in-laws, free-spirited Lilia Herriton (Helen Mirren) travels to Tuscany and impulsively marries a handsome, much younger Italian (Giovanni Guidelli). When tragedy strikes after the birth of their child, her scandalized English relatives descend upon Italy to claim the baby for a 'proper' upbringing—sparking a passionate clash of cultures in this sumptuous adaptation of E.M. Forster's novel."
       }
     },
     "CD": {
