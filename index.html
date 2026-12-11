@@ -1080,11 +1080,12 @@
 
       values = values.filter(v => v !== '' && v !== '0');
 
-      // Include tag-derived genres ("Classics", "Christmas") in the genre filter & landing cards
+      // Include tag-derived genres in the genre filter & landing cards
       if (lowerKey === 'genre' || lowerKey === 'genres') {
         const tagDerivedGenres = [
           { tag: 'classics', label: 'Classics' },
-          { tag: 'christmas', label: 'Christmas' }
+          { tag: 'christmas', label: 'Christmas' },
+          { tag: 'animated', label: 'Animated' }
         ];
 
         tagDerivedGenres.forEach(({ tag, label }) => {
