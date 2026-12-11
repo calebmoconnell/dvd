@@ -81,6 +81,11 @@
       align-items: flex-start;
     }
 
+    /* Mobile Sidebar Backdrop (hidden on desktop) */
+    .sidebar-backdrop {
+      display: none;
+    }
+
     /* Thin Left Sidebar */
     .sidebar {
       width: 230px;
@@ -107,6 +112,14 @@
       font-size: 14px;
       letter-spacing: 0.02em;
       color: #444;
+    }
+    .sidebar-header-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .sidebar-close-btn {
+      display: none;
     }
     .clear-btn {
       background: none;
@@ -305,6 +318,8 @@
       border-color: #666;
       box-shadow: 0 2px 6px rgba(0,0,0,0.14);
     }
+
+    /* Standardized Thumbnail Grid (All Views) */
     .grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
@@ -312,12 +327,13 @@
     }
     .grid img {
       width: 100%;
-      height: auto;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
+      object-position: center;
       display: block;
       border-radius: 4px;
       box-shadow: 0 2px 5px rgba(0,0,0,0.1);
       background: #ddd;
-      min-height: 150px;
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
@@ -382,9 +398,11 @@
     }
     .modal-image img {
       width: 100%;
-      height: auto;
+      aspect-ratio: 2 / 3;
+      object-fit: cover;
       border-radius: 4px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+      display: block;
     }
     .modal-details {
       flex: 1 1 250px;
@@ -443,39 +461,223 @@
       font-style: italic;
     }
 
+    /* =========================================================
+       MOBILE-OPTIMIZED VIEW (<= 768px) — Desktop remains untouched
+       ========================================================= */
     @media (max-width: 768px) {
-      .app-layout {
-        flex-direction: column;
+      .genre-landing {
+        padding: 16px 12px 24px;
       }
-      .sidebar {
-        width: 100%;
-        height: auto;
-        position: static;
-        border-right: none;
-        border-bottom: 1px solid #ddd;
-        display: none;
-      }
-      .sidebar.open {
-        display: block;
-      }
-      .mobile-filter-toggle {
-        display: inline-block;
-      }
-    }
-
-    @media (max-width: 520px) {
       .genre-grid {
-        grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+        grid-template-columns: repeat(2, minmax(0, 1fr));
         gap: 12px;
       }
       .genre-card {
-        height: 210px;
+        height: 190px;
         padding: 14px;
       }
-      .modal-image {
+      .genre-card:hover {
+        transform: none;
+      }
+      .genre-card-title {
+        font-size: 17px;
+      }
+
+      .app-layout {
+        flex-direction: column;
+      }
+
+      /* Slide-over Mobile Filter Drawer */
+      .sidebar-backdrop {
+        display: block;
+        position: fixed;
+        inset: 0;
+        background: rgba(0, 0, 0, 0.45);
+        z-index: 900;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.2s ease;
+      }
+      .sidebar-backdrop.open {
+        opacity: 1;
+        pointer-events: auto;
+      }
+      .sidebar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        bottom: 0;
+        width: min(84vw, 320px);
+        height: 100dvh;
+        z-index: 950;
+        border-right: 1px solid #ddd;
+        padding: 16px 16px 28px;
+        font-size: 15px;
+        transform: translateX(-100%);
+        transition: transform 0.24s ease;
+        box-shadow: 4px 0 20px rgba(0, 0, 0, 0.2);
+      }
+      .sidebar.open {
+        transform: translateX(0);
+      }
+      .sidebar-header {
+        position: sticky;
+        top: -16px;
+        background: #fff;
+        z-index: 2;
+        padding: 12px 0;
+        margin-top: -12px;
+      }
+      .sidebar-header h2 {
+        font-size: 16px;
+      }
+      .clear-btn {
+        font-size: 14px;
+        padding: 6px 8px;
+      }
+      .sidebar-close-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        background: #222;
+        color: #fff;
+        border: none;
+        border-radius: 6px;
+        padding: 6px 12px;
+        font-size: 13px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .standalone-filter {
+        padding: 12px 0;
+      }
+      .standalone-filter input[type="checkbox"],
+      .filter-option input[type="checkbox"] {
+        width: 18px;
+        height: 18px;
+      }
+      .filter-group summary {
+        padding: 8px 0;
+      }
+      .filter-options {
+        gap: 8px;
+        padding-bottom: 4px;
+      }
+      .filter-option {
+        padding: 3px 0;
+        gap: 10px;
+      }
+      .range-inputs input {
+        padding: 9px 10px;
+        font-size: 16px;
+      }
+
+      /* Sticky Mobile Top Bar */
+      .main-content {
+        width: 100%;
+        padding: 0 12px 24px;
+      }
+      .top-bar {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        background: rgba(244, 244, 244, 0.96);
+        backdrop-filter: blur(6px);
+        margin: 0 -12px 14px;
+        padding: 10px 12px;
+        border-bottom: 1px solid #e2e2e2;
+        gap: 8px;
+      }
+      .search-container {
+        order: 1;
         flex: 1 1 100%;
-        max-width: 160px;
-        margin: 0 auto;
+      }
+      #search-input {
+        padding: 9px 12px;
+        font-size: 16px;
+      }
+      .back-genres-btn {
+        order: 2;
+        padding: 8px 10px;
+        font-size: 13px;
+      }
+      .mobile-filter-toggle {
+        order: 3;
+        display: inline-flex;
+        align-items: center;
+        gap: 5px;
+        padding: 8px 11px;
+        font-size: 13px;
+        font-weight: 600;
+      }
+      .mobile-filter-toggle.has-active {
+        background: #222;
+        color: #fff;
+        border-color: #222;
+      }
+      .sort-container {
+        order: 4;
+        flex: 1 1 auto;
+        min-width: 0;
+      }
+      #sort-select {
+        width: 100%;
+        padding: 8px 8px;
+        font-size: 13px;
+        text-overflow: ellipsis;
+      }
+
+      /* Standardized Thumbnail Grid on Mobile */
+      .grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 10px;
+      }
+      .grid img:hover {
+        transform: none;
+        box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+      }
+
+      /* Mobile Bottom-Sheet Modal */
+      .modal-overlay {
+        padding: 0;
+        align-items: flex-end;
+      }
+      .modal-content {
+        max-width: 100%;
+        max-height: 88dvh;
+        border-radius: 16px 16px 0 0;
+        padding: 20px 18px 28px;
+        gap: 16px;
+      }
+      .modal-close {
+        top: 12px;
+        right: 14px;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        background: #f0f0f0;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 24px;
+      }
+      .modal-image {
+        flex: 0 0 115px;
+        max-width: 115px;
+      }
+      .modal-details {
+        flex: 1 1 180px;
+      }
+      .modal-details h2 {
+        font-size: 18px;
+        padding-right: 36px;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
       }
     }
   </style>
@@ -491,11 +693,17 @@
 
   <!-- Filter & Grid View -->
   <div class="app-layout" id="app-layout" style="display: none;">
+    <!-- Mobile Drawer Backdrop -->
+    <div class="sidebar-backdrop" id="sidebar-backdrop"></div>
+
     <!-- Left Filter Sidebar -->
     <aside class="sidebar" id="sidebar" aria-label="Filter DVDs">
       <div class="sidebar-header">
         <h2>Filters</h2>
-        <button type="button" class="clear-btn" id="clear-filters" disabled>Clear all</button>
+        <div class="sidebar-header-actions">
+          <button type="button" class="clear-btn" id="clear-filters" disabled>Clear all</button>
+          <button type="button" class="sidebar-close-btn" id="sidebar-close-btn">Done</button>
+        </div>
       </div>
       <div id="filter-container">
         <div style="color:#777; font-size:12px;">Loading filters...</div>
@@ -558,6 +766,8 @@
     const filterContainer = document.getElementById('filter-container');
     const clearFiltersBtn = document.getElementById('clear-filters');
     const sidebar = document.getElementById('sidebar');
+    const sidebarBackdrop = document.getElementById('sidebar-backdrop');
+    const sidebarCloseBtn = document.getElementById('sidebar-close-btn');
     const mobileFilterToggle = document.getElementById('mobile-filter-toggle');
 
     const modal = document.getElementById('info-modal');
@@ -605,12 +815,35 @@
         : baseUrl + imgPath.replace(/^\.?\//, '');
     }
 
+    function openMobileSidebar() {
+      sidebar.classList.add('open');
+      sidebarBackdrop.classList.add('open');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeMobileSidebar() {
+      sidebar.classList.remove('open');
+      sidebarBackdrop.classList.remove('open');
+      if (!modal.classList.contains('active')) {
+        document.body.style.overflow = '';
+      }
+    }
+
     mobileFilterToggle.addEventListener('click', () => {
-      sidebar.classList.toggle('open');
+      if (sidebar.classList.contains('open')) {
+        closeMobileSidebar();
+      } else {
+        openMobileSidebar();
+      }
     });
+    sidebarBackdrop.addEventListener('click', closeMobileSidebar);
+    sidebarCloseBtn.addEventListener('click', closeMobileSidebar);
 
     function closeModal() {
       modal.classList.remove('active');
+      if (!sidebar.classList.contains('open')) {
+        document.body.style.overflow = '';
+      }
     }
 
     modalClose.addEventListener('click', closeModal);
@@ -618,8 +851,12 @@
       if (e.target === modal) closeModal();
     });
     document.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape' && modal.classList.contains('active')) {
-        closeModal();
+      if (e.key === 'Escape') {
+        if (modal.classList.contains('active')) {
+          closeModal();
+        } else if (sidebar.classList.contains('open')) {
+          closeMobileSidebar();
+        }
       }
     });
 
@@ -945,6 +1182,7 @@
         genreLanding.style.display = 'none';
         appLayout.style.display = 'flex';
       } else {
+        closeMobileSidebar();
         appLayout.style.display = 'none';
         genreLanding.style.display = 'block';
       }
@@ -1193,6 +1431,28 @@
       }
     }
 
+    function getActiveSidebarFilterCount() {
+      let count = 0;
+      Object.values(activeFilters).forEach(set => {
+        count += set.size;
+      });
+      if (onlyEpisodes) count += 1;
+      if (maxRuntime !== null && !isNaN(maxRuntime)) count += 1;
+      if (useEpisodeLength === false) count += 1;
+      return count;
+    }
+
+    function updateMobileFilterBadge() {
+      const count = getActiveSidebarFilterCount();
+      if (count > 0) {
+        mobileFilterToggle.textContent = `Filters (${count})`;
+        mobileFilterToggle.classList.add('has-active');
+      } else {
+        mobileFilterToggle.textContent = 'Filters';
+        mobileFilterToggle.classList.remove('has-active');
+      }
+    }
+
     function hasSpecificFilterCriteria() {
       const hasSearch = searchInput.value.trim() !== '';
       const hasCheckboxes = Object.keys(activeFilters).length > 0;
@@ -1273,6 +1533,7 @@
       });
       const maxEl = document.getElementById('runtime-max');
       if (maxEl) maxEl.value = '';
+      updateMobileFilterBadge();
     }
 
     // Read filter & sort state from the URL query string and update UI
@@ -1428,6 +1689,7 @@
       const filterKeys = Object.keys(activeFilters);
 
       clearFiltersBtn.disabled = !hasSpecificFilterCriteria();
+      updateMobileFilterBadge();
 
       if (updateUrl) {
         syncFiltersToUrl(pushHistory);
@@ -1674,6 +1936,7 @@
       }
 
       modal.classList.add('active');
+      document.body.style.overflow = 'hidden';
     }
 
     function renderGrid(itemsToRender) {
