@@ -337,6 +337,11 @@
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
+    .grid img.cover-unavailable,
+    .modal-image img.cover-unavailable {
+      object-fit: contain;
+      background: #e5e7eb;
+    }
     .grid img:hover {
       transform: scale(1.03);
       box-shadow: 0 6px 14px rgba(0,0,0,0.2);
@@ -753,6 +758,9 @@
   <script>
     const jsonUrl = 'https://calebmoconnell.github.io/dvd/data.json';
     const baseUrl = 'https://calebmoconnell.github.io/dvd/';
+    const coverFallbackSrc = 'data:image/svg+xml,' + encodeURIComponent(
+      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><rect width="400" height="600" fill="#e5e7eb"/><path d="M150 225h100v90H150z" fill="#9ca3af"/><text x="200" y="365" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#4b5563">Cover unavailable</text></svg>'
+    );
 
     const genreLanding = document.getElementById('genre-landing');
     const genreGrid = document.getElementById('genre-grid');
@@ -813,6 +821,12 @@
       return imgPath.startsWith('http')
         ? imgPath
         : baseUrl + imgPath.replace(/^\.?\//, '');
+    }
+
+    function setCoverFallback(img, title) {
+      img.classList.add('cover-unavailable');
+      img.alt = `Cover unavailable: ${title}`;
+      img.src = coverFallbackSrc;
     }
 
     function openMobileSidebar() {
@@ -1798,8 +1812,11 @@
     }
 
     function showDetails(item, resolvedImgSrc) {
+      const title = item.title || item.name || 'DVD Cover';
+      modalImg.classList.remove('cover-unavailable');
+      modalImg.alt = title;
+      modalImg.onerror = () => setCoverFallback(modalImg, title);
       modalImg.src = resolvedImgSrc;
-      modalImg.alt = item.title || item.name || 'DVD Cover';
       modalTitle.textContent = item.title || item.name || 'Details';
       modalBody.innerHTML = '';
 
@@ -1960,6 +1977,7 @@
         img.alt = obj.title || obj.name || 'DVD Cover';
         img.loading = 'lazy';
         img.title = 'Click for details';
+        img.addEventListener('error', () => setCoverFallback(img, img.alt), { once: true });
 
         img.addEventListener('click', () => showDetails(obj, resolvedSrc));
 
