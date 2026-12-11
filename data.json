@@ -1152,6 +1152,8 @@
         "tags": "",
         "producer": "ITV",
         "running_time": 300,
+        "episodes": 6,
+        "episode_runtime": 50,
         "image": "https://m.media-amazon.com/images/I/81a1xmtwJoL._AC_UF894,1000_QL80_.jpg",
         "description": "Comedy icon Rik Mayall showcases his anarchic range in this anthology of darkly comic standalone dramas, starring as an unscrupulous tabloid hack, a paranoid husband, a fading pop star, and an eccentric recluse in six twisted tales of greed, obsession, and British eccentricity."
       },
