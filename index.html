@@ -672,9 +672,12 @@
       const epRtKey = findKey(item, [
         'episode_running_time',
         'episoderunningtime',
+        'episode_runtime',
+        'episoderuntime',
         'episode_length',
         'episodelength',
         'ep_running_time',
+        'ep_runtime',
         'ep_length'
       ]);
       if (epRtKey) {
@@ -710,9 +713,12 @@
       return hasTag(item, 'episodes') || getEpisodeCount(item) !== null || findKey(item, [
         'episode_running_time',
         'episoderunningtime',
+        'episode_runtime',
+        'episoderuntime',
         'episode_length',
         'episodelength',
         'ep_running_time',
+        'ep_runtime',
         'ep_length'
       ]) !== undefined;
     }
@@ -1000,9 +1006,12 @@
         'no_of_episodes',
         'episode_running_time',
         'episoderunningtime',
+        'episode_runtime',
+        'episoderuntime',
         'episode_length',
         'episodelength',
         'ep_running_time',
+        'ep_runtime',
         'ep_length'
       ]);
 
@@ -1488,31 +1497,8 @@
 
       if (lowerKey === 'running_time' || lowerKey === 'runningtime') {
         const fullFormatted = formatRunningTime(value);
-
-        if (isEpisodeItem(item)) {
-          const epMins = getEpisodeRuntimeMinutes(item);
-          const epCount = getEpisodeCount(item);
-          const epFormatted = epMins !== null ? formatRunningTime(epMins) : 'Unknown';
-          const countPart = epCount !== null
-            ? ` (${epCount} ${epCount === 1 ? 'episode' : 'episodes'})`
-            : '';
-
-          const fragment = document.createDocumentFragment();
-
-          const epRow = document.createElement('div');
-          epRow.className = 'detail-row';
-          epRow.innerHTML = `<span class="detail-label">Episode running time:</span> <span>${epFormatted}${countPart}</span>`;
-
-          const fullRow = document.createElement('div');
-          fullRow.className = 'detail-row';
-          fullRow.innerHTML = `<span class="detail-label">Full running time:</span> <span>${fullFormatted}</span>`;
-
-          fragment.appendChild(epRow);
-          fragment.appendChild(fullRow);
-          return fragment;
-        }
-
-        row.innerHTML = `<span class="detail-label">Running time:</span> <span>${fullFormatted}</span>`;
+        const label = isEpisodeItem(item) ? 'Full running time:' : 'Running time:';
+        row.innerHTML = `<span class="detail-label">${label}</span> <span>${fullFormatted}</span>`;
         return row;
       }
 
@@ -1635,9 +1621,12 @@
         'no_of_episodes',
         'episode_running_time',
         'episoderunningtime',
+        'episode_runtime',
+        'episoderuntime',
         'episode_length',
         'episodelength',
         'ep_running_time',
+        'ep_runtime',
         'ep_length'
       ]);
 
