@@ -429,7 +429,6 @@
     .detail-label {
       font-weight: bold;
       color: #111;
-      text-transform: capitalize;
     }
     .condition-unknown {
       color: #777;
@@ -577,8 +576,8 @@
     let maxRuntime = null;
     // Standalone "Episodes" toggle
     let onlyEpisodes = false;
-    // Ignore max running time limit for items tagged with "episodes"
-    let ignoreRuntimeForEpisodes = false;
+    // Use episode length rather than full running time (defaults to true)
+    let useEpisodeLength = true;
     // Flag indicating user is in the filter view even if no specific filters are active (?all=1)
     let isAllView = false;
     // Current sort mode ('az', 'za', 'rt_asc', 'rt_desc', 'series_position')
@@ -625,10 +624,11 @@
     });
 
     function formatKeyLabel(key) {
-      return key
+      const formatted = key
         .replace(/([A-Z])/g, ' $1')
         .replace(/_/g, ' ')
         .trim();
+      return formatted.charAt(0).toUpperCase() + formatted.slice(1);
     }
 
     function formatConditionLabel(val) {
@@ -657,17 +657,76 @@
       return parts.join(' ');
     }
 
-    function getItemRuntimeMinutes(item) {
-      const rtKey = Object.keys(item).find(k => ['running_time', 'runningtime'].includes(k.toLowerCase()));
+    function findKey(item, candidates) {
+      return Object.keys(item).find(k => candidates.includes(k.toLowerCase()));
+    }
+
+    function getFullRuntimeMinutes(item) {
+      const rtKey = findKey(item, ['running_time', 'runningtime']);
       if (!rtKey) return null;
       const mins = parseInt(item[rtKey], 10);
       return (!isNaN(mins) && mins > 0) ? mins : null;
     }
 
+    function getEpisodeRuntimeMinutes(item) {
+      const epRtKey = findKey(item, [
+        'episode_running_time',
+        'episoderunningtime',
+        'episode_length',
+        'episodelength',
+        'ep_running_time',
+        'ep_length'
+      ]);
+      if (epRtKey) {
+        const mins = parseInt(item[epRtKey], 10);
+        if (!isNaN(mins) && mins > 0) return mins;
+      }
+
+      // Fallback: derive per-episode length if full running time and episode count exist
+      const fullMins = getFullRuntimeMinutes(item);
+      const epCount = getEpisodeCount(item);
+      if (fullMins !== null && epCount !== null && epCount > 0) {
+        return Math.round(fullMins / epCount);
+      }
+
+      return null;
+    }
+
+    function getEpisodeCount(item) {
+      const countKey = findKey(item, [
+        'episodes',
+        'episode_count',
+        'episodecount',
+        'number_of_episodes',
+        'num_episodes',
+        'no_of_episodes'
+      ]);
+      if (!countKey || item[countKey] === null || item[countKey] === undefined) return null;
+      const count = parseInt(item[countKey], 10);
+      return (!isNaN(count) && count > 0) ? count : null;
+    }
+
+    function isEpisodeItem(item) {
+      return hasTag(item, 'episodes') || getEpisodeCount(item) !== null || findKey(item, [
+        'episode_running_time',
+        'episoderunningtime',
+        'episode_length',
+        'episodelength',
+        'ep_running_time',
+        'ep_length'
+      ]) !== undefined;
+    }
+
+    function getEffectiveRuntimeMinutes(item) {
+      if (useEpisodeLength && isEpisodeItem(item)) {
+        const epMins = getEpisodeRuntimeMinutes(item);
+        if (epMins !== null) return epMins;
+      }
+      return getFullRuntimeMinutes(item);
+    }
+
     function getItemSeriesPosition(item) {
-      const posKey = Object.keys(item).find(k =>
-        ['series_position', 'seriesposition', 'seriespositions'].includes(k.toLowerCase())
-      );
+      const posKey = findKey(item, ['series_position', 'seriesposition', 'seriespositions']);
       if (!posKey || item[posKey] === null || item[posKey] === undefined) return null;
 
       const raw = Array.isArray(item[posKey]) ? item[posKey][0] : item[posKey];
@@ -691,8 +750,8 @@
           return compareItemsAlphabetically(b, a);
         }
         if (currentSort === 'rt_asc' || currentSort === 'rt_desc') {
-          const rtA = getItemRuntimeMinutes(a);
-          const rtB = getItemRuntimeMinutes(b);
+          const rtA = getEffectiveRuntimeMinutes(a);
+          const rtB = getEffectiveRuntimeMinutes(b);
 
           // Keep items with missing/zero running time at the end
           if (rtA === null && rtB === null) return compareItemsAlphabetically(a, b);
@@ -728,7 +787,7 @@
     }
 
     function extractFieldText(item, keyNames, prefixRegex) {
-      const foundKey = Object.keys(item).find(k => keyNames.includes(k.toLowerCase()));
+      const foundKey = findKey(item, keyNames);
       const rawValue = foundKey ? item[foundKey] : null;
       const formatted = Array.isArray(rawValue)
         ? rawValue.filter(v => v !== null && v !== undefined && String(v).trim() !== '' && String(v).trim() !== '0').join(', ')
@@ -746,7 +805,7 @@
     }
 
     function hasTag(item, targetTag) {
-      const tagKey = Object.keys(item).find(k => ['tags', 'tag'].includes(k.toLowerCase()));
+      const tagKey = findKey(item, ['tags', 'tag']);
       if (!tagKey || item[tagKey] === null || item[tagKey] === undefined) return false;
 
       const rawTags = item[tagKey];
@@ -932,7 +991,19 @@
         'tag',
         'series_position',
         'seriesposition',
-        'seriespositions'
+        'seriespositions',
+        'episodes',
+        'episode_count',
+        'episodecount',
+        'number_of_episodes',
+        'num_episodes',
+        'no_of_episodes',
+        'episode_running_time',
+        'episoderunningtime',
+        'episode_length',
+        'episodelength',
+        'ep_running_time',
+        'ep_length'
       ]);
 
       // Standalone "Episodes" tick box
@@ -959,29 +1030,30 @@
       episodesRow.appendChild(episodesLabel);
       filterContainer.appendChild(episodesRow);
 
-      // Standalone "Ignore long running time for DVDs with episodes" tick box
-      const ignoreRtRow = document.createElement('div');
-      ignoreRtRow.className = 'standalone-filter';
+      // Standalone "Use episode length rather than full running time" tick box (defaults to on)
+      const epLengthRow = document.createElement('div');
+      epLengthRow.className = 'standalone-filter';
 
-      const ignoreRtLabel = document.createElement('label');
-      ignoreRtLabel.htmlFor = 'ignore-episodes-runtime-checkbox';
+      const epLengthLabel = document.createElement('label');
+      epLengthLabel.htmlFor = 'use-episode-length-checkbox';
 
-      const ignoreRtText = document.createElement('span');
-      ignoreRtText.textContent = 'Ignore long running time for DVDs with episodes';
+      const epLengthText = document.createElement('span');
+      epLengthText.textContent = 'Use episode length rather than full running time';
 
-      const ignoreRtCheckbox = document.createElement('input');
-      ignoreRtCheckbox.type = 'checkbox';
-      ignoreRtCheckbox.id = 'ignore-episodes-runtime-checkbox';
-      ignoreRtCheckbox.addEventListener('change', () => {
-        ignoreRuntimeForEpisodes = ignoreRtCheckbox.checked;
+      const epLengthCheckbox = document.createElement('input');
+      epLengthCheckbox.type = 'checkbox';
+      epLengthCheckbox.id = 'use-episode-length-checkbox';
+      epLengthCheckbox.checked = true;
+      epLengthCheckbox.addEventListener('change', () => {
+        useEpisodeLength = epLengthCheckbox.checked;
         isAllView = true;
         applyFilters();
       });
 
-      ignoreRtLabel.appendChild(ignoreRtText);
-      ignoreRtLabel.appendChild(ignoreRtCheckbox);
-      ignoreRtRow.appendChild(ignoreRtLabel);
-      filterContainer.appendChild(ignoreRtRow);
+      epLengthLabel.appendChild(epLengthText);
+      epLengthLabel.appendChild(epLengthCheckbox);
+      epLengthRow.appendChild(epLengthLabel);
+      filterContainer.appendChild(epLengthRow);
 
       // Discover all keys across all items
       const keyValueCounts = new Map();
@@ -1120,7 +1192,8 @@
       const hasCheckboxes = Object.keys(activeFilters).length > 0;
       const hasMaxRuntime = maxRuntime !== null && !isNaN(maxRuntime);
       const hasCustomSort = currentSort !== 'az';
-      return hasSearch || hasCheckboxes || hasMaxRuntime || onlyEpisodes || ignoreRuntimeForEpisodes || hasCustomSort;
+      const hasCustomEpLength = useEpisodeLength === false;
+      return hasSearch || hasCheckboxes || hasMaxRuntime || onlyEpisodes || hasCustomEpLength || hasCustomSort;
     }
 
     function hasAnyActiveFilter() {
@@ -1135,8 +1208,8 @@
         params.set('e', '1');
       }
 
-      if (ignoreRuntimeForEpisodes) {
-        params.set('ie', '1');
+      if (!useEpisodeLength) {
+        params.set('el', '0');
       }
 
       Object.entries(activeFilters).forEach(([key, valuesSet]) => {
@@ -1183,14 +1256,14 @@
       Object.keys(activeFilters).forEach(k => delete activeFilters[k]);
       maxRuntime = null;
       onlyEpisodes = false;
-      ignoreRuntimeForEpisodes = false;
+      useEpisodeLength = true;
       isAllView = false;
       searchInput.value = '';
       currentSort = 'az';
       sortSelect.value = 'az';
 
       filterContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => {
-        cb.checked = false;
+        cb.checked = cb.id === 'use-episode-length-checkbox';
       });
       const maxEl = document.getElementById('runtime-max');
       if (maxEl) maxEl.value = '';
@@ -1222,11 +1295,11 @@
           return;
         }
 
-        // 1b. Ignore long running time for episodes toggle (ie=1 or ie=true)
-        if (param === 'ie' || param === 'ignore_episodes_runtime') {
-          ignoreRuntimeForEpisodes = val === '1' || val.toLowerCase() === 'true';
-          const ignoreRtCheckbox = document.getElementById('ignore-episodes-runtime-checkbox');
-          if (ignoreRtCheckbox) ignoreRtCheckbox.checked = ignoreRuntimeForEpisodes;
+        // 1b. Use episode length toggle (el=0 or el=1)
+        if (param === 'el' || param === 'use_episode_length') {
+          useEpisodeLength = !(val === '0' || val.toLowerCase() === 'false');
+          const epLengthCheckbox = document.getElementById('use-episode-length-checkbox');
+          if (epLengthCheckbox) epLengthCheckbox.checked = useEpisodeLength;
           return;
         }
 
@@ -1364,7 +1437,7 @@
           }
         }
 
-        const itemHasEpisodes = hasTag(item, 'episodes');
+        const itemHasEpisodes = isEpisodeItem(item);
 
         // 2. Standalone "Episodes" filter
         if (onlyEpisodes && !itemHasEpisodes) {
@@ -1383,10 +1456,8 @@
 
         // 4. Maximum running time filter
         if (maxRuntime !== null && !isNaN(maxRuntime)) {
-          if (!(ignoreRuntimeForEpisodes && itemHasEpisodes)) {
-            const mins = getItemRuntimeMinutes(item);
-            if (mins === null || mins > maxRuntime) return false;
-          }
+          const mins = getEffectiveRuntimeMinutes(item);
+          if (mins === null || mins > maxRuntime) return false;
         }
 
         return true;
@@ -1415,15 +1486,39 @@
         return row;
       }
 
-      const formattedKey = formatKeyLabel(key);
-
-      let formattedValue = value;
       if (lowerKey === 'running_time' || lowerKey === 'runningtime') {
-        formattedValue = formatRunningTime(value);
-        if (hasTag(item, 'episodes')) {
-          formattedValue += ' (multiple episodes)';
+        const fullFormatted = formatRunningTime(value);
+
+        if (isEpisodeItem(item)) {
+          const epMins = getEpisodeRuntimeMinutes(item);
+          const epCount = getEpisodeCount(item);
+          const epFormatted = epMins !== null ? formatRunningTime(epMins) : 'Unknown';
+          const countPart = epCount !== null
+            ? ` (${epCount} ${epCount === 1 ? 'episode' : 'episodes'})`
+            : '';
+
+          const fragment = document.createDocumentFragment();
+
+          const epRow = document.createElement('div');
+          epRow.className = 'detail-row';
+          epRow.innerHTML = `<span class="detail-label">Episode running time:</span> <span>${epFormatted}${countPart}</span>`;
+
+          const fullRow = document.createElement('div');
+          fullRow.className = 'detail-row';
+          fullRow.innerHTML = `<span class="detail-label">Full running time:</span> <span>${fullFormatted}</span>`;
+
+          fragment.appendChild(epRow);
+          fragment.appendChild(fullRow);
+          return fragment;
         }
-      } else if (Array.isArray(value)) {
+
+        row.innerHTML = `<span class="detail-label">Running time:</span> <span>${fullFormatted}</span>`;
+        return row;
+      }
+
+      const formattedKey = formatKeyLabel(key);
+      let formattedValue = value;
+      if (Array.isArray(value)) {
         formattedValue = value.join(', ');
       } else if (typeof value === 'object') {
         formattedValue = JSON.stringify(value);
@@ -1442,7 +1537,7 @@
       const rawGenreText = extractFieldText(item, ['genre', 'genres'], /^Genres?:\s*/i);
       const genreText = rawGenreText ? rawGenreText.split(',')[0].trim() : '';
       const producerText = extractFieldText(item, ['producer', 'producers'], /^Producers?:\s*/i);
-      const episodesText = hasTag(item, 'episodes') ? 'Episodes' : '';
+      const episodesText = isEpisodeItem(item) ? 'Episodes' : '';
       const subtitleParts = [genreText, producerText, episodesText].filter(Boolean);
 
       if (subtitleParts.length > 0) {
@@ -1531,7 +1626,19 @@
         'series',
         'series_position',
         'seriesposition',
-        'seriespositions'
+        'seriespositions',
+        'episodes',
+        'episode_count',
+        'episodecount',
+        'number_of_episodes',
+        'num_episodes',
+        'no_of_episodes',
+        'episode_running_time',
+        'episoderunningtime',
+        'episode_length',
+        'episodelength',
+        'ep_running_time',
+        'ep_length'
       ]);
 
       orderedEntries.forEach(([key, value]) => {
