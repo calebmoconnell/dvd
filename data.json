@@ -237,6 +237,7 @@
         "producer": "HBO",
         "running_time": 439,
         "episode_runtime": 55,
+        "episodes": 8,
         "image": "https://cdn.hmv.com/r/w-640/hmv/files/d9/d91f2f47-4235-4aef-85fc-c5f8c1482b72.jpg",
         "description": "In 1995, Louisiana State Police detectives Martin Hart (Woody Harrelson) and Rustin Cohle (Matthew McConaughey) are paired to investigate the bizarre, ritualistic murder of a young woman in the haunting bayous of the Deep South. Seventeen years later, when a chillingly similar crime surfaces, the estranged former partners are separately interrogated—unraveling a dark web of corruption, obsession, and personal ruin."
       },
@@ -252,6 +253,7 @@
         "producer": "BBC",
         "running_time": 354,
         "episode_runtime": 59,
+        "episodes": 6,
         "image": "https://m.media-amazon.com/images/I/51e-nZa--9L._AC_UF894,1000_QL80_.jpg",
         "description": "Architectural historian Dan Cruickshank unlocks the closed doors of six of Britain's most extraordinary private stately homes. Granted unprecedented access to hidden rooms, family archives, and eccentric treasures, Cruickshank uncovers the forgotten scandals, visionary builders, and remarkable human stories behind these magnificent estates."
       },
@@ -295,6 +297,7 @@
         "producer": "Universal Studios",
         "running_time": 195,
         "episode_runtime": 65,
+        "episodes": 3,
         "image": "https://m.media-amazon.com/images/I/51b1nmlOthL._AC_UF894,1000_QL80_.jpg",
         "description": "After accidentally foiling a bank robbery, down-on-their-luck street sweepers Stan Laurel and Oliver Hardy are rewarded with an all-expenses-paid education at prestigious Oxford University. Hilarity ensues as the bumbling duo runs afoul of snobbish pranksters, befuddled dons, and a bump on the head that transforms Stan into the brilliant, aristocratic Lord Paddington! Includes bonus classic Laurel & Hardy shorts."
       },
@@ -310,6 +313,7 @@
         "producer": "BBC",
         "running_time": 229,
         "episode_runtime": 57,
+        "episodes": 4,
         "image": "https://media.s-bol.com/DpGA7nDYx5q/550x741.jpg",
         "description": "Detective Superintendent Peter Boyd (Trevor Eve) and his Cold Case Squad return to reopen Britain's darkest, long-buried murder files using cutting-edge forensic science and relentless psychological profiling. From a suspected serial killer's hidden victims to a decades-old conspiracy reaching the highest corridors of power, Boyd's team stops at nothing to bring long-overdue justice to the forgotten dead."
       },
@@ -422,6 +426,7 @@
         "producer": "BBC",
         "running_time": 236,
         "episode_runtime": 59,
+        "episodes": 4,
         "image": "https://cdn-2.cinemaparadiso.co.uk/2110050855347_l.jpg",
         "description": "Wealthy Victorian gentleman Louis Trevelyan (Oliver Dimsdale) appears to have an idyllic marriage to his spirited young wife Emily (Laura Fraser)—until an innocent friendship sparks a toxic seed of jealousy in his mind. Refusing to yield an inch, Trevelyan's stubborn obsession spirals into paranoia and madness, tearing his family apart in Andrew Davies's gripping BBC adaptation of Anthony Trollope's psychological classic."
       },
@@ -436,6 +441,7 @@
         "producer": "BBC",
         "running_time": 339,
         "episode_runtime": 48,
+        "episodes": 7,
         "image": "https://m.media-amazon.com/images/I/71m5wcs0LwL._AC_UF894,1000_QL80_.jpg",
         "description": "Behind the tranquil stone walls of Barchester Cathedral rages a fiercely entertaining battle for power, money, and matrimony! When a weak new bishop arrives under the thumb of his formidable wife (Geraldine McEwan) and scheming chaplain Obadiah Slope (Alan Rickman), gentle warden Septimus Harding (Donald Pleasence) and Archdeacon Grantly (Nigel Hawthorne) are drawn into a delicious web of clerical intrigue in this acclaimed BBC adaptation of Anthony Trollope's beloved novels."
       },
@@ -450,6 +456,7 @@
         "producer": "BBC",
         "running_time": 293,
         "episode_runtime": 73,
+        "episodes": 4,
         "image": "https://m.media-amazon.com/images/I/81R8Sx5K1tL._AC_UF894,1000_QL80_.jpg",
         "description": "In 1870s London, charismatic foreign financier Augustus Melmotte (David Suchet) takes high society by storm with promises of boundless wealth from a Mexican railway scheme. Desperate to prop up their crumbling fortunes, the English aristocracy eagerly sells its titles, daughters, and principles to the mysterious newcomer—until cracks begin to appear in Melmotte's glittering empire in this lavish BBC adaptation of Anthony Trollope's biting satire."
       },
@@ -490,6 +497,7 @@
         "producer": "Warner Bros.",
         "running_time": 610,
         "episode_runtime": 61,
+        "episodes": 10,
         "image": "https://m.media-amazon.com/images/I/81TmyNxDL4L._AC_UF894,1000_QL80_.jpg",
         "description": "The reckoning has arrived. Freed from their programmed loops, Dolores (Evan Rachel Wood), Maeve (Thandiwe Newton), and the awakened hosts rise up in bloody rebellion against their human creators, plunging the luxury theme park into total chaos. As guests fight to survive and dark secrets about Delos's true purpose emerge, every path leads toward a mysterious destination known as The Door."
       },
@@ -504,6 +512,7 @@
         "producer": "BBC",
         "running_time": 467,
         "episode_runtime": 58,
+        "episodes": 8,
         "image": "https://m.media-amazon.com/images/I/91EuDHD-B9L._AC_UF894,1000_QL80_.jpg",
         "description": "Detective Superintendent Sandra Pullman (Amanda Redman) and her lovable trio of retired police veterans—Jack Halford (James Bolam), Brian Lane (Alun Armstrong), and Gerry Standing (Dennis Waterman)—return to tackle more unsolved crimes. Armed with old-school instincts, sharp banter, and plenty of rule-bending, UCOS reopens cold cases ranging from a magician's vanished assistant to a 1970s diamond heist."
       },
@@ -531,6 +540,7 @@
         "producer": "Starz Media",
         "running_time": 255,
         "episode_runtime": 43,
+        "episodes": 6,
         "image": "https://m.media-amazon.com/images/I/61gqSQ3cPkL._AC_UF894,1000_QL80_.jpg",
         "description": "Hosted by renowned physicist Stephen Hawking, this star-studded sci-fi anthology brings six visionary tales from literary icons—including Robert A. Heinlein, Harlan Ellison, and Walter Mosley—to the screen. Featuring John Hurt, Sam Waterston, Judy Davis, and Malcolm McDowell, each thought-provoking episode explores artificial intelligence, alien contact, and the fragile future of mankind."
       },
@@ -558,6 +568,7 @@
         "producer": "20th Century Fox",
         "running_time": 625,
         "episode_runtime": 45,
+        "episodes": 14,
         "image": "https://m.media-amazon.com/images/I/715DszYB1JL._AC_UF894,1000_QL80_.jpg",
         "description": "Five hundred years in the future, renegade Captain Malcolm Reynolds (Nathan Fillion) and his ragtag crew scrape by on the fringes of space aboard Serenity, a battered Firefly-class transport ship. Taking on any job—legal or not—to keep flying, this found family of smugglers, mercenaries, and fugitives dodges the authoritarian Alliance and flesh-eating Reavers in Joss Whedon's beloved space-Western cult classic."
       },
@@ -598,6 +609,7 @@
         "producer": "BBC",
         "running_time": 323,
         "episode_runtime": 65,
+        "episodes": 5,
         "image": "https://m.media-amazon.com/images/I/81cnwozNWCL._AC_UF894,1000_QL80_.jpg",
         "description": "After refusing to cover up a fatal counter-terrorism shooting, Detective Sergeant Steve Arnott (Martin Compston) is transferred to AC-12, a secretive anti-corruption unit led by Superintendent Ted Hastings (Adrian Dunbar). Alongside undercover officer DC Kate Fleming (Vicky McClure), Arnott investigates DCI Tony Gates (Lennie James), the force's top detective whose sky-high conviction rates hide a dangerous web of deceit."
       },
@@ -625,6 +637,7 @@
         "producer": "BBC",
         "running_time": 177,
         "episode_runtime": 30,
+        "episodes": 6,
         "image": "https://imusic.b-cdn.net/images/item/original/623/5014503173623.jpg?clarence-2005-clarence-ronnie-barker-dvd&class=scaled&v=1275933729",
         "description": "In his final sitcom role, comedy legend Ronnie Barker stars as Clarence Sale, a hopelessly short-sighted furniture remover in 1930s England whose terrible eyesight turns every delivery into a disaster. When Clarence falls head-over-heels for Jane Travers (Josephine Tewson), a ladylike maid with a past, the pair sets off on a series of gentle, charmingly chaotic misadventures in search of a quiet life together."
       },
@@ -678,6 +691,7 @@
         "producer": "Channel 4",
         "running_time": 745,
         "episode_runtime": 47,
+        "episodes": 16,
         "image": "https://images-eu.ssl-images-amazon.com/images/I/61jhda3g+WL._AC_UL600_SR600,600_.jpg",
         "description": "Architect George Clarke follows passionate homeowners as they risk their savings and sanity to rescue Britain's most extraordinary derelict buildings and transform them into unique modern homes. From crumbling Victorian water towers and medieval churches to windswept coastal forts, George uncovers the hidden social history of each landmark while guiding ambitious renovations from ruin to reality."
       },
@@ -718,6 +732,7 @@
         "producer": "BBC",
         "running_time": 690,
         "episode_runtime": 63,
+        "episodes": 11,
         "image": "https://m.media-amazon.com/images/I/71QjjdWIyVL._AC_UF894,1000_QL80_.jpg",
         "description": "When a series of chilling, meticulously planned murders terrorizes Belfast, cool-headed Metropolitan Police Superintendent Stella Gibson (Gillian Anderson) is brought in to lead the hunt. Unknown to the police, the killer is Paul Spector (Jamie Dornan), a seemingly devoted husband and bereavement counsellor hiding a dark double life—igniting a tense psychological duel between hunter and prey."
       },
@@ -758,6 +773,7 @@
         "producer": "Universal Studios",
         "running_time": 362,
         "episode_runtime": 45,
+        "episodes": 8,
         "image": "https://m.media-amazon.com/images/I/71LWeN1RLtL._AC_UF894,1000_QL80_.jpg",
         "description": "Devastated by the sudden end of her marriage, former London detective Marcella Backland (Anna Friel) returns to the Murder Squad when a serial killer she hunted eleven years earlier appears to strike again. Plagued by rage-induced blackouts and fragmented memories, Marcella throws herself into the investigation—only to fear she may be entangled in the very crimes she is trying to solve."
       },
@@ -785,6 +801,7 @@
         "producer": "BBC",
         "running_time": 270,
         "episode_runtime": 23,
+        "episodes": 12,
         "image": "https://m.media-amazon.com/images/I/51FSWXzOyzL._AC_UF894,1000_QL80_.jpg",
         "description": "Cue the unforgettable theme tune! Set in 17th-century France during the siege of Casale, this beloved classic BBC children's adventure follows dashing Cavalier François de Recci as he battles treacherous Spanish spies, rescues captive nobles, and crosses swords in thrilling rooftop duels to deliver vital dispatches for the King of France."
       },
@@ -812,6 +829,7 @@
         "producer": "Universal Studios",
         "running_time": 116,
         "episode_runtime": 6,
+        "episodes": 18,
         "image": "https://m.media-amazon.com/images/I/71LGFCHeO+L._AC_UF894,1000_QL80_.jpg",
         "description": "Eighteen acclaimed directors—including the Coen brothers, Alfonso Cuarón, Gus Van Sant, and Wes Craven—celebrate the City of Light in a kaleidoscope of short stories set across Paris's iconic arrondissements. Featuring an international all-star cast including Natalie Portman, Juliette Binoche, Steve Buscemi, and Elijah Wood, this enchanting anthology captures love in all its unexpected, humorous, and poignant forms."
       },
@@ -878,6 +896,7 @@
         "producer": "Bootleg",
         "running_time": 260,
         "episode_runtime": 5,
+        "episodes": 52,
         "image": "https://lemezkucko.hu/image/data/2022_11/01_trm.jpg",
         "description": "Time for bed! Step into the Enchanted Garden with Dougal the sugar-loving Skye terrier, Zebedee the spring-loaded magician, Dylan the laid-back rabbit, Florence, Ermintrude, and Brian in Eric Thompson's fondly remembered, wonderfully whimsical classic BBC children's stop-motion series."
       },
@@ -916,6 +935,7 @@
         "series position": 1,
         "tags": "Episodes",
         "episode_runtime": "",
+        "episodes": 7,
         "producer": "BBC",
         "running_time": 80,
         "image": "https://m.media-amazon.com/images/I/81QkHO7ZafL._AC_UF894,1000_QL80_.jpg",
@@ -945,6 +965,7 @@
         "producer": "Brent Walker Productions",
         "running_time": 1300,
         "episode_runtime": 118,
+        "episodes": 11,
         "image": "https://i.discogs.com/Ir9seJS1LYUjmO8ZT8rmJ55aPGhFILhnb6MuFhPweZI/rs:fit/g:sm/q:90/h:600/w:414/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0NDEw/NTIyLTE2NjIzODA1/MTEtNjk4Ny5qcGVn.jpeg",
         "description": "A treasury of Victorian comic opera featuring lavishly staged performances of Gilbert and Sullivan's most celebrated Savoy masterpieces—including The Mikado, H.M.S. Pinafore, The Pirates of Penzance, and Iolanthe—brimming with razor-sharp satire, tongue-twisting patter songs, and unforgettable melodies."
       },
@@ -1024,6 +1045,7 @@
         "producer": "BBC",
         "running_time": 198,
         "episode_runtime": 33,
+        "episodes": 6,
         "image": "https://cdn.hmv.com/r/w-640/hmv/files/54/54cf4f2b-118d-4c26-a93b-530b48927b49.jpg",
         "description": "Cash-strapped couple Alison (Charlotte Ritchie) and Mike (Kiell Smith-Bynoe) attempt to turn crumbling Button House into a thriving business—while juggling the chaotic antics of its squabbling spectral residents, from a headless Tudor nobleman to a trouserless 1990s MP, plus a surprise visitor claiming to be Alison's long-lost half-sister."
       },
@@ -1038,6 +1060,7 @@
         "producer": "Sony Pictures",
         "running_time": 292,
         "episode_runtime": 98,
+        "episodes": 3,
         "image": "https://m.media-amazon.com/images/I/51ameJ9ZDfL._AC_UF894,1000_QL80_.jpg",
         "description": "Suit up with Agents J (Will Smith) and K (Tommy Lee Jones), Earth's sharpest secret immigration officers policing extraterrestrial visitors in New York City. From stopping galactic bugs and rogue alien queens to travelling back to 1969 to save the planet, the complete sci-fi comedy trilogy packs big laughs and out-of-this-world action."
       },
@@ -1377,6 +1400,7 @@
         "producer": "BBC",
         "running_time": 171,
         "episode_runtime": 29,
+        "episodes": 6,
         "image": "https://m.media-amazon.com/images/I/814mso46e9L._AC_UF350,350_QL50_.jpg",
         "description": "Beneath the floorboards of a rambling English country house live Pod (Ian Holm), Homily (Penelope Wilton), and their adventurous daughter Arrietty—four-inch-tall 'Borrowers' who survive by quietly taking odds and ends from the 'human beans' upstairs, until a curious young boy spots them and changes their tiny world forever."
       },
@@ -1495,6 +1519,7 @@
         "producer": "ITV",
         "running_time": 626,
         "episode_runtime": 104,
+        "episodes": 6,
         "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGIxQueZ2tP3ILTJWUOGD1d65HfkaRCIeJDaYL2FhPrYXcZEUjHleqds8&s=10",
         "description": "Helen Mirren stars as formidable Detective Superintendent Jane Tennison in the later chapters of ITV's landmark crime drama—tackling harrowing investigations into child abduction, Bosnia war crimes, and her own personal demons as she battles institutional sexism right up to her final, career-defining case."
       },
@@ -1522,6 +1547,7 @@
         "producer": "Sony Pictures",
         "running_time": 428,
         "episode_runtime": 54,
+        "episodes": 8,
         "image": "https://m.media-amazon.com/images/I/91L9e1rC1WL._AC_UF894,1000_QL80_.jpg",
         "description": "Adapted from Ken Follett's sweeping bestseller, this lavish historical miniseries spans decades of war, betrayal, and religious intrigue in 12th-century England as visionary Prior Philip (Matthew Macfadyen) and master builder Tom (Rufus Sewell) strive to raise a magnificent Gothic cathedral in Kingsbridge."
       },
@@ -1575,6 +1601,7 @@
         "producer": "Entertainment One",
         "running_time": 282,
         "episode_runtime": 47,
+        "episodes": 6,
         "image": "https://uk.static.webuy.com/product_images/DVD/DVD%20TV%20&%20Documentary/5030305514822_l.jpg",
         "description": "Waking from a coma in an abandoned hospital, Sheriff's Deputy Rick Grimes (Andrew Lincoln) discovers the world has been overrun by flesh-eating 'walkers.' Setting out for Atlanta in search of his wife and son, Rick joins a desperate band of survivors fighting to stay human in the ruins of civilization."
       },
@@ -1641,6 +1668,7 @@
         "producer": "BBC",
         "running_time": 1800,
         "episode_runtime": 28,
+        "episodes": 65,
         "image": "https://m.media-amazon.com/images/I/915wxr797mL._AC_UF894,1000_QL80_.jpg",
         "description": "History with the nasty bits left in! Join Mathew Baynton, Martha Howe-Douglas, Jim Howick, Laurence Rickard, Ben Willbond, and Simon Farnaby across all sixty-five episodes of the multi-BAFTA-winning BBC sketch comedy—packed with savage songs, historical parodies, and delightfully gruesome facts from the Rotten Romans to the Vile Victorians."
       },
@@ -1668,6 +1696,7 @@
         "producer": "BBC",
         "running_time": 405,
         "episode_runtime": 27,
+        "episodes": 15,
         "image": "https://m.media-amazon.com/images/I/618k6PeJVIL._AC_UF894,1000_QL80_.jpg",
         "description": "Each episode puts a spotlight on one iconic historical ruler—from Henry VIII and Cleopatra to Napoleon and Winston Churchill—with special guest stars including Rowan Atkinson, Ben Miller, and Kevin Eldon joining the cast for fifteen brand-new instalments of songs, sketches, and gory historical fun."
       },
@@ -1734,6 +1763,7 @@
         "producer": "BBC",
         "running_time": 170,
         "episode_runtime": 28,
+        "episodes": 6,
         "image": "https://cdn.hmv.com/r/w-640/hmv/files/54/542bc5f1-8b81-470f-85bf-9428a4d74708.jpg",
         "description": "Now that Alison (Charlotte Ritchie) and Mike (Kiell Smith-Bynoe) have reached an uneasy truce with Button House's resident spirits, the couple launches the mansion as a wedding venue—while uncovering romantic poetry scandals, hidden murders, and a burglary night to remember across six episodes."
       },
@@ -1748,6 +1778,7 @@
         "producer": "BBC",
         "running_time": 228,
         "episode_runtime": 29,
+        "episodes": 8,
         "image": "https://cdn.hmv.com/r/w-640/hmv/files/54/542bc5f1-8b81-470f-85bf-9428a4d74708.jpg",
         "description": "Big changes are brewing at Button House in the final series of the beloved BBC sitcom! With a baby on the way and a lucrative offer from a golf-course developer on the table, Alison and Mike face the biggest decision of their lives alongside the two festive Christmas specials."
       },
@@ -1762,6 +1793,7 @@
         "producer": "BBC",
         "running_time": 201,
         "episode_runtime": 29,
+        "episodes": 7,
         "image": "https://m.media-amazon.com/images/I/81Nc3OVQvsL._AC_UF894,1000_QL80_.jpg",
         "description": "Alison and Mike open the doors to Button House's brand-new B&B, determined to earn five-star reviews—only for booking mix-ups, feuding neighbours, and meddling ghosts to spell hilarious disaster, complete with the 2021 Christmas Special."
       },
@@ -1776,6 +1808,7 @@
         "producer": "20th Century Fox",
         "running_time": 110,
         "episode_runtime": 22,
+        "episodes": 5,
         "image": "https://m.media-amazon.com/images/I/91Kokog7ExL._AC_UF894,1000_QL80_.jpg",
         "description": "Deck the halls with Springfield's favourite family in five festive classics—including the very first episode 'Simpsons Roasting on an Open Fire,' Homer's rival snow-plough business in 'Mr. Plow,' 'Miracle on Evergreen Terrace,' 'Grift of the Magi,' and 'She of Little Faith.'"
       },
@@ -1790,6 +1823,7 @@
         "producer": "20th Century Fox",
         "running_time": 85,
         "episode_runtime": 21,
+        "episodes": 4,
         "image": "https://m.media-amazon.com/images/I/519ykdu-pnL._AC_UF894,1000_QL80_.jpg",
         "description": "Four more wintry episodes from Evergreen Terrace! Homer becomes Mr. Burns's paid prank monkey in 'Homer vs. Dignity,' Springfield Elementary gets snowed in during 'Skinner's Sense of Snow,' the family escapes to a dude ranch in 'Dude, Where's My Ranch?,' and Homer battles Ned Flanders in a kindness war in ''Tis the Fifteenth Season.'"
       },
@@ -1804,6 +1838,7 @@
         "producer": "Warner Bros.",
         "running_time": 126,
         "episode_runtime": 21,
+        "episodes": 6,
         "image": "https://m.media-amazon.com/images/I/81p0iqArF1L._AC_UF894,1000_QL80_.jpg",
         "description": "Stop that pigeon! Squadron leader Dick Dastardly, his wheezy snickering hound Muttley, inventor Klunk, and nervous Zilly take to the skies in their ramshackle biplanes for the Vulture Squadron—hatching increasingly hare-brained schemes to intercept carrier pigeon Yankee Doodle."
       },
