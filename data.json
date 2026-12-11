@@ -951,7 +951,7 @@
         "tags": "",
         "producer": "20th Century Fox",
         "running_time": 118,
-        "image": "https://m.media-amazon.com/images/I/81QkHO7ZafL._AC_UF894,1000_QL80_.jpg",
+        "image": "https://m.media-amazon.com/images/I/81dgLZuRGZL._AC_UF894,1000_QL80_.jpg",
         "description": "Hoping for a glamorous and affordable retirement, seven British pensioners—including Judi Dench, Bill Nighy, Maggie Smith, and Tom Wilkinson—decamp to Jaipur, India, only to discover their 'newly restored' luxury residence is a charmingly dilapidated work in progress run by an endlessly optimistic young manager (Dev Patel)."
       },
       "BQ": {
@@ -1010,7 +1010,7 @@
       },
       "BU": {
         "title": "Horrible Histories: The Movie",
-        "genre": "Children,Comedy",
+        "genre": "Children",
         "location": "Big shelf",
         "condition": "U",
         "series": "",
@@ -1754,7 +1754,7 @@
       },
       "DY": {
         "title": "Ghosts Series 2",
-        "genre": "Children",
+        "genre": "Children,Fiction,Historic Fiction",
         "location": "Big shelf",
         "condition": "U",
         "series": "Ghosts",
@@ -1769,7 +1769,7 @@
       },
       "DZ": {
         "title": "Ghosts Series 5",
-        "genre": "Children",
+        "genre": "Children,Fiction,Historic Fiction",
         "location": "Big shelf",
         "condition": "U",
         "series": "Ghosts",
@@ -1784,7 +1784,7 @@
       },
       "EA": {
         "title": "Ghosts Series 4",
-        "genre": "Children",
+        "genre": "Children,Fiction,Historic Fiction",
         "location": "Big shelf",
         "condition": "U",
         "series": "Ghosts",
