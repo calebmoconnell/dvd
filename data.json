@@ -17,12 +17,12 @@
       },
       "B": {
         "title": "The Mummy",
-        "genre": "Comedy,Horror",
+        "genre": "Horror,Comedy",
         "ref": "B",
         "location": "Big shelf",
         "condition": "U",
-        "series": 0,
-        "series position": 0,
+        "series": "The Mummy",
+        "series position": 1,
         "tags": "",
         "producer": "Universal Studios",
         "running_time": 120,
@@ -52,7 +52,7 @@
         "series": 0,
         "series position": 0,
         "tags": "",
-        "producer": 0,
+        "producer": "20th Century Fox",
         "running_time": 128,
         "image": "https://m.media-amazon.com/images/I/71b+zia-nQL._AC_UF894,1000_QL80_.jpg",
         "description": "Based on an incredible true story of survival and resilience. In pre-Civil War America, Solomon Northup (Chiwetel Ejiofor), a free Black man living in upstate New York, is drugged, kidnapped, and sold into slavery in the Deep South. Stripped of his identity and subjected to unimaginable cruelty under ruthless plantation owner Edwin Epps (Michael Fassbender), Solomon fights not only to stay alive, but to retain his dignity and find a way back to freedom."
@@ -80,7 +80,7 @@
         "series": 0,
         "series position": 0,
         "tags": "",
-        "producer": 0,
+        "producer": "Summit Entertainment",
         "running_time": 99,
         "image": "https://m.media-amazon.com/images/I/81Whm7XB2cL._AC_UF894,1000_QL80_.jpg",
         "description": "Walter Goodfellow (Rowan Atkinson), the well-meaning vicar of Little Wallop, is so obsessed with writing the perfect sermon that he is completely oblivious to his wife Gloria's (Kristin Scott Thomas) affair with her brash golf instructor (Patrick Swayze) and his children's wild escapades. Praying for salvation, Gloria welcomes Grace (Maggie Smith)—a sweet, grey-haired new housekeeper who has her own unique definition of keeping house, and a darkly lethal way of solving the family's problems."
@@ -136,7 +136,7 @@
         "series": 0,
         "series position": 0,
         "tags": "",
-        "producer": 0,
+        "producer": "Constantin Film",
         "running_time": 149,
         "image": "https://m.media-amazon.com/images/I/81TEiQtGx4L._AC_UF894,1000_QL80_.jpg",
         "description": "Berlin, April 1945. As the Soviet Red Army closes in and reduces the German capital to rubble, Adolf Hitler (Bruno Ganz) retreats into his subterranean bunker with his closest inner circle. Witnessed through the eyes of his young private secretary Traudl Junge, this gripping, Oscar-nominated drama chronicles the final ten days of the Third Reich as delusion, fanaticism, and despair consume the Führer's command."
@@ -150,7 +150,7 @@
         "series": 0,
         "series position": 0,
         "tags": "",
-        "producer": 0,
+        "producer": "20th Century Fox",
         "running_time": 126,
         "image": "https://m.media-amazon.com/images/I/51b6ZdqlvAL._AC_UF894,1000_QL80_.jpg",
         "description": "In an isolated 14th-century Benedictine abbey, monks are dying in bizarre, gruesome circumstances that superstitious brothers blame on the Devil and the Book of Revelation. Summoned to investigate, sharp-witted Franciscan friar William of Baskerville (Sean Connery) and his young novice Adso (Christian Slater) follow a trail of forbidden manuscripts and secret passages—racing to unmask a killer before the feared Grand Inquisitor arrives."
@@ -178,7 +178,7 @@
         "series": 0,
         "series position": 0,
         "tags": "",
-        "producer": 0,
+        "producer": "Kairos Film and Media",
         "running_time": 80,
         "image": "https://files.thegoodbook.com/img/1RHNDG1q8gbGup4peSk6p6j8Vw2jpzrXo/w1000h700.8a767277.64779a03.webp",
         "description": "A skeptical quantum physicist and a small-town vicar walk into a bar—and spark an unexpected collision of science, faith, and romance. Joining forces to unravel a perplexing local mystery, the unlikely duo discovers that the biggest questions in the universe might just have answers closer to home than either of them ever imagined."
@@ -206,7 +206,7 @@
         "series": 0,
         "series position": 0,
         "tags": "",
-        "producer": "MGM Studios",
+        "producer": "Metro-Goldwyn-Mayer",
         "running_time": 169,
         "image": "https://m.media-amazon.com/images/I/51FXSVFMGGL._AC_UF894,1000_QL80_.jpg",
         "description": "September 1944. Flush with success after D-Day, Allied commanders launch Operation Market Garden—an audacious airborne assault to seize key bridges in occupied Holland and end World War II by Christmas. Featuring an all-star cast including Sean Connery, Michael Caine, Gene Hackman, and Anthony Hopkins, Richard Attenborough's monumental war epic recounts how faulty intelligence, fierce German resistance, and bad luck turned a bold gamble into a legendary stand at Arnhem."
@@ -276,7 +276,7 @@
         "series": 0,
         "series position": 0,
         "tags": "Classics",
-        "producer": 0,
+        "producer": "Sovereign Pictures",
         "running_time": 108,
         "image": "https://m.media-amazon.com/images/I/51Y1X1JDGXL._AC_UF894,1000_QL80_.jpg",
         "description": "Recently widowed and eager to escape her oppressive Edwardian in-laws, free-spirited Lilia Herriton (Helen Mirren) travels to Tuscany and impulsively marries a handsome, much younger Italian (Giovanni Guidelli). When tragedy strikes after the birth of their child, her scandalized English relatives descend upon Italy to claim the baby for a 'proper' upbringing—sparking a passionate clash of cultures in this sumptuous adaptation of E.M. Forster's novel."
@@ -318,7 +318,7 @@
         "series": 0,
         "series position": 0,
         "tags": "Classics",
-        "producer": 0,
+        "producer": "Merchant Ivory Productions",
         "running_time": 112,
         "image": "https://assets.lastdodo.com/image/ld_large/plain/assets/catalog/assets/2020/12/7/b/4/c/pdf_b4c64d36-386d-11eb-8979-86fc7c29fc92.jpg",
         "description": "While holidaying in sun-drenched Florence in 1907, sheltered young Englishwoman Lucy Honeychurch (Helena Bonham Carter) has her heart awakened by the passionate, free-spirited George Emerson (Julian Sands). Torn between the rigid expectations of Edwardian society—embodied by her pompous fiancé Cecil Vyse (Daniel Day-Lewis)—and the pull of true love, Lucy must choose the life she really wants in Merchant Ivory's Oscar-winning adaptation of E.M. Forster's classic novel."
@@ -332,7 +332,7 @@
         "series": 0,
         "series position": 0,
         "tags": 0,
-        "producer": 0,
+        "producer": "World Wide Pictures",
         "running_time": 145,
         "image": "https://m.media-amazon.com/images/I/71CWkNLvELL._AC_UF894,1000_QL80_.jpg",
         "description": "Based on Corrie ten Boom's extraordinary true story of faith and courage during World War II. In Nazi-occupied Holland, watchmaker Corrie (Jeannette Clift) and her devout Christian family risk everything to build a secret room behind a false wall in their home, sheltering dozens of persecuted Jews from the Gestapo—until betrayal lands them in the horrors of Ravensbrück concentration camp."
@@ -346,7 +346,7 @@
         "series": 0,
         "series position": 0,
         "tags": 0,
-        "producer": 0,
+        "producer": "ITV",
         "running_time": 138,
         "image": "https://m.media-amazon.com/images/I/7152XjiZadL._AC_UF894,1000_QL80_.jpg",
         "description": "Rome, 1943. Beneath the neutral sanctuary of Vatican City, Irish priest Monsignor Hugh O'Flaherty (Gregory Peck) operates a daring underground network that rescues thousands of escaped Allied POWs and Jews from the Nazis. Outraged by O'Flaherty's defiance, ruthless Gestapo chief Colonel Herbert Kappler (Christopher Plummer) matches wits with the priest in a deadly game of cat-and-mouse where a single step outside the Vatican means instant death."
@@ -374,7 +374,7 @@
         "series": 0,
         "series position": 0,
         "tags": 0,
-        "producer": 0,
+        "producer": "Universal Studios",
         "running_time": 114,
         "image": "https://m.media-amazon.com/images/I/81zcfMMyAnL._AC_UF894,1000_QL80_.jpg",
         "description": "At the height of the First World War, two young British soldiers, Schofield (George MacKay) and Blake (Dean-Charles Chapman), are given an impossible mission: cross enemy territory before dawn to deliver a message calling off a doomed attack that will walk 1,600 men—including Blake's own brother—straight into a German trap. Directed by Sam Mendes in breathtaking, continuous-shot style, this visceral race against time brings the trenches vividly to life."
@@ -493,7 +493,7 @@
         "series": "New Tricks",
         "series position": 3,
         "tags": "Episodes",
-        "producer": "",
+        "producer": "BBC",
         "running_time": 467,
         "image": "https://m.media-amazon.com/images/I/91EuDHD-B9L._AC_UF894,1000_QL80_.jpg",
         "description": "Detective Superintendent Sandra Pullman (Amanda Redman) and her lovable trio of retired police veterans—Jack Halford (James Bolam), Brian Lane (Alun Armstrong), and Gerry Standing (Dennis Waterman)—return to tackle more unsolved crimes. Armed with old-school instincts, sharp banter, and plenty of rule-bending, UCOS reopens cold cases ranging from a magician's vanished assistant to a 1970s diamond heist."
@@ -519,7 +519,7 @@
         "series": 0,
         "series position": 0,
         "tags": "Episodes",
-        "producer": "",
+        "producer": "Starz Media",
         "running_time": 255,
         "image": "https://m.media-amazon.com/images/I/61gqSQ3cPkL._AC_UF894,1000_QL80_.jpg",
         "description": "Hosted by renowned physicist Stephen Hawking, this star-studded sci-fi anthology brings six visionary tales from literary icons—including Robert A. Heinlein, Harlan Ellison, and Walter Mosley—to the screen. Featuring John Hurt, Sam Waterston, Judy Davis, and Malcolm McDowell, each thought-provoking episode explores artificial intelligence, alien contact, and the fragile future of mankind."
@@ -558,7 +558,7 @@
         "series": 0,
         "series position": 0,
         "tags": "Classics",
-        "producer": "",
+        "producer": "Group 3",
         "running_time": 73,
         "image": "https://m.media-amazon.com/images/I/511M1-2tGGL._AC_UF894,1000_QL80_.jpg",
         "description": "While enjoying a peaceful yachting holiday off the English coast, a young London couple accidentally collides with a boat belonging to a charming rogue smuggling crates of fine French brandy. Press-ganged into helping transport the contraband across the South Downs by pack pony—with a determined customs officer hot on their trail—they embark on a delightfully breezy British caper."
@@ -571,7 +571,7 @@
         "series": 0,
         "series position": 0,
         "tags": "Classics",
-        "producer": "",
+        "producer": "Boulting Brothers",
         "running_time": 88,
         "image": "https://m.media-amazon.com/images/I/51w+g5DIjtL._AC_UF894,1000_QL80_.jpg",
         "description": "When valuable mineral deposits are suddenly discovered on the long-forgotten British island colony of Gaillardia, the Foreign Office dispatches its most inept diplomat, Cadogan de Vere Carlton-Browne (Terry-Thomas), to smooth things over. Clashing with the island's scheming Prime Minister Amphibulos (Peter Sellers), Carlton-Browne triggers a cascade of diplomatic blunders, coups, and Cold War chaos in this classic Boulting Brothers satire."
@@ -584,7 +584,7 @@
         "series": "Line of Duty",
         "series position": 1,
         "tags": "Episodes",
-        "producer": "",
+        "producer": "BBC",
         "running_time": 323,
         "image": "https://m.media-amazon.com/images/I/81cnwozNWCL._AC_UF894,1000_QL80_.jpg",
         "description": "After refusing to cover up a fatal counter-terrorism shooting, Detective Sergeant Steve Arnott (Martin Compston) is transferred to AC-12, a secretive anti-corruption unit led by Superintendent Ted Hastings (Adrian Dunbar). Alongside undercover officer DC Kate Fleming (Vicky McClure), Arnott investigates DCI Tony Gates (Lennie James), the force's top detective whose sky-high conviction rates hide a dangerous web of deceit."
@@ -623,7 +623,7 @@
         "series": 0,
         "series position": 0,
         "tags": "",
-        "producer": "",
+        "producer": "Rank Organisation",
         "running_time": 120,
         "image": "https://m.media-amazon.com/images/I/61M2Dg9Md5L._AC_UF894,1000_QL80_.jpg",
         "description": "When a radical anti-nuclear terrorist group led by the ruthless Frankie Leith (Judy Davis) seizes the American Ambassador's London residence during a diplomatic banquet and threatens to detonate a stolen nuclear device, only one unit can stop them. Disgraced SAS Captain Peter Skellen (Lewis Collins)—already undercover inside the gang—must join forces with Britain's elite Special Air Service in an explosive, high-stakes siege."
@@ -636,7 +636,7 @@
         "series": 0,
         "series position": 0,
         "tags": "",
-        "producer": "",
+        "producer": "Cromwell Productions",
         "running_time": 55,
         "image": "https://m.media-amazon.com/images/I/51gdh6xYgWL._AC_UF894,1000_QL80_.jpg",
         "description": "Journey back over a thousand years to uncover the vibrant world behind the so-called 'Dark Ages.' Through stunning archaeological discoveries, reconstructed villages, and expert insight, this absorbing documentary reveals how Anglo-Saxon farmers, craftsmen, warriors, and kings built the foundations of modern England—from magnificent treasures like Sutton Hoo to everyday life in hall and field."
@@ -662,7 +662,7 @@
         "series": 0,
         "series position": 0,
         "tags": "Episodes",
-        "producer": "",
+        "producer": "Channel 4",
         "running_time": 745,
         "image": "https://images-eu.ssl-images-amazon.com/images/I/61jhda3g+WL._AC_UL600_SR600,600_.jpg",
         "description": "Architect George Clarke follows passionate homeowners as they risk their savings and sanity to rescue Britain's most extraordinary derelict buildings and transform them into unique modern homes. From crumbling Victorian water towers and medieval churches to windswept coastal forts, George uncovers the hidden social history of each landmark while guiding ambitious renovations from ruin to reality."
@@ -701,7 +701,7 @@
         "series": "The Fall",
         "series position": 1,
         "tags": "Episodes",
-        "producer": "",
+        "producer": "BBC",
         "running_time": 690,
         "image": "https://m.media-amazon.com/images/I/71QjjdWIyVL._AC_UF894,1000_QL80_.jpg",
         "description": "When a series of chilling, meticulously planned murders terrorizes Belfast, cool-headed Metropolitan Police Superintendent Stella Gibson (Gillian Anderson) is brought in to lead the hunt. Unknown to the police, the killer is Paul Spector (Jamie Dornan), a seemingly devoted husband and bereavement counsellor hiding a dark double life—igniting a tense psychological duel between hunter and prey."
@@ -714,7 +714,7 @@
         "series": "",
         "series position": "",
         "tags": "",
-        "producer": "",
+        "producer": "Tresco Estate",
         "running_time": 65,
         "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSYdA_qtCZjJW10xgazA2E5BZ16T3qd_TW0hAdJFgU6lo6WgJrPcnRq-P8&s=10",
         "description": "Step inside a botanical paradise twenty-eight miles off the Cornish coast. Founded in 1834 around the ruins of a Benedictine priory, Tresco's world-famous Abbey Garden flourishes with over 20,000 exotic plants from the Southern Hemisphere thanks to the Isles of Scilly's mild microclimate. This captivating documentary explores all four seasons of this island sanctuary and the dedicated gardeners who keep its rare treasures blooming."
@@ -805,7 +805,7 @@
         "series": "",
         "series position": "",
         "tags": "",
-        "producer": "",
+        "producer": "BBC",
         "running_time": 91,
         "image": "https://image.tmdb.org/t/p/w500/ww8nEKv3gPOfIkRMGS2A3j566Fr.jpg",
         "description": "Attempting to film Laurence Sterne's famously 'unfilmable' 18th-century novel Tristram Shandy proves to be sheer comedic chaos! Steve Coogan and Rob Brydon star as thinly veiled, hilariously insecure versions of themselves—bickering over teeth whitening, screen time, and Al Pacino impressions while an eccentric crew struggles to keep a period costume drama from falling apart behind the scenes."
@@ -834,7 +834,7 @@
         "producer": "Columbia Pictures",
         "running_time": 82,
         "image": "https://m.media-amazon.com/images/I/917l3G7HgPL._AC_UF894,1000_QL80_.jpg",
-        "description": "Hang ten with Cody Maverick (Shia LaBeouf), an ambitious young rockhopper penguin from Shiverpool, Antarctica, who dreams of becoming a world champion surfer. Followed by a documentary camera crew to the Big Z Memorial Surf Off on tropical Pen Gu Island, Cody quickly learns that winning isn't everything when he meets Geek (Jeff Bridges), a washed-up surf legend with plenty to teach him about riding the waves."
+        "description": "Grab your board and catch the ultimate wave in this hilarious animated mockumentary! Teenaged rockhopper penguin Cody Maverick (voiced by Shia LaBeouf) leaves behind his chilly Antarctic hometown to compete in the prestigious Big Z Memorial Surf Off on tropical Pen Gu Island. Along the way, Cody discovers that true champions aren't defined by winning—thanks to a laid-back local surfer (Jeff Bridges) harbouring a legendary secret."
       },
       "BK": {
         "title": "Babar et le Père Noël",
@@ -844,10 +844,10 @@
         "series": "",
         "series position": "",
         "tags": "",
-        "producer": "",
+        "producer": "Nelvana",
         "running_time": 31,
         "image": "https://static.fnac-static.com/multimedia/Images/FR/NR/d9/af/3e/4108249/1540-1/tsp20130902121446/Babar-roi-des-elephants-Le-triomphe-de-Babar-Babar-et-le-Pere-Noel-Coffret.jpg",
-        "description": "When the children of Celesteville write a letter asking Father Christmas to visit the Land of the Elephants, King Babar sets off on a snowy expedition across Europe to find him in person. Braving mountain blizzards and mischievous dwarfs, Babar discovers Father Christmas's secret workshop—and returns home with a festive surprise that brings Christmas magic to the entire kingdom."
+        "description": "Festive magic comes to Celesteville! When King Babar's children write a heartfelt letter inviting Father Christmas to visit the Land of the Elephants for the very first time, Babar sets off on a wintry expedition across the snowy north to find him—dodging the sneaky schemes of rival Rataxes to ensure his family gets the Christmas surprise of a lifetime."
       },
       "BL": {
         "title": "The Magic Roundabout",
@@ -860,7 +860,7 @@
         "producer": "Bootleg",
         "running_time": 260,
         "image": "https://lemezkucko.hu/image/data/2022_11/01_trm.jpg",
-        "description": "'Time for bed!' Step into the enchanting garden of Bois Joli with Dougal the sugar-loving Skye terrier, Zebedee the spring-loaded jack-in-the-box, Brian the snail, Ermintrude the opera-singing cow, and Dylan the hippy rabbit. Narrated with dry wit and surreal charm by Eric Thompson, these beloved classic episodes capture the whimsical magic that delighted generations of British viewers."
+        "description": "Time for bed, said Zebedee! Step into the Enchanted Garden with Dougal the sugar-obsessed Skye terrier, Ermintrude the opera-singing cow, Brian the cautious snail, and Dylan the laid-back rabbit. Narrated with dry wit and surreal charm by Eric Thompson, these classic stop-motion episodes offer a nostalgic treat for children and grown-ups alike."
       },
       "BM": {
         "title": "Mr. Popper's Penguins",
@@ -873,7 +873,7 @@
         "producer": "20th Century Fox",
         "running_time": 90,
         "image": "https://m.media-amazon.com/images/I/81ylVx3PlIL._AC_UF894,1000_QL80_.jpg",
-        "description": "High-flying New York property developer Tom Popper (Jim Carrey) has worked his way to the top at the expense of his family—until his estranged explorer father leaves him an unexpected inheritance: six live Gentoo penguins! Turning his sleek Manhattan apartment into a snowy winter wonderland, these mischievous feathered houseguests turn Tom's life upside down and teach him what truly matters."
+        "description": "High-flying Manhattan property developer Tom Popper (Jim Carrey) has sacrificed his marriage and family life in pursuit of career success—until he inherits a crate from his late adventurer father containing six mischievous gentoo penguins! Turning his sleek New York apartment into a winter wonderland, Popper's feathered houseguests turn his orderly life upside down and teach him what really matters."
       },
       "BN": {
         "title": "The March of the Penguins",
@@ -886,7 +886,7 @@
         "producer": "Warner Bros.",
         "running_time": 85,
         "image": "https://m.media-amazon.com/images/I/91GLkUGOH8L._AC_UF894,1000_QL80_.jpg",
-        "description": "Every winter in the frozen wilderness of Antarctica, thousands of emperor penguins embark on an astonishing, perilous seventy-mile trek across the ice to their traditional breeding grounds. Winner of the Academy Award for Best Documentary Feature, Luc Jacquet's breathtaking film captures the extraordinary devotion, endurance, and teamwork required to raise a chick in the harshest environment on Earth."
+        "description": "Narrated by Morgan Freeman, this Academy Award-winning nature documentary follows the extraordinary annual journey of Antarctica's emperor penguins. Braving blinding blizzards, sub-zero temperatures, and treacherous predators across hundreds of miles of frozen wilderness, devoted mothers and fathers endure unimaginable hardship to bring a single precious chick into the world."
       },
       "BO": {
         "title": "Octonauts: To The Gups!",
@@ -896,10 +896,10 @@
         "series": "Octonauts",
         "series position": 1,
         "tags": "",
-        "producer": "",
+        "producer": "BBC",
         "running_time": 80,
         "image": "https://m.media-amazon.com/images/I/81QkHO7ZafL._AC_UF894,1000_QL80_.jpg",
-        "description": "Sound the Octo-Alert! Join Captain Barnacles, Lieutenant Kwazii, and Medic Peso as they dive beneath the waves in their fleet of specialised underwater Gup vehicles to explore the ocean, rescue stranded sea creatures, and protect marine habitats in this action-packed collection of deep-sea adventures."
+        "description": "Sound the Octo-Alert! Join brave polar bear Captain Barnacles, daring pirate cat Kwazii, and kind-hearted medic Peso Penguin as they dive beneath the waves in their fleet of aquatic Gup vehicles. Across nine action-packed underwater missions—including a festive race to the North Pole—the Octonauts explore mysterious ocean depths and rescue sea creatures in need."
       },
       "BP": {
         "title": "The Best Exotic Marigold Hotel",
@@ -912,20 +912,20 @@
         "producer": "20th Century Fox",
         "running_time": 118,
         "image": "https://m.media-amazon.com/images/I/81QkHO7ZafL._AC_UF894,1000_QL80_.jpg",
-        "description": "Lured by advertisements for a newly restored luxury retreat in Jaipur, a group of British retirees—including Judi Dench, Bill Nighy, Maggie Smith, and Tom Wilkinson—arrives in India only to find a charmingly dilapidated palace run by an eternally optimistic young manager (Dev Patel). Immersed in the vibrant sights and sounds of Rajasthan, each discovers that life and love can begin again when you least expect it."
+        "description": "Hoping to stretch their pensions in sun-drenched luxury, a group of British retirees—including Judi Dench, Bill Nighy, Maggie Smith, and Tom Wilkinson—decides to 'outsource' their retirement to a newly restored palace in Jaipur. Arriving to find the hotel considerably less grand than advertised, the newcomers are swept up in the vibrant chaos of India—and discover that life and love can begin again at any age."
       },
       "BQ": {
         "title": "The Gilbert and Sullivan Collection",
-        "genre": "Musicals",
         "location": "Big shelf",
+        "genre": "Musical",
         "condition": "U",
         "series": "",
         "series position": "",
         "tags": "Classics,Episodes",
-        "producer": "",
+        "producer": "BBC",
         "running_time": 1300,
         "image": "https://i.discogs.com/Ir9seJS1LYUjmO8ZT8rmJ55aPGhFILhnb6MuFhPweZI/rs:fit/g:sm/q:90/h:600/w:414/czM6Ly9kaXNjb2dz/LWRhdGFiYXNlLWlt/YWdlcy9SLTI0NDEw/NTIyLTE2NjIzODA1/MTEtNjk4Ny5qcGVn.jpeg",
-        "description": "Celebrate the wit, satire, and sparkling melodies of Victorian theatre's greatest partnership! This comprehensive collection brings together classic productions of W.S. Gilbert and Arthur Sullivan's beloved Savoy operas—including The Mikado, H.M.S. Pinafore, The Pirates of Penzance, and The Gondoliers—packed with patter songs, topsy-turvy plots, and timeless British humour."
+        "description": "Raise the curtain on Victorian comic opera at its finest! Featuring sparkling productions of beloved classics including The Mikado, H.M.S. Pinafore, and The Pirates of Penzance, this treasury of W.S. Gilbert and Arthur Sullivan's wit and melody brims with patter songs, pompous admirals, and topsy-turvy romance."
       },
       "BR": {
         "title": "Passchendaele",
@@ -935,10 +935,10 @@
         "series": "",
         "series position": "",
         "tags": "",
-        "producer": "",
+        "producer": "Alliance Films",
         "running_time": 109,
         "image": "https://m.media-amazon.com/images/I/81OcN3-JjAL._AC_UF894,1000_QL80_.jpg",
-        "description": "Wounded and traumatised on the Western Front, Canadian soldier Michael Dunne (Paul Gross) returns home to Calgary, where he falls in love with Sarah (Caroline Dhavernas), a courageous nurse hiding a painful secret. When Sarah's asthmatic younger brother enlists and is sent to Belgium, Michael re-enlists to protect him—leading both men into the mud, blood, and heroism of the 1917 Battle of Passchendaele."
+        "description": "Wounded in France during the First World War, haunted Canadian soldier Michael Dunne (Paul Gross) returns home to Calgary and falls in love with Sarah Mann (Caroline Dhavernas), a compassionate nurse hiding a family secret. When Sarah's young brother enlists and is sent to the front, Michael returns to the mud-choked trenches of Belgium—determined to protect him amidst the carnage of the 1917 Battle of Passchendaele."
       },
       "BS": {
         "title": "Cropredy Bells",
@@ -948,10 +948,10 @@
         "series": "",
         "series position": "",
         "tags": "",
-        "producer": "",
+        "producer": "Woodworm Records",
         "running_time": 30,
         "image": "https://i.ebayimg.com/images/g/rKgAAeSwCqtqjbgk/s-l1600.jpg",
-        "description": "Set in the picturesque Oxfordshire village of Cropredy, this charming short documentary celebrates the enduring English tradition of church bell-ringing, exploring the history, craftsmanship, and camaraderie of the local ringers who keep the bells pealing across the countryside."
+        "description": "Every August, the quiet Oxfordshire village of Cropredy transforms into the beating heart of British folk-rock as thousands gather for Fairport Convention's legendary annual festival. This charming short documentary captures the music, camaraderie, and rural traditions—including the village's famous bell-ringers—that make Cropredy a cherished summer pilgrimage."
       },
       "BT": {
         "title": "Prince Caspian",
@@ -964,7 +964,7 @@
         "producer": "Disney",
         "running_time": 144,
         "image": "https://m.media-amazon.com/images/I/61homAPCdCL._AC_UF894,1000_QL80_.jpg",
-        "description": "One year after their first adventure—yet 1,300 years in Narnian time—Peter, Susan, Edmund, and Lucy are summoned back to a land conquered by the ruthless Telmarines. Joining forces with the rightful heir, young Prince Caspian (Ben Barnes), and a band of hidden Narnian creatures, the Pevensie siblings must rally an army and find Aslan to restore magic and freedom to the realm."
+        "description": "One year after their first adventure, the four Pevensie siblings are magically summoned back to Narnia—only to discover that over 1,300 years have passed and their beloved kingdom has fallen under the brutal rule of the Telmarines. Joining forces with the rightful heir, young Prince Caspian (Ben Barnes), and a band of talking beasts, the children must rally Narnia's mythical creatures to reclaim the throne."
       },
       "BU": {
         "title": "Horrible Histories: The Movie",
@@ -977,7 +977,7 @@
         "producer": "BBC",
         "running_time": 92,
         "image": "https://m.media-amazon.com/images/I/81aT4Wk9LiL._AC_UF894,1000_QL80_.jpg",
-        "description": "History has never been so rotten! When cowardly Roman teenager Atti (Sebastian Croft) annoys Emperor Nero (Craig Roberts), he is posted to cold, wet Britannia—where he is promptly captured by Orla (Emilia Jones), a feisty Celtic girl determined to become a warrior. Together, this unlikely duo gets swept up in Queen Boudicca's (Kate Nash) fiery rebellion against Rome in a riotous comedy packed with catchy songs and familiar British faces."
+        "description": "History has never been so rotten! Banished to dreary Roman Britain by Emperor Nero (Craig Roberts), spoilt teenager Atti (Sebastian Croft) is captured by Orla (Emilia Jones), a feisty Celtic girl determined to prove herself as a warrior. Packed with catchy songs, gross-out gags, and familiar faces from the hit BBC series, this raucous family comedy pits the mighty Roman Empire against Queen Boudicca's rebellious Britons."
       },
       "BV": {
         "title": "Gulliver's Travels",
@@ -987,10 +987,10 @@
         "series": "",
         "series position": "",
         "tags": "Classics",
-        "producer": "",
+        "producer": "Paramount Pictures",
         "running_time": 77,
         "image": "https://m.media-amazon.com/images/I/518GMfyuFmL._AC_UF894,1000_QL80_.jpg",
-        "description": "Shipwrecked in a violent storm, English sailor Lemuel Gulliver washes ashore on the mysterious island of Lilliput—only to wake up tied down by hundreds of tiny inhabitants just six inches tall! Towering over his miniature hosts, Gulliver becomes their unlikely protector, mediating a bitter feud between rival kingdoms in Max Fleischer's enchanting 1939 animated adaptation of Jonathan Swift's classic tale."
+        "description": "Shipwrecked during a raging storm, English sailor Lemuel Gulliver washes ashore on the island of Lilliput—where the miniature citizens are just six inches tall! Towering like a giant over his tiny hosts, Gulliver becomes an unlikely hero who must broker peace and foil a treacherous plot between two warring kingdoms in Max Fleischer's enchanting 1939 animated adaptation of Jonathan Swift's classic tale."
       },
       "BW": {
         "title": "Ghosts Series 3",
@@ -1003,7 +1003,7 @@
         "producer": "BBC",
         "running_time": 198,
         "image": "https://cdn.hmv.com/r/w-640/hmv/files/54/54cf4f2b-118d-4c26-a93b-530b48927b49.jpg",
-        "description": "Life—and afterlife—at crumbling Button House is busier than ever! As Alison (Charlotte Ritchie) and Mike (Kiell Smith-Bynoe) try to turn the stately pile into a thriving events venue, their squabbling spectral housemates contend with a historical documentary crew, a mysterious newcomer claiming to be Alison's long-lost half-sister, and unexpected revelations from beyond the grave."
+        "description": "Life at crumbling Button House is as lively as ever for Alison (Charlotte Ritchie), Mike (Kiell Smith-Bynoe), and their bickering band of spectral housemates! From a historical documentary crew filming on the estate to a mystery guest who claims to be the rightful heir, the spirits meddle, scheme, and haunt their way through another gloriously funny series of the hit BBC sitcom."
       },
       "BX": {
         "title": "Men in Black trilogy",
@@ -1016,7 +1016,7 @@
         "producer": "Sony Pictures",
         "running_time": 101,
         "image": "https://m.media-amazon.com/images/I/51ameJ9ZDfL._AC_UF894,1000_QL80_.jpg",
-        "description": "Suit up and put on your sunglasses! Deadpan veteran Agent K (Tommy Lee Jones) and wisecracking recruit Agent J (Will Smith) police the universe's scum hiding in plain sight on Earth in all three sci-fi comedy blockbusters. From giant space cockroaches and rogue intergalactic monarchs to a time-travelling mission back to 1969, the Men in Black keep the galaxy safe—and wipe your memory before you know it."
+        "description": "Sharp black suits, neuralyzers, and galaxy-saving banter! Follow deadpan veteran Agent K (Tommy Lee Jones) and wisecracking rookie Agent J (Will Smith) across all three sci-fi comedy blockbusters as they police extraterrestrial activity on Earth—battling bug-eyed intergalactic terrorists, rogue alien queens, and time-travelling assassins to keep humanity blissfully unaware of the aliens next door."
       },
       "BY": {
         "title": "Logan's Run",
@@ -1026,10 +1026,10 @@
         "series": "",
         "series position": "",
         "tags": "",
-        "producer": "Warner Bros.",
+        "producer": "Metro-Goldwyn-Mayer",
         "running_time": 114,
         "image": "https://m.media-amazon.com/images/I/81JAqL18-uL._AC_UF894,1000_QL80_.jpg",
-        "description": "In the 23rd century, survivors of an ecological disaster live in a hedonistic domed metropolis where every desire is fulfilled—on one chilling condition: at the age of thirty, everyone must undergo 'Carrousel', a lethal ritual disguised as rebirth. When elite enforcer Logan 5 (Michael York) is ordered to infiltrate a group of rebels seeking a mythical refuge called Sanctuary, he becomes a fugitive hunted by his own partner."
+        "description": "In the 23rd century, the survivors of civilization live inside a pleasure-filled domed city where nobody is permitted to live past the age of thirty—when every citizen must undergo the fiery ritual of 'Carrousel.' When Sandman enforcer Logan 5 (Michael York) is ordered to infiltrate and destroy a secret sanctuary for fugitives, he and Jessica 6 (Jenny Agutter) flee into the ruined outside world in search of freedom."
       },
       "BZ": {
         "title": "Brazil",
@@ -1042,7 +1042,7 @@
         "producer": "20th Century Fox",
         "running_time": 136,
         "image": "https://m.media-amazon.com/images/I/71AISJFWPIL._AC_UF894,1000_QL80_.jpg",
-        "description": "In a retro-futuristic totalitarian society choked by paperwork and plumbing malfunctions, daydreaming civil servant Sam Lowry (Jonathan Pryce) escapes his drab existence by imagining himself as a winged superhero rescuing a beautiful damsel. When a squashed beetle causes a catastrophic clerical error—and Sam meets the real-life woman from his dreams (Kim Greist)—he becomes an enemy of the state in Terry Gilliam's darkly hilarious dystopian masterpiece."
+        "description": "In a retro-futuristic, hyper-bureaucratic dystopia choked by ductwork and paperwork, mild-mannered government clerk Sam Lowry (Jonathan Pryce) escapes his drab reality through vivid daydreams of rescuing a mysterious woman. When a clerical typo causes an innocent man to be arrested instead of a rogue heating engineer (Robert De Niro), Sam's quest to fix the mistake turns him into an enemy of the state in Terry Gilliam's dark, visionary satire."
       },
       "CA": {
         "title": "Vikings",
@@ -1055,7 +1055,7 @@
         "producer": "BBC",
         "running_time": 177,
         "image": "https://m.media-amazon.com/images/I/91s9udH1saL._AC_UF894,1000_QL80_.jpg",
-        "description": "Historian Neil Oliver travels across Scandinavia, Britain, Iceland, and Greenland to uncover the true story behind one of history's most feared and misunderstood peoples. Exploring ancient ship burials, pagan ritual sites, and far-flung trading routes, this gripping BBC documentary reveals how the Vikings evolved from fierce seafaring raiders into skilled explorers, craftsmen, and Christian kings."
+        "description": "Historian Neil Oliver sails across Scandinavia, Britain, and beyond to uncover the real story behind the Vikings—separating bloodthirsty myth from remarkable reality. Drawing on stunning archaeological finds and Norse sagas, this absorbing BBC series reveals how fearless seafarers, shrewd traders, and master shipbuilders reshaped medieval Europe from Lindisfarne to Constantinople."
       },
       "CB": {
         "title": "Mamma Mia! Here We Go Again",
@@ -1068,7 +1068,7 @@
         "producer": "Universal Studios",
         "running_time": 58,
         "image": "https://m.media-amazon.com/images/I/91gMNM6GcbL._AC_UF894,1000_QL80_.jpg",
-        "description": "Return to the sun-drenched Greek island of Kalokairi for another joyful celebration of ABBA's greatest hits! As Sophie (Amanda Seyfried) prepares to reopen her late mother's hotel, flashbacks to 1979 reveal how a young, free-spirited Donna (Lily James) arrived on the island and met the three men who changed her life forever—culminating in a show-stopping surprise arrival from Cher."
+        "description": "Return to the sun-drenched Greek island of Kalokairi for another joyful celebration of ABBA's greatest hits! As Sophie (Amanda Seyfried) prepares to reopen her late mother's hotel, flashbacks to 1979 reveal how a young, free-spirited Donna (Lily James) arrived on the island and swept Sam, Bill, and Harry off their feet—culminating in a show-stopping surprise arrival from Cher."
       },
       "CC": {
         "title": "Miss Peregrine's Home for Peculiar Children",
@@ -1081,7 +1081,7 @@
         "producer": "20th Century Fox",
         "running_time": 121,
         "image": "https://m.media-amazon.com/images/I/81OCotOXKZL._AC_UF894,1000_QL80_.jpg",
-        "description": "Following clues left behind by his late grandfather, sixteen-year-old Jake (Asa Butterfield) travels to a remote Welsh island and stumbles upon a secret time loop set in September 1943. There, Miss Peregrine (Eva Green) shelters a group of extraordinary youngsters with uncanny abilities—and Jake must discover his own hidden 'peculiarity' to protect his new friends from monstrous, invisible predators."
+        "description": "Following clues left behind by his beloved grandfather, teenager Jake (Asa Butterfield) travels to a remote Welsh island and stumbles into a hidden time loop protecting a secluded orphanage run by the enigmatic Miss Peregrine (Eva Green). Befriending children with extraordinary abilities—from controlling fire to floating in mid-air—Jake must help defend his new friends from monstrous, invisible predators."
       },
       "CD": {
         "title": "Mississippi Burning",
@@ -1091,10 +1091,10 @@
         "series": "",
         "series position": "",
         "tags": "",
-        "producer": "20th Century Fox",
+        "producer": "Metro-Goldwyn-Mayer",
         "running_time": 121,
         "image": "https://m.media-amazon.com/images/I/81tYu7AIprL._AC_UF894,1000_QL80_.jpg",
-        "description": "Summer 1964. When three civil rights workers vanish in a racially divided Mississippi town, two mismatched FBI agents—by-the-book Northern liberal Alan Ward (Willem Dafoe) and streetwise former Southern sheriff Rupert Anderson (Gene Hackman)—arrive to investigate. Met with a wall of silence, local police complicity, and Ku Klux Klan terror, the pair must bend the rules to bring the truth to light."
+        "description": "Inspired by the true events of 1964, two mismatched FBI agents—streetwise former Southern sheriff Rupert Anderson (Gene Hackman) and by-the-book Northern idealist Alan Ward (Willem Dafoe)—arrive in a deeply segregated Mississippi town to investigate the disappearance of three civil rights workers. Met with a wall of silence, intimidation, and Ku Klux Klan terror, the pair clashes over how far to bend the rules to bring the killers to justice."
       },
       "CE": {
         "title": "Rik Mayall Presents",
@@ -1104,10 +1104,10 @@
         "series": "",
         "series position": "",
         "tags": "",
-        "producer": "",
+        "producer": "ITV",
         "running_time": 300,
         "image": "https://m.media-amazon.com/images/I/81a1xmtwJoL._AC_UF894,1000_QL80_.jpg",
-        "description": "Comedy dynamo Rik Mayall showcases his manic brilliance and pitch-black wit in this anthology of standalone comic dramas. From a sleazy game-show host and a dysfunctional family holiday to a deluded small-time crook, each twisted tale pairs Mayall with top British talent—including Helena Bonham Carter, Amanda Donohoe, and Michael Palin—for a masterclass in subversive humour."
+        "description": "Comedy anarchic genius Rik Mayall showcases his versatility in this collection of darkly comic standalone dramas. Whether playing a self-deluded theatre actor staging a disastrous Macbeth, a hapless suburban husband tangled in blackmail, or a scheming opportunist out of his depth, Mayall brings trademark manic energy and razor-sharp wit to every twisted tale."
       },
       "CF": {
         "title": "The Railway Children",
@@ -1117,10 +1117,10 @@
         "series": "",
         "series position": "",
         "tags": "Classics",
-        "producer": "",
+        "producer": "EMI Films",
         "running_time": 101,
         "image": "https://m.media-amazon.com/images/I/81YXwavKUwL._AC_UF894,1000_QL80_.jpg",
-        "description": "When their father is mysteriously taken away from their comfortable London home, Bobbie (Jenny Agutter), Peter, and Phyllis move with their mother to a modest cottage beside a Yorkshire railway line. Befriending the station porter Perks (Bernard Cribbins) and waving daily to the passing steam trains, the children embark on heartwarming adventures as they work to clear their father's name in Lionel Jeffries's timeless classic."
+        "description": "When their father is mysteriously taken away from their comfortable Edwardian London home, Roberta (Jenny Agutter), Peter, and Phyllis move with their mother to a modest cottage beside a Yorkshire railway line. Befriending kindly station porter Perks (Bernard Cribbins) and waving to the passing trains every day, the children embark on heartwarming adventures while working to clear their father's name."
       },
       "CG": {
         "title": "Shaun the Sheep: We Wish Ewe a Merry Christmas",
@@ -1133,7 +1133,7 @@
         "producer": "Studiocanal",
         "running_time": 56,
         "image": "https://whs.dmmserver.com/media/640/50552018/5055201840776.jpg",
-        "description": "Christmas has come to Mossy Bottom Farm, and Shaun and the flock are ready for festive fun! From deck-the-halls disasters and snowed-in shenanigans to trying to keep Bitzer and the Farmer out of trouble, this collection of classic Aardman stop-motion capers is packed with woolly winter cheer."
+        "description": "There's festive mayhem down at Mossy Bottom Farm! When the Farmer finds himself snowed in on Christmas Eve without any decorations or cheer, Shaun, Bitzer, and the flock take matters into their own hooves—raiding the farmhouse to deck the halls and deliver a woollen winter wonderland in this baah-rilliant collection of Aardman stop-motion adventures."
       },
       "CH": {
         "title": "The Other Boleyn Girl",
@@ -1146,20 +1146,20 @@
         "producer": "Universal Studios",
         "running_time": 111,
         "image": "https://m.media-amazon.com/images/I/718bSEvkIUL._AC_UF894,1000_QL80_.jpg",
-        "description": "Driven by their father's ruthless ambition, sisters Anne (Natalie Portman) and Mary Boleyn (Scarlett Johansson) are thrust into the glittering, treacherous Tudor court to vie for the affections of King Henry VIII (Eric Bana). What begins as a bid to advance their family's fortune soon turns into a bitter rivalry between the two sisters, reshaping the destiny of England forever."
+        "description": "Driven by their family's ruthless ambition, sisters Anne (Natalie Portman) and Mary Boleyn (Scarlett Johansson) are thrust into the dangerous glamour of King Henry VIII's (Eric Bana) Tudor court to vie for the monarch's affection. What begins as a bid to secure their family's fortune soon turns into a bitter rivalry of passion, betrayal, and political intrigue that changes the course of English history."
       },
       "CI": {
         "title": "Leningrad Cowboys: Global Balalaira Show",
-        "genre": "Musicals",
+        "genre": "Musical",
         "location": "Big shelf",
         "condition": "U",
         "series": "Leningrad Cowboys",
         "series position": 1,
         "tags": "",
-        "producer": "",
+        "producer": "Leningrad Cowboys Ltd",
         "running_time": 118,
         "image": "https://m.media-amazon.com/images/I/41vXg-MyQqL._AC_UF894,1000_QL80_.jpg",
-        "description": "Quiffs high and winkle-pickers polished, Finland's wildest rock 'n' roll export reunites with the 100-strong Russian Alexandrov Red Army Choir and Ensemble in Helsinki's Senate Square for an unforgettable musical extravaganza! Featuring outrageous covers of rock, pop, and folk classics alongside guest stars from around the globe, this spectacular concert film is pure, glorious kitsch."
+        "description": "Sporting sky-high quiffs and impossibly pointy shoes, Finland's cult comedy-rock legends the Leningrad Cowboys take over Helsinki's Senate Square for an extravagant live spectacle! Joined by the full might of the Russian Red Army Choir, a big band, and international guest stars, the band delivers bombastic, tongue-in-cheek covers of rock and pop classics."
       },
       "CJ": {
         "title": "Percy jackson and the Lightning Thief",
@@ -1172,7 +1172,7 @@
         "producer": "20th Century Fox",
         "running_time": 113,
         "image": "https://m.media-amazon.com/images/I/91-PEqHPZbL._AC_UF894,1000_QL80_.jpg",
-        "description": "Trouble-prone teenager Percy Jackson (Logan Lerman) gets the shock of his life when he discovers he is a demigod—the modern-day son of Poseidon, Greek god of the sea. Framed for stealing Zeus's master lightning bolt, Percy must journey across America with his satyr protector Grover and demigod warrior Annabeth to retrieve the weapon from the Underworld before war erupts on Mount Olympus."
+        "description": "Dyslexic teenager Percy Jackson (Logan Lerman) has always felt out of place—until he discovers he is the demigod son of Greek sea god Poseidon! Framed for stealing Zeus's master lightning bolt, Percy sets off on a cross-country quest with his satyr protector Grover and fierce warrior Annabeth (Alexandra Daddario), battling Medusa, minotaurs, and the gods of Mount Olympus to prevent a celestial war."
       },
       "CK": {
         "title": "Percy jackson: Sea of Monsters",
@@ -1185,7 +1185,7 @@
         "producer": "20th Century Fox",
         "running_time": 101,
         "image": "https://m.media-amazon.com/images/I/91wjTVr8cFL._AC_UF894,1000_QL80_.jpg",
-        "description": "When the magical barrier protecting Camp Half-Blood is poisoned, Percy Jackson (Logan Lerman) and his friends—joined by his newly discovered cyclops half-brother Tyson—must venture into the perilous Sea of Monsters, known to mortals as the Bermuda Triangle. Their mission: recover the mythical Golden Fleece before a vengeful demigod uses it to resurrect the titan Kronos."
+        "description": "When the magical barrier protecting Camp Half-Blood is poisoned by a deadly enemy, Percy Jackson (Logan Lerman) and his friends must voyage into the uncharted waters of the Sea of Monsters—known to mortals as the Bermuda Triangle. Joined by his newly discovered cyclops half-brother Tyson, Percy races to recover the mythical Golden Fleece before an ancient Titan rises to destroy Olympus."
       },
       "CL": {
         "title": "Calvary",
@@ -1195,10 +1195,10 @@
         "series": "",
         "series position": "",
         "tags": "",
-        "producer": "",
+        "producer": "20th Century Fox",
         "running_time": 98,
         "image": "https://m.media-amazon.com/images/I/81bWWVVkoIL._AC_UF894,1000_QL80_.jpg",
-        "description": "During Sunday confession in a windswept County Sligo parish, good-hearted Father James (Brendan Gleeson) is told by an unseen penitent that he will be murdered on the beach in seven days' time—not for anything he has done, but because he is an innocent priest. Over one haunting, darkly comic week, Father James tends to his eccentric, troubled flock while awaiting his fate."
+        "description": "During Sunday confession in a picturesque Irish coastal village, decent, sharp-tongued priest Father James (Brendan Gleeson) is told by an unseen parishioner that he will be murdered on the beach in seven days' time—not because he did anything wrong, but precisely because he is a good man. Over one tense week, Father James tends to his eccentric, troubled flock while facing his approaching fate with grace and dark humour."
       },
       "CM": {
         "title": "Bean: The Ultimate Disaster Movie",
@@ -1211,7 +1211,7 @@
         "producer": "Universal Studios",
         "running_time": 85,
         "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT2ym96xNTEaNW8B1DBa_BDFP_zcAOtFfH6jrXIOhOFU_KjyIvpvKh-O1-n&s=10",
-        "description": "Desperate to get rid of their most incompetent gallery attendant, London's Royal National Gallery sends Mr. Bean (Rowan Atkinson) to Los Angeles as a 'distinguished art scholar' for the unveiling of Whistler's Mother. Moving in with hapless curator David Langley (Peter MacNicol), Bean leaves a trail of domestic devastation—and accidentally ruins America's most priceless painting."
+        "description": "Eager to get rid of their most disastrous security guard, London's Royal National Gallery dispatches the hapless Mr. Bean (Rowan Atkinson) to Los Angeles as a 'distinguished art scholar' for the unveiling of Whistler's Mother. Moving in with unsuspecting curator David Langley (Peter MacNicol), Bean leaves a trail of ruined paintings, baffled dignitaries, and slapstick chaos across California."
       },
       "CN": {
         "title": "Home Alone",
@@ -1224,7 +1224,7 @@
         "producer": "20th Century Fox",
         "running_time": 98,
         "image": "https://m.media-amazon.com/images/I/9132z4nqMzL._AC_UF894,1000_QL80_.jpg",
-        "description": "When the sprawling McCallister family rushes off to Paris for Christmas and accidentally leaves eight-year-old Kevin (Macaulay Culkin) behind in Chicago, the cheeky youngster thinks his wish for peace and quiet has come true. That is, until two bumbling burglars (Joe Pesci and Daniel Stern) target the house—prompting Kevin to rig an ingenious gauntlet of painful festive booby traps."
+        "description": "When the sprawling McCallister family rushes off to Paris for Christmas, eight-year-old Kevin (Macaulay Culkin) is accidentally left behind all by himself! At first, having the house to himself is a kid's dream come true—until two bumbling burglars (Joe Pesci and Daniel Stern) target the neighbourhood, forcing Kevin to defend his home with an arsenal of ingenious, painful booby traps."
       },
       "CO": {
         "title": "Robin Hood",
@@ -1237,7 +1237,7 @@
         "producer": "Disney",
         "running_time": 80,
         "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSOjIjokC-Ry9xEAdoaKZlR6fhMhstoqAi8VyhTlyHuGy6iGw3yCsGvMU-7&s=10",
-        "description": "Oo-de-lally! Disney's beloved animated classic reimagines the legend of Sherwood Forest with an unforgettable animal cast. Joined by his loyal bear companion Little John, dashing fox outlaw Robin Hood outwits the greedy Prince John and his hissing advisor Sir Hiss—robbing from the rich, giving to the poor, and winning the heart of fair Maid Marian."
+        "description": "Oo-de-lally! Disney reimagines the legendary outlaw of Sherwood Forest as a dashing fox who, alongside his loyal bear sidekick Little John, robs from the greedy Prince John and his scheming snake advisor Sir Hiss to give back to the overtaxed townsfolk of Nottingham. Packed with toe-tapping songs, archery tournaments, and daring disguises, it's timeless family fun."
       },
       "CP": {
         "title": "5 Children & It",
@@ -1250,7 +1250,7 @@
         "producer": "20th Century Fox",
         "running_time": 85,
         "image": "https://m.media-amazon.com/images/I/51vb1X0YaAL._AC_UF894,1000_QL80_.jpg",
-        "description": "Packed off to stay with their eccentric uncle (Kenneth Branagh) in a seaside mansion during the First World War, five siblings discover a secret passage leading to a grumpy, centuries-old Sand Fairy known as the Psammead (voiced by Eddie Izzard). Granted one wish a day that vanishes at sunset, the children quickly learn that getting what you ask for leads to hilarious, magical mayhem in this adaptation of E. Nesbit's classic."
+        "description": "Sent to stay at their eccentric uncle's sprawling coastal mansion during the First World War, five siblings discover a secret passage leading to a private beach—and a grumpy, centuries-old Sand Fairy voiced by Eddie Izzard! Capable of granting one wish a day until sunset, the Psammead's magic turns every wild wish into an unexpected comic catastrophe in this charming adaptation of E. Nesbit's classic novel."
       },
       "CQ": {
         "title": "Heidi",
@@ -1263,7 +1263,7 @@
         "producer": "Universal Studios",
         "running_time": 99,
         "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT6E1nCWVawg6Np9ZbNkbzpfFcTfjC6lrMLdDbfFOgpDTNOw8PENjuBTSk&s=10",
-        "description": "Orphaned young Heidi (Emma Bolger) melts the heart of her gruff, reclusive grandfather (Max von Sydow) when she goes to live with him in his idyllic Swiss Alpine cabin. Uprooted and sent to Frankfurt to become a companion to a wheelchair-bound girl, homesick Heidi longs for the mountain air, her goatherd friend Peter, and the only true home she has ever known."
+        "description": "Orphaned young Heidi is taken high into the Swiss Alps to live with her gruff, reclusive grandfather, whose icy heart soon melts under her infectious warmth and love for mountain life. Torn away from her beloved peaks and sent to Frankfurt as a companion to a wheelchair-bound girl, Heidi longs for home in this heartwarming adaptation of Johanna Spyri's beloved tale."
       },
       "CR": {
         "title": "Black Beauty",
@@ -1276,7 +1276,7 @@
         "producer": "Warner Bros.",
         "running_time": 85,
         "image": "https://m.media-amazon.com/images/I/71L4bHDaSML._AC_UF894,1000_QL80_.jpg",
-        "description": "Told from the horse's own perspective, this moving adaptation of Anna Sewell's beloved novel traces the remarkable life of Black Beauty from his idyllic youth on a lush English country estate to the harsh, bustling streets of Victorian London. Passing through the hands of kind masters and cruel owners alike, Beauty endures every hardship with courage and grace before an emotional reunion."
+        "description": "Told from the horse's own perspective, Anna Sewell's classic tale follows the spirited thoroughbred Black Beauty from his idyllic youth on a lush English country estate through the triumphs and hardships of Victorian England. Sold from kind masters to cruel cab drivers, Beauty endures every trial with quiet nobility in hopes of finding a safe home once more."
       },
       "CS": {
         "title": "Source Code",
@@ -1286,10 +1286,10 @@
         "series": "",
         "series position": "",
         "tags": "",
-        "producer": "",
+        "producer": "Studiocanal",
         "running_time": 89,
         "image": "https://m.media-amazon.com/images/I/81JgsD1EoIL._AC_UF894,1000_QL80_.jpg",
-        "description": "Waking up aboard a Chicago commuter train in the body of another man, US Army helicopter pilot Captain Colter Stevens (Jake Gyllenhaal) has just eight minutes before a catastrophic bomb detonates. Part of a top-secret government programme, Colter must repeatedly relive the final moments of the doomed journey to identify the bomber and prevent a second, devastating attack on the city."
+        "description": "Decorated helicopter pilot Captain Colter Stevens (Jake Gyllenhaal) wakes up aboard a Chicago commuter train in the body of another man—just eight minutes before a devastating bomb rips the carriage apart. Trapped in a top-secret government experiment, Stevens is sent back into those final eight minutes again and again to unmask the bomber before a second, catastrophic attack strikes downtown Chicago."
       },
       "CT": {
         "title": "Hidalgo",
@@ -1299,10 +1299,270 @@
         "series": "",
         "series position": "",
         "tags": "",
-        "producer": "",
+        "producer": "Disney",
         "running_time": 130,
         "image": "https://m.media-amazon.com/images/I/818SPNcWZPL._AC_UF894,1000_QL80_.jpg",
-        "description": "In 1890, down-on-his-luck American dispatch rider Frank T. Hopkins (Viggo Mortensen) and his beloved mustang Hidalgo are invited by a wealthy Arabian sheikh (Omar Sharif) to enter the Ocean of Fire—a gruelling 3,000-mile survival race across the Arabian Desert. Battling sandstorms, locusts, and ruthless rivals determined to stop a foreigner from winning, man and horse push their endurance to the limit."
+        "description": "In 1890, disillusioned former cavalry dispatch rider Frank T. Hopkins (Viggo Mortensen) and his beloved mixed-breed mustang Hidalgo are invited to compete in the 'Ocean of Fire'—a gruelling 3,000-mile survival race across the Arabian desert traditionally reserved for purebred Arabian horses. Battling scorching sandstorms, rival riders, and treacherous plots, man and horse fight to prove their worth against the odds."
+      },
+      "CU": {
+        "title": "The Quiet Man",
+        "genre": "Drama",
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "",
+        "series position": "",
+        "tags": "",
+        "producer": "Republic Pictures",
+        "running_time": 129,
+        "image": "https://m.media-amazon.com/images/I/919SZR5newL._AC_UF894,1000_QL80_.jpg",
+        "description": "Haunted by a tragedy in the ring, retired American boxer Sean Thornton (John Wayne) returns to his idyllic Irish birthplace of Innisfree seeking a peaceful life—and swiftly falls for fiery local beauty Mary Kate Danaher (Maureen O'Hara). When Mary Kate's blustering brother (Victor McLaglen) refuses to hand over her dowry, Sean's vow never to fight again is put to the ultimate test in John Ford's Oscar-winning classic."
+      },
+      "CV": {
+        "title": "Elizabeth: The Golden Age",
+        "genre": "Drama,Historic Fiction",
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Elizabeth",
+        "series position": 2,
+        "tags": "",
+        "producer": "Universal Studios",
+        "running_time": 110,
+        "image": "https://www.cinematerial.com/p/500x/z2yi4dim/elizabeth-the-golden-age-british-dvd-movie-cover.jpg?v=1456254151",
+        "description": "Cate Blanchett reprises her acclaimed role as Queen Elizabeth I in this opulent historical drama set in 1585. Threatened by Catholic plots at home, the treachery of Mary, Queen of Scots, and the looming invasion of King Philip II's mighty Spanish Armada, the Virgin Queen must also wrestle with forbidden feelings for dashing seafarer Sir Walter Raleigh (Clive Owen)."
+      },
+      "CW": {
+        "title": "Greyfriars Bobby",
+        "genre": "Drama",
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "",
+        "series position": "",
+        "tags": "",
+        "producer": "Disney",
+        "running_time": 87,
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR7HKjS6f7oIm73GjpSex0jtHbtJIP5oAxujlax4qwl52mNLDpD9wRtbm0&s=10",
+        "description": "Based on the beloved true Scottish legend, this heartwarming Disney classic tells the story of Bobby, a loyal Skye terrier in Victorian Edinburgh who refuses to leave his late master's grave in Greyfriars Kirkyard. Enchanting the local townsfolk with his devotion, Bobby sparks a city-wide battle to save him from the pound when the Lord Provost steps in to protect Edinburgh's most famous dog."
+      },
+      "CX": {
+        "title": "The Borrowers Series One",
+        "genre": "Fiction,Children",
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "The Borrowers",
+        "series position": 1,
+        "tags": "Classics,Episodes",
+        "producer": "BBC",
+        "running_time": 171,
+        "image": "https://m.media-amazon.com/images/I/814mso46e9L._AC_UF350,350_QL50_.jpg",
+        "description": "Beneath the floorboards of a grand country house live the Clock family—Pod (Ian Holm), Homily (Penelope Wilton), and young Arrietty—tiny people just inches tall who survive by 'borrowing' everyday odds and ends from the 'human beans' upstairs. When Arrietty strikes up a friendship with a lonely boy, their secret world is threatened by a scheming housekeeper in this magical BBC adaptation of Mary Norton's classic."
+      },
+      "CY": {
+        "title": "Rio",
+        "genre": "Children",
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "",
+        "series position": "",
+        "tags": "",
+        "producer": "20th Century Fox",
+        "running_time": 91,
+        "image": "https://m.media-amazon.com/images/I/91wPtl9uq7L._AC_UF894,1000_QL80_.jpg",
+        "description": "Pampered, flightless blue macaw Blu (voiced by Jesse Eisenberg) enjoys a cosy domesticated life in snowy Minnesota—until he discovers he is the last male of his species and is whisked off to vibrant Rio de Janeiro to meet fiercely independent Jewel (Anne Hathaway). Kidnapped by exotic bird smugglers amid the dazzling chaos of Carnival, the mismatched pair must learn to work together—and for Blu to finally spread his wings."
+      },
+      "CZ": {
+        "title": "The Mummy Returns",
+        "genre": "Horror,Comedy",
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "The Mummy",
+        "series position": 2,
+        "tags": "",
+        "producer": "Universal Studios",
+        "running_time": 125,
+        "image": "https://m.media-amazon.com/images/I/81BxzJfGi6L._AC_UF894,1000_QL80_.jpg",
+        "description": "Ten years after defeating Imhotep, married adventurers Rick (Brendan Fraser) and Evelyn O'Connell (Rachel Weisz) are thrust back into peril when a sinister cult resurrects the cursed high priest in London—and kidnaps their young son Alex, who has accidentally put on the mystical Bracelet of Anubis. Racing across Egypt, the O'Connells must stop Imhotep from seizing control of the fearsome Scorpion King's army."
+      },
+      "DA": {
+        "title": "Oliver!",
+        "genre": "Musical",
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "",
+        "series position": "",
+        "tags": "",
+        "producer": "Columbia Pictures",
+        "running_time": 144,
+        "image": "https://cdn.hmv.com/r/w-640/hmv/files/51/514ca734-dfdc-4ce1-9232-07a4e562cb4b.jpg",
+        "description": "Winner of six Academy Awards including Best Picture, Carol Reed's exuberant musical brings Charles Dickens's Oliver Twist to dazzling life! After daring to ask for more gruel in a grim Victorian workhouse, young orphan Oliver (Mark Lester) flees to London, falling in with the nimble-fingered Artful Dodger (Jack Wild) and Fagin's (Ron Moody) gang of pickpockets—while the menacing Bill Sikes (Oliver Reed) lurks in the shadows."
+      },
+      "DB": {
+        "title": "Tom's Midnight Garden",
+        "genre": "Fiction,Children",
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "",
+        "series position": "",
+        "tags": "Classics",
+        "producer": "Metro-Goldwyn-Mayer",
+        "running_time": 103,
+        "image": "https://m.media-amazon.com/images/I/A1lmCvNkeLL._AC_UF894,1000_QL80_.jpg",
+        "description": "Quarantined in his aunt and uncle's cramped flat while his brother recovers from measles, bored young Tom Long hears the antique grandfather clock in the hall strike thirteen—and opens the back door onto a sun-drenched Victorian garden that shouldn't exist! Stepping back in time each night, Tom befriends a lonely Victorian girl named Hatty in this enchanting adaptation of Philippa Pearce's beloved novel."
+      },
+      "DC": {
+        "title": "Jaws",
+        "genre": "Horror,Fiction",
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "",
+        "series position": "",
+        "tags": "",
+        "producer": "Universal Studios",
+        "running_time": 119,
+        "image": "https://m.media-amazon.com/images/I/71Z6SSR5isL._AC_UF894,1000_QL80_.jpg",
+        "description": "Just when you thought it was safe to go back in the water... When a gigantic, man-eating great white shark terrorises the summer resort of Amity Island, police chief Martin Brody (Roy Scheider) joins forces with marine biologist Matt Hooper (Richard Dreyfuss) and grizzled shark hunter Quint (Robert Shaw) to hunt the beast down in Steven Spielberg's nerve-shredding original summer blockbuster."
+      },
+      "DD": {
+        "title": "Titanic",
+        "genre": "Drama,Fiction",
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "",
+        "series position": "",
+        "tags": "",
+        "producer": "20th Century Fox",
+        "running_time": 189,
+        "image": "https://m.media-amazon.com/images/I/714-Er-OVhL._AC_UF894,1000_QL80_.jpg",
+        "description": "James Cameron's eleven-Oscar-winning epic sweeps aboard the ill-fated RMS Titanic on its maiden voyage in April 1912. Penniless artist Jack Dawson (Leonardo DiCaprio) and stifled upper-class debutante Rose DeWitt Bukater (Kate Winslet) defy rigid Edwardian class divides to fall passionately in love—until the 'unsinkable' liner strikes an iceberg in the freezing North Atlantic, turning romance into a desperate fight for survival."
+      },
+      "DE": {
+        "title": "The Truman Show",
+        "genre": "Comedy",
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "",
+        "series position": "",
+        "tags": "",
+        "producer": "Paramount Pictures",
+        "running_time": 99,
+        "image": "https://m.media-amazon.com/images/I/81ZX2z5Re-L._AC_UF894,1000_QL80_.jpg",
+        "description": "Affable insurance salesman Truman Burbank (Jim Carrey) lives a seemingly idyllic life in the sunny coastal town of Seahaven—completely unaware that his entire existence is a 24-hour global reality TV show filmed inside a colossal domed studio! When strange glitches begin to pierce his manufactured reality, Truman sets out to uncover the truth behind his scripted world in Peter Weir's prescient satirical masterpiece."
+      },
+      "DF": {
+        "title": "Little Shop of Horrors",
+        "genre": "Comedy,Musical",
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "",
+        "series position": "",
+        "tags": "",
+        "producer": "Warner Bros.",
+        "running_time": 90,
+        "image": "https://m.media-amazon.com/images/I/51ATZ0QR0RL._AC_UF894,1000_QL80_.jpg",
+        "description": "Needy Skid Row florist Seymour Krelborn (Rick Moranis) dreams of winning the heart of his sweet co-worker Audrey (Ellen Greene)—and suddenly finds fame and fortune thanks to 'Audrey II,' a bizarre exotic plant he discovers after a total eclipse. There's just one catch: the fast-growing, foul-mouthed botanical monster thrives on fresh human blood! Frank Oz directs this riotous, toe-tapping cult musical."
+      },
+      "DG": {
+        "title": "Prime Suspect Complete Collection (Discs 6-10)",
+        "genre": "Detective,Crime Fiction",
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Prime Suspect",
+        "series position": 2,
+        "tags": "Episodes",
+        "producer": "ITV",
+        "running_time": 626,
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGIxQueZ2tP3ILTJWUOGD1d65HfkaRCIeJDaYL2FhPrYXcZEUjHleqds8&s=10",
+        "description": "Helen Mirren gives a towering, multi-award-winning performance as Detective Chief Inspector Jane Tennison in the acclaimed later chapters of Lynda La Plante's groundbreaking ITV crime drama. Battling institutional sexism, personal demons, and brutal killers across London, Tennison tackles disturbing cases ranging from child exploitation to war crimes and a haunting final investigation on the brink of retirement."
+      },
+      "DH": {
+        "title": "Crash",
+        "genre": "Detective,Drama,Crime Fiction",
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "",
+        "series position": "",
+        "tags": "",
+        "producer": "20th Century Fox",
+        "running_time": 107,
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRZ-7PCxzkIkUb5k7V_sVLNaoH1At8ahvwoupnzccA1V3ZDjdgiECCQtGY&s=10",
+        "description": "Over thirty-six turbulent hours in Los Angeles, the lives of a diverse cross-section of strangers—including a district attorney (Brendan Fraser) and his anxious wife (Sandra Bullock), a prejudiced police officer (Matt Dillon), a Persian shopkeeper, and two carjackers—collide in a chain reaction of fear, prejudice, and unexpected grace in Paul Haggis's Best Picture Oscar-winning ensemble drama."
+      },
+      "DI": {
+        "title": "Pillars of the Earth",
+        "genre": "Fiction,Drama",
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "",
+        "series position": "",
+        "tags": "Episodes",
+        "producer": "Sony Pictures",
+        "running_time": 428,
+        "image": "https://m.media-amazon.com/images/I/91L9e1rC1WL._AC_UF894,1000_QL80_.jpg",
+        "description": "Set in 12th-century England during a bloody war of royal succession, this lavish adaptation of Ken Follett's sweeping bestseller chronicles the decades-long struggle to build a soaring Gothic cathedral in the town of Kingsbridge. Featuring Ian McShane, Rufus Sewell, Matthew Macfadyen, and Eddie Redmayne, it weaves together ambition, treachery, devotion, and forbidden love."
+      },
+      "DJ": {
+        "title": "The Last King of Scotland",
+        "genre": "Drama,Fiction",
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "",
+        "series position": "",
+        "tags": "",
+        "producer": "20th Century Fox",
+        "running_time": 117,
+        "image": "https://m.media-amazon.com/images/I/71FfTGAwE1L._AC_UF894,1000_QL80_.jpg",
+        "description": "Seeking adventure in 1970s Uganda, idealistic young Scottish doctor Nicholas Garrigan (James McAvoy) catches the eye of newly installed President Idi Amin (Forest Whitaker, in an Oscar-winning tour de force) and becomes his personal physician and confidant. Seduced at first by Amin's charisma and wealth, Nicholas soon awakens to the dictator's escalating paranoia and brutality—trapped inside a deadly regime with no easy escape."
+      },
+      "DK": {
+        "title": "Rabbit-proof Fence",
+        "genre": "Drama",
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "",
+        "series position": "",
+        "tags": "",
+        "producer": "Miramax",
+        "running_time": 89,
+        "image": "https://m.media-amazon.com/images/I/91nZB1Gq+fL._AC_UF894,1000_QL80_.jpg",
+        "description": "Based on an extraordinary true story set in 1931 Western Australia. Forcibly removed from their Aboriginal mothers under a government assimilation policy and sent to a remote settlement camp, three young girls—Molly, Daisy, and Gracie—stage a daring escape and embark on an epic 1,500-mile journey on foot, following the continent-spanning rabbit-proof fence home while evading relentless trackers."
+      },
+      "DL": {
+        "title": "No Sex Please We're British",
+        "genre": "Comedy",
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "",
+        "series position": "",
+        "tags": "Classics",
+        "producer": "Columbia Pictures",
+        "running_time": 84,
+        "image": "https://m.media-amazon.com/images/I/71WG2dec9SL._AC_UF894,1000_QL80_.jpg",
+        "description": "Stuffed-shirt assistant bank manager Peter Hunter (Ian Ogilvy) and his new bride Penny (Susan Penhaligon) find their respectable suburban life plunged into uproar when a Scandinavian mail-order mix-up floods their flat with crates of explicit pornography! Enlisting Peter's frantic colleague Brian (Ronnie Corbett) to dispose of the contraband before his mother-in-law, the bank inspector, and the police find out, farce ensues at breakneck speed."
+      },
+      "DM": {
+        "title": "The Walking Dead Complete First Series",
+        "genre": "Horror",
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "",
+        "series position": "",
+        "tags": "Episodes",
+        "producer": "One Entertainment",
+        "running_time": 282,
+        "image": "https://uk.static.webuy.com/product_images/DVD/DVD%20TV%20&%20Documentary/5030305514822_l.jpg",
+        "description": "Waking from a coma in an abandoned Georgia hospital, sheriff's deputy Rick Grimes (Andrew Lincoln) discovers that the world he knew has been overrun by flesh-eating 'walkers.' Setting out across a desolate landscape to find his wife and son, Rick joins a desperate band of survivors in Atlanta—where the living can prove just as dangerous as the dead."
+      },
+      "DN": {
+        "title": "Anastasia",
+        "genre": "Children",
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "",
+        "series position": "",
+        "tags": "Classics",
+        "producer": "20th Century Fox",
+        "running_time": 90,
+        "image": "https://m.media-amazon.com/images/I/51Wm3nCLPPL._AC_UF894,1000_QL80_.jpg",
+        "description": "Swept away from St. Petersburg during the Russian Revolution with amnesia, young orphan Anya (voiced by Meg Ryan) teams up with charming con man Dimitri (John Cusack) and ex-aristocrat Vlad (Kelsey Grammer) on a journey to Paris to claim a royal reward—unaware that she may truly be the lost Grand Duchess Anastasia, or that the undead sorcerer Rasputin (Christopher Lloyd) is plotting her doom."
       }
     }
   }
