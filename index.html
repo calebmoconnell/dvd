@@ -780,11 +780,18 @@
 
       values = values.filter(v => v !== '' && v !== '0');
 
-      // Include "Classics" in the genre filter when tagged with "classics"
-      if ((lowerKey === 'genre' || lowerKey === 'genres') && hasTag(item, 'classics')) {
-        if (!values.some(v => v.toLowerCase() === 'classics')) {
-          values.push('Classics');
-        }
+      // Include tag-derived genres ("Classics", "Christmas") in the genre filter & landing cards
+      if (lowerKey === 'genre' || lowerKey === 'genres') {
+        const tagDerivedGenres = [
+          { tag: 'classics', label: 'Classics' },
+          { tag: 'christmas', label: 'Christmas' }
+        ];
+
+        tagDerivedGenres.forEach(({ tag, label }) => {
+          if (hasTag(item, tag) && !values.some(v => v.toLowerCase() === label.toLowerCase())) {
+            values.push(label);
+          }
+        });
       }
 
       return values;
