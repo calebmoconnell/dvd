@@ -595,8 +595,8 @@
         "condition": "U",
         "series": "The Tunnel",
         "series_position": 3,
-        "episodes": 10,
-        "episode_runtime": 46,
+        "episodes": 6,
+        "episode_runtime": 48,
         "tags": [
           "Episodes"
         ],
@@ -1362,7 +1362,7 @@
         "tags": [
           "Classics"
         ],
-        "producer": "",
+        "producer": "Fleischer Studios",
         "running_time": 77,
         "image": "https://m.media-amazon.com/images/I/518GMfyuFmL._AC_UF894,1000_QL80_.jpg",
         "description": "Shipwrecked during a violent storm, English sailor Lemuel Gulliver washes ashore on the island of Lilliput—where the tiny inhabitants tie him down as a terrifying giant, before he becomes their greatest champion against a rival kingdom in this classic adaptation of Jonathan Swift's satirical tale.",
@@ -1475,7 +1475,7 @@
         "series_position": 2,
         "tags": null,
         "producer": "Universal Studios",
-        "running_time": 58,
+        "running_time": 114,
         "image": "https://m.media-amazon.com/images/I/91gMNM6GcbL._AC_UF894,1000_QL80_.jpg",
         "description": "Return to the sun-drenched Greek island of Kalokairi in this sparkling ABBA-fuelled sequel and prequel! As Sophie (Amanda Seyfried) prepares to reopen her late mother Donna's hotel, flashbacks to 1979 reveal how a free-spirited young Donna (Lily James) arrived on the island and fell for the three men who changed her life forever.",
         "episodes": null,
@@ -2441,7 +2441,8 @@
         "series_position": 1,
         "tags": [
           "Episodes",
-          "animated"
+          "animated",
+          "Christmas"
         ],
         "producer": "20th Century Fox",
         "running_time": 110,
@@ -2461,7 +2462,8 @@
         "series_position": 2,
         "tags": [
           "Episodes",
-          "animated"
+          "animated",
+          "Christmas"
         ],
         "producer": "20th Century Fox",
         "running_time": 85,
@@ -2580,7 +2582,7 @@
           "Episodes",
           "animated"
         ],
-        "producer": "",
+        "producer": "FilmFair",
         "running_time": 210,
         "episodes": 14,
         "episode_runtime": 15,
@@ -2653,7 +2655,7 @@
         "series_position": 1,
         "tags": null,
         "producer": "Universal Studios",
-        "running_time": 73,
+        "running_time": 108,
         "episodes": null,
         "episode_runtime": null,
         "image": "https://m.media-amazon.com/images/I/51BRaPizHnL._AC_UF894,1000_QL80_.jpg",
@@ -2920,7 +2922,7 @@
         "description": "Step beyond the castle walls and battlefield legends to discover what everyday existence was really like in the Middle Ages. Through expert historical insight and vivid recreations filmed in a reconstructed medieval village, this absorbing documentary explores the work, faith, food, and survival of ordinary people across medieval Britain."
       },
       "FD": {
-        "title": "Le adventures de Babar",
+        "title": "Les adventures de Babar",
         "genre": [
           "Children"
         ],
@@ -2931,7 +2933,7 @@
         "tags": [
           "animated"
         ],
-        "producer": "",
+        "producer": "Nelvana",
         "running_time": 50,
         "episode_runtime": null,
         "episodes": null,
@@ -3042,7 +3044,7 @@
         "series": "James Bond",
         "series_position": 22,
         "tags": null,
-        "producer": "Metro-Goldwyn_Mayers",
+        "producer": "Metro-Goldwyn-Mayer",
         "running_time": 138,
         "episode_runtime": null,
         "episodes": null,
@@ -3059,7 +3061,7 @@
         "series": "James Bond",
         "series_position": 24,
         "tags": null,
-        "producer": "Metro-Goldwyn_Mayers",
+        "producer": "Metro-Goldwyn-Mayer",
         "running_time": 137,
         "episode_runtime": null,
         "episodes": null,
@@ -3170,7 +3172,7 @@
         "tags": [
           "Classics"
         ],
-        "producer": "Freemantle Media",
+        "producer": "Fremantle Media",
         "running_time": 198,
         "episode_runtime": null,
         "episodes": null,
@@ -3223,7 +3225,7 @@
         "location": "Big shelf",
         "condition": "U",
         "series": "The Simpsons",
-        "series_position": 4,
+        "series_position": 3,
         "tags": [
           "Episodes",
           "animated"
@@ -3615,13 +3617,13 @@
         "location": "Big shelf",
         "condition": "U",
         "series": "The Simpsons",
-        "series_position": 3,
+        "series_position": 4,
         "tags": [
           "animated"
         ],
         "producer": "20th Century Fox",
         "running_time": 552,
-        "episode_runtime": null,
+        "episode_runtime": 23,
         "episodes": 24,
         "image": "https://m.media-amazon.com/images/I/9191eiPeJaL._AC_UF894,1000_QL80_.jpg",
         "description": "The Simpsons continue their third season with stories about family, Springfield, and the everyday misadventures of Homer and Bart."
@@ -3640,7 +3642,7 @@
         ],
         "producer": "Warner Bros.",
         "running_time": 120,
-        "episode_runtime": null,
+        "episode_runtime": 20,
         "episodes": 6,
         "image": "https://m.media-amazon.com/images/I/81Kt8tUX2FL._AC_UF894,1000_QL80_.jpg",
         "description": "Penelope Pitstop races through a series of comic dangers while the Hooded Claw and his gang attempt to stop her inheritance plans."
@@ -3678,7 +3680,7 @@
         ],
         "producer": "Oliver Postgate",
         "running_time": 180,
-        "episode_runtime": null,
+        "episode_runtime": 26,
         "episodes": 7,
         "image": "https://www.filmandtvfavourites.com/store2/images/bagpussclassics.jpg",
         "description": "A saggy old cloth cat and his shop companions bring toys to life and investigate the stories behind forgotten objects."
@@ -4032,7 +4034,7 @@
           "Episodes",
           "animated"
         ],
-        "producer": null,
+        "producer": "Hanna-Barbera Productions",
         "running_time": 132,
         "image": "https://m.media-amazon.com/images/I/815kcPd6bbL._AC_UF894,1000_QL80_.jpg",
         "description": "A collection of animated Wacky Races episodes featuring Dick Dastardly, Muttley and the rest of the colorful competitors.",
@@ -4072,7 +4074,7 @@
           "Episodes",
           "animated"
         ],
-        "producer": null,
+        "producer": "Hanna-Barbera Productions",
         "running_time": 126,
         "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRA6eDoRT6O-j1MPjAVvuNmzQmh6vnFZMmX5j4jkSPIS7Qe1kLmuwtkWyI&s=10",
         "description": "A collection of animated Wacky Races episodes featuring Dick Dastardly, Muttley and the rest of the colorful competitors.",
@@ -4092,7 +4094,7 @@
           "Episodes",
           "animated"
         ],
-        "producer": null,
+        "producer": "Hanna-Barbera Productions",
         "running_time": 127,
         "image": "https://m.media-amazon.com/images/I/51yagTLZPUL._AC_UF894,1000_QL80_.jpg",
         "description": "A collection of animated Wacky Races episodes featuring Dick Dastardly, Muttley and the rest of the colorful competitors.",
