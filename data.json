@@ -136,7 +136,7 @@
         "producer": "20th Century Fox",
         "running_time": 118,
         "image": "https://m.media-amazon.com/images/I/51V65BFFY8L._AC_UF894,1000_QL80_.jpg",
-        "description": "On a snowy Christmas Eve in Washington, D.C., a rogue team of elite military commandos led by a ruthless mercenary (William Sadler) seizes Dulles International Airport to rescue a South American drug lord from extradition. With thousands of holiday travelers trapped in the air and fuel running out, the terrorists have planned for every contingency except one: off-duty NYPD cop John McClane (Bruce Willis), gripped with a deadly sense of déjà vu.",
+        "description": "On a snowy Christmas Eve in Washington, D.C., a rogue team of elite military commandos led by a ruthless mercenary (William Sadler) seizes Dulles International Airport to rescue a South American drug lord from extradition. With thousands of holiday travellers trapped in the air and fuel running out, the terrorists have planned for every contingency except one: off-duty NYPD cop John McClane (Bruce Willis), gripped with a deadly sense of déjà vu.",
         "episodes": null,
         "episode_runtime": null
       },
@@ -640,7 +640,7 @@
         "episode_runtime": 61,
         "episodes": 10,
         "image": "https://m.media-amazon.com/images/I/81TmyNxDL4L._AC_UF894,1000_QL80_.jpg",
-        "description": "The reckoning has arrived. Freed from their programmed loops, Dolores (Evan Rachel Wood), Maeve (Thandiwe Newton), and the awakened hosts rise up in bloody rebellion against their human creators, plunging the luxury theme park into total chaos. As guests fight to survive and dark secrets about Delos's true purpose emerge, every path leads toward a mysterious destination known as The Door."
+        "description": "The reckoning has arrived. Freed from their programmed loops, Dolores (Evan Rachel Wood), Maeve (Thandiwe Newton), and the awakened hosts rise up in bloody rebellion against their human creators, plunging the luxury theme park into total chaos. As guests fight to survive and dark secrets about Delos's true purpose emerge, every path leads towards a mysterious destination known as The Door."
       },
       "AJ": {
         "title": "New Tricks Series 3",
@@ -1068,7 +1068,7 @@
         "producer": "Warner Bros.",
         "running_time": 95,
         "image": "https://cdn.hmv.com/r/w-640/hmv/files/4d/4dcacfa0-961b-4014-a359-616ddfddfcdb.jpg",
-        "description": "Academy Award-winning director Peter Jackson brings the First World War to breathtaking, immediate life using cutting-edge restoration, colorization, and 3D technology on century-old Imperial War Museum footage. Narrated exclusively through the authentic voices of British veterans, this deeply moving tribute transforms grainy silent images into vivid human reality, capturing the camaraderie, humor, and horror of life on the Western Front.",
+        "description": "Academy Award-winning director Peter Jackson brings the First World War to breathtaking, immediate life using cutting-edge restoration, colourisation, and 3D technology on century-old Imperial War Museum footage. Narrated exclusively through the authentic voices of British veterans, this deeply moving tribute transforms grainy silent images into vivid human reality, capturing the camaraderie, humour, and horror of life on the Western Front.",
         "episodes": null,
         "episode_runtime": null
       },
@@ -4037,7 +4037,7 @@
         "producer": "Hanna-Barbera",
         "running_time": 132,
         "image": "https://m.media-amazon.com/images/I/815kcPd6bbL._AC_UF894,1000_QL80_.jpg",
-        "description": "A collection of animated Wacky Races episodes featuring Dick Dastardly, Muttley and the rest of the colorful competitors.",
+        "description": "A collection of animated Wacky Races episodes featuring Dick Dastardly, Muttley and the rest of the colourful competitors.",
         "episodes": 12,
         "episode_runtime": 11
       },
@@ -4077,7 +4077,7 @@
         "producer": "Hanna-Barbera",
         "running_time": 126,
         "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRA6eDoRT6O-j1MPjAVvuNmzQmh6vnFZMmX5j4jkSPIS7Qe1kLmuwtkWyI&s=10",
-        "description": "A collection of animated Wacky Races episodes featuring Dick Dastardly, Muttley and the rest of the colorful competitors.",
+        "description": "A collection of animated Wacky Races episodes featuring Dick Dastardly, Muttley and the rest of the colourful competitors.",
         "episodes": 11,
         "episode_runtime": 11
       },
@@ -4097,9 +4097,338 @@
         "producer": "Hanna-Barbera",
         "running_time": 127,
         "image": "https://m.media-amazon.com/images/I/51yagTLZPUL._AC_UF894,1000_QL80_.jpg",
-        "description": "A collection of animated Wacky Races episodes featuring Dick Dastardly, Muttley and the rest of the colorful competitors.",
+        "description": "A collection of animated Wacky Races episodes featuring Dick Dastardly, Muttley and the rest of the colourful competitors.",
         "episodes": 11,
         "episode_runtime": 11
+      },
+      "HO": {
+        "title": "The Young Ones Series 1",
+        "genre": [
+          "Comedy"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "The Young Ones",
+        "series_position": 1,
+        "tags": [
+          "Episodes"
+        ],
+        "producer": "BBC",
+        "running_time": 160,
+        "episode_runtime": 28,
+        "episodes": 6,
+        "image": "https://m.media-amazon.com/images/I/5157AQ896GL._AC_UF350,350_QL50_.jpg",
+        "description": "Four broke students share a chaotic house in London, where arguments, scheming and spectacular mishaps are all part of everyday life."
+      },
+      "HP": {
+        "title": "10 Rillington Place",
+        "genre": [
+          "Crime Fiction",
+          "Drama"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": null,
+        "series_position": null,
+        "tags": [
+          "Classics"
+        ],
+        "producer": "Columbia Pictures",
+        "running_time": 111,
+        "episode_runtime": null,
+        "episodes": null,
+        "image": "https://m.media-amazon.com/images/I/71IEVn9cuiL._AC_UF350,350_QL80_.jpg",
+        "description": "A tense account of the murders committed by British serial killer John Christie and the wrongful execution of Timothy Evans."
+      },
+      "HQ": {
+        "title": "Life after People Series 1",
+        "genre": [
+          "Documentary"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Life After People",
+        "series_position": 1,
+        "tags": [
+          "Episodes"
+        ],
+        "producer": "History Channel",
+        "running_time": 450,
+        "episode_runtime": 45,
+        "episodes": 10,
+        "image": "https://m.media-amazon.com/images/I/51Wp0WLGDyL._AC_UF894,1000_QL80_.jpg",
+        "description": "A documentary series imagining how buildings, transport and the wider environment would change if humanity disappeared."
+      },
+      "HR": {
+        "title": "A little piece of sunshine",
+        "genre": [
+          "Drama",
+          "Fiction"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": null,
+        "series_position": null,
+        "tags": null,
+        "producer": "ITV",
+        "running_time": 97,
+        "episode_runtime": null,
+        "episodes": null,
+        "image": "https://emmmuksebaylti.blob.core.windows.net/prodimages/5037115315533.jpg",
+        "description": "A Scotland Yard detective and a Miami cop team up on a Caribbean island on the brink of independence after the British governor is assassinated—exposing cartel ties, crooked politics, and danger at every turn."
+      },
+      "HS": {
+        "title": "The Hollow Crown",
+        "genre": [
+          "Historic Fiction",
+          "Drama"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "The Hollow Crown",
+        "series_position": 1,
+        "tags": [
+          "Episodes",
+          "Classics"
+        ],
+        "producer": "BBC",
+        "running_time": 505,
+        "episode_runtime": 168,
+        "episodes": 3,
+        "image": "https://m.media-amazon.com/images/I/91XvL27NHTL._AC_UF894,1000_QL80_.jpg",
+        "description": "The BBC adaptation brings Shakespeare’s history plays about Richard II, Henry IV and Henry V to the screen with an acclaimed cast."
+      },
+      "HT": {
+        "title": "The price of the Bride",
+        "genre": [
+          "Drama",
+          "Fiction"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": null,
+        "series_position": null,
+        "tags": null,
+        "producer": "ITV",
+        "running_time": 98,
+        "episode_runtime": null,
+        "episodes": null,
+        "image": "https://m.media-amazon.com/images/I/611k7jp-aKL._AC_UF894,1000_QL80_.jpg",
+        "description": "American and British intelligence agents race to determine whether a high-ranking KGB defector is telling the truth—or whether he is a decoy in a deadly plot."
+      },
+      "HU": {
+        "title": "Pride and extreme prejudice",
+        "genre": [
+          "Drama",
+          "Fiction"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": null,
+        "series_position": null,
+        "tags": null,
+        "producer": "ITV",
+        "running_time": 97,
+        "episode_runtime": null,
+        "episodes": null,
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRbGQeVItTAea9xj4AvPwu2MPetCyjiDaf2BKxx8mDbF00gadQVw4vdCEY&s=10",
+        "description": "Both the CIA and the KGB hunt down a West German intelligence operative (Brian Dennehy) who goes rogue in East Germany after acquiring top-secret Soviet military plans."
+      },
+      "HV": {
+        "title": "The Italian Job",
+        "genre": [
+          "Action",
+          "Comedy",
+          "Crime Fiction"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": null,
+        "series_position": null,
+        "tags": [
+          "Classics"
+        ],
+        "producer": "Paramount Pictures",
+        "running_time": 99,
+        "episode_runtime": null,
+        "episodes": null,
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSRW1xZ8eTn2Z-A7FTsuGVgv7bgWj144ogHLYUW8T7DQj8FaJmto2RqHtY&s=10",
+        "description": "A daring gold robbery in Turin is planned by a criminal gang using a fleet of Mini Coopers, but double-crossing and traffic chaos threaten the scheme."
+      },
+      "HW": {
+        "title": "Galaxy Quest",
+        "genre": [
+          "Science Fiction",
+          "Comedy"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": null,
+        "series_position": null,
+        "tags": [
+          "Classics"
+        ],
+        "producer": "DreamWorks",
+        "running_time": 102,
+        "episode_runtime": null,
+        "episodes": null,
+        "image": "https://m.media-amazon.com/images/I/51Fq7hJlNeL._AC_UF894,1000_QL80_.jpg",
+        "description": "The forgotten cast of a cancelled science-fiction television series are mistaken for real space heroes by aliens seeking help against a deadly enemy."
+      },
+      "HX": {
+        "title": "Edge of Darkness",
+        "genre": [
+          "Drama",
+          "Detective"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Edge of Darkness",
+        "series_position": 1,
+        "tags": [
+          "Episodes",
+          "Classics"
+        ],
+        "producer": "BBC",
+        "running_time": 314,
+        "episode_runtime": 52,
+        "episodes": 6,
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT5PHEmMLcVwaY-yRnUNSZ9aNsddnlvdYfDHl5eMHUQvNJAl4myJ7k7GIhQ&s=10",
+        "description": "When a police officer investigates his activist daughter’s murder, he uncovers a conspiracy involving British nuclear policy and a clandestine security organisation."
+      },
+      "HY": {
+        "title": "The life and loves of a she-devil",
+        "genre": [
+          "Drama",
+          "Comedy"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "The life and loves of a she-devil",
+        "series_position": 1,
+        "tags": [
+          "Episodes",
+          "Classics"
+        ],
+        "producer": "BBC",
+        "running_time": 230,
+        "episode_runtime": 58,
+        "episodes": 4,
+        "image": "https://m.media-amazon.com/images/I/718ezRlceeL._AC_UF894,1000_QL80_.jpg",
+        "description": "A mother abandoned by her unfaithful husband sets out on an elaborate and ruthless programme of revenge in this dark BBC satire."
+      },
+      "HZ": {
+        "title": "Ightam Mote: the ten million pound house",
+        "genre": [
+          "Documentary"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": null,
+        "series_position": null,
+        "tags": null,
+        "producer": "BBC",
+        "running_time": 60,
+        "episode_runtime": null,
+        "episodes": null,
+        "image": "https://m.media-amazon.com/images/M/MV5BNmZhMDIxM2UtNzRhYy00NjlhLWIxOTItNmZiZTY5YjM1Njk3XkEyXkFqcGc@._V1_.jpg",
+        "description": "A documentary visits Ightham Mote, the historic Kent manor house and its remarkable conservation work."
+      },
+      "IA": {
+        "title": "Grantchester series 1",
+        "genre": [
+          "Detective",
+          "Drama"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Grantchester",
+        "series_position": 1,
+        "tags": [
+          "Episodes"
+        ],
+        "producer": "ITV",
+        "running_time": 275,
+        "episode_runtime": 46,
+        "episodes": 6,
+        "image": "https://m.media-amazon.com/images/I/91rPyKwq9OL._AC_UF894,1000_QL80_.jpg",
+        "description": "In 1950s Cambridgeshire, a vicar and a detective constable form an unlikely partnership to investigate local murders."
+      },
+      "IB": {
+        "title": "Bernie",
+        "genre": [
+          "Biopic",
+          "Black Comedy"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": null,
+        "series_position": null,
+        "tags": null,
+        "producer": "Miramax Films",
+        "running_time": 99,
+        "episode_runtime": null,
+        "episodes": null,
+        "image": "https://m.media-amazon.com/images/I/81y3uu5zxVL.jpg",
+        "description": "A mild-mannered funeral director’s friendship with a wealthy widow turns deadly in this dark comedy based on a true story."
+      },
+      "IC": {
+        "title": "White Christmas",
+        "genre": [
+          "Musical",
+          "Comedy"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": null,
+        "series_position": null,
+        "tags": [
+          "Christmas",
+          "Classics"
+        ],
+        "producer": "Paramount Pictures",
+        "running_time": 120,
+        "episode_runtime": null,
+        "episodes": null,
+        "image": "https://cdn.hmv.com/r/w-640/hmv/files/c2/c2d80b85-0dea-478b-bfa8-e28d2ab7bbce.jpg",
+        "description": "Two entertainers help a former general save a Vermont inn with a spectacular Christmas show."
+      },
+      "ID": {
+        "title": "Bigger Barn",
+        "genre": [
+          "Musical"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": null,
+        "series_position": null,
+        "tags": [
+          "Episodes"
+        ],
+        "producer": "Kingsway Music",
+        "running_time": 20,
+        "episode_runtime": 3,
+        "episodes": 7,
+        "image": "https://www.ishmael.org.uk/wp-content/uploads/product-images/videos/05_ishmaels-cartoon-karaoke-bigger-barn.jpeg",
+        "description": "Ishmael retells Jesus’s parable of the rich farmer in this lively, family-friendly musical special."
+      },
+      "IE": {
+        "title": "Event horizon",
+        "genre": [
+          "Science Fiction",
+          "Horror"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": null,
+        "series_position": null,
+        "tags": null,
+        "producer": "Paramount Pictures",
+        "running_time": 96,
+        "episode_runtime": null,
+        "episodes": null,
+        "image": "https://m.media-amazon.com/images/I/81cPOunycDL._AC_UF894,1000_QL80_.jpg",
+        "description": "A rescue crew investigates a missing spaceship that has returned from beyond the edge of known space, carrying a terrifying force aboard."
       }
     }
   }
