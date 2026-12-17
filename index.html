@@ -960,16 +960,7 @@
     }
 
     function isEpisodeItem(item) {
-      return hasTag(item, 'episodes') || getEpisodeCount(item) !== null || findKey(item, [
-        'episode_running_time',
-        'episoderunningtime',
-        'episode_runtime',
-        'episoderuntime',
-        'episode_length',
-        'episodelength',
-        'ep_running_time',
-        'ep_length'
-      ]) !== undefined;
+      return hasTag(item, 'episodes') || getEpisodeCount(item) !== null || getEpisodeRuntimeMinutes(item) !== null;
     }
 
     function getEffectiveRuntimeMinutes(item) {
