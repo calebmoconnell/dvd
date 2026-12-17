@@ -3682,6 +3682,422 @@
         "episodes": 7,
         "image": "https://www.filmandtvfavourites.com/store2/images/bagpussclassics.jpg",
         "description": "A saggy old cloth cat and his shop companions bring toys to life and investigate the stories behind forgotten objects."
+      },
+      "GT": {
+        "title": "The Railway Children/Swallows and Amazons",
+        "genre": [
+          "Children"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": null,
+        "series_position": null,
+        "tags": [
+          "Classics"
+        ],
+        "producer": "Warner Bros.",
+        "running_time": 193,
+        "image": "https://cdn-2.cinemaparadiso.co.uk/030519055522_l.jpg",
+        "description": "A children's classics DVD double feature pairing The Railway Children with Swallows and Amazons.",
+        "episodes": null,
+        "episode_runtime": null
+      },
+      "GU": {
+        "title": "Ice Age: A Mammoth Christmas",
+        "genre": [
+          "Children"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Ice Age",
+        "series_position": null,
+        "tags": [
+          "Christmas",
+          "animated"
+        ],
+        "producer": "20th Century Fox",
+        "running_time": 26,
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcR4DSA2yxjyZAaByJsFrLFyZZGxlRc8_u5DxufOcmixiq_TCce8YXXiy5Q&s=10",
+        "description": "Manny, Sid, Diego and the Ice Age herd race to save Christmas when Sid accidentally destroys Manny's decorations.",
+        "episodes": null,
+        "episode_runtime": null
+      },
+      "GV": {
+        "title": "Ice Age 2: The Meltdown",
+        "genre": [
+          "Children",
+          "Comedy"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Ice Age",
+        "series_position": 2,
+        "tags": [
+          "animated"
+        ],
+        "producer": "20th Century Fox",
+        "running_time": 91,
+        "image": "https://m.media-amazon.com/images/I/61nOeutAz2L._AC_UF894,1000_QL80_.jpg",
+        "description": "Manny, Sid and Diego discover that the melting ice threatens their valley and join a lively migration to safety.",
+        "episodes": null,
+        "episode_runtime": null
+      },
+      "GW": {
+        "title": "Ice Age: Continental Drift",
+        "genre": [
+          "Children",
+          "Comedy"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Ice Age",
+        "series_position": 4,
+        "tags": [
+          "animated"
+        ],
+        "producer": "20th Century Fox",
+        "running_time": 88,
+        "image": "https://m.media-amazon.com/images/I/7139+-IK7xL._AC_UF894,1000_QL80_.jpg",
+        "description": "A continental upheaval separates Manny from the herd, sending the unlikely family on a high-seas adventure.",
+        "episodes": null,
+        "episode_runtime": null
+      },
+      "GX": {
+        "title": "Ice Age",
+        "genre": [
+          "Children",
+          "Comedy"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Ice Age",
+        "series_position": 1,
+        "tags": [
+          "animated"
+        ],
+        "producer": "20th Century Fox",
+        "running_time": 81,
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRmnx0RlHdp5JFb2XkYpB_iqaZLiFsG5B5GmJdxaBB8Ybv_8WfwipgQfpwi&s=10",
+        "description": "A woolly mammoth, a sloth and a sabre-toothed tiger reluctantly join forces to return a human baby to his family.",
+        "episodes": null,
+        "episode_runtime": null
+      },
+      "GY": {
+        "title": "Time Bandits",
+        "genre": [
+          "Comedy"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": null,
+        "series_position": null,
+        "tags": null,
+        "producer": "HandMade Films",
+        "running_time": 116,
+        "image": "https://m.media-amazon.com/images/I/81ZUi93wdnL._AC_UF894,1000_QL80_.jpg",
+        "description": "A young boy joins a band of time-travelling dwarfs on a chaotic journey through history.",
+        "episodes": null,
+        "episode_runtime": null
+      },
+      "GZ": {
+        "title": "Shaun the Sheep Movie: Farmageddon",
+        "genre": [
+          "Children",
+          "Comedy"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Shaun the Sheep",
+        "series_position": 2,
+        "tags": [
+          "animated"
+        ],
+        "producer": "Aardman Animations",
+        "running_time": 87,
+        "image": "https://m.media-amazon.com/images/I/91lk+PhRkfL._AC_UF894,1000_QL80_.jpg",
+        "description": "Shaun befriends a mysterious alien with extraordinary powers and helps her find her way home before a UFO conspiracy closes in.",
+        "episodes": null,
+        "episode_runtime": null
+      },
+      "HA": {
+        "title": "Shaun the Sheep: Shape Up with Shaun",
+        "genre": [
+          "Children"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Shaun the Sheep",
+        "series_position": null,
+        "tags": [
+          "Episodes",
+          "animated"
+        ],
+        "producer": "Aardman Animations",
+        "running_time": 56,
+        "image": "https://m.media-amazon.com/images/I/61vuhbhbYoL._AC_UF894,1000_QL80_.jpg",
+        "description": "A collection of stop-motion Shaun the Sheep adventures from Mossy Bottom Farm.",
+        "episodes": 8,
+        "episode_runtime": 7
+      },
+      "HB": {
+        "title": "Shaun the Sheep: Picture Perfect",
+        "genre": [
+          "Children"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Shaun the Sheep",
+        "series_position": null,
+        "tags": [
+          "Episodes",
+          "animated"
+        ],
+        "producer": "Aardman Animations",
+        "running_time": 70,
+        "image": "https://m.media-amazon.com/images/I/81jfb0wPVoL._AC_UF894,1000_QL80_.jpg",
+        "description": "A collection of stop-motion Shaun the Sheep adventures from Mossy Bottom Farm.",
+        "episodes": 10,
+        "episode_runtime": 7
+      },
+      "HC": {
+        "title": "Shaun the Sheep: The Big Chase",
+        "genre": [
+          "Children"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Shaun the Sheep",
+        "series_position": null,
+        "tags": [
+          "Episodes",
+          "animated"
+        ],
+        "producer": "Aardman Animations",
+        "running_time": 56,
+        "image": "https://img-va.myshopline.com/image/store/1719921643619/5014138606169new00-53258700-1707388226.jpg?w=355&h=500",
+        "description": "A collection of stop-motion Shaun the Sheep adventures from Mossy Bottom Farm.",
+        "episodes": 8,
+        "episode_runtime": 7
+      },
+      "HD": {
+        "title": "Shaun the Sheep: Off the Baa!",
+        "genre": [
+          "Children"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Shaun the Sheep",
+        "series_position": null,
+        "tags": [
+          "Episodes",
+          "animated"
+        ],
+        "producer": "Aardman Animations",
+        "running_time": 56,
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRcZp7SIiBWrT72D1GAhS5seQ9IVj-yPI6f8YfYVDEezKCFzKFboKYKeeUe&s=10",
+        "description": "A collection of stop-motion Shaun the Sheep adventures from Mossy Bottom Farm.",
+        "episodes": 8,
+        "episode_runtime": 7
+      },
+      "HE": {
+        "title": "Shaun the Sheep: Two's Company",
+        "genre": [
+          "Children"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Shaun the Sheep",
+        "series_position": null,
+        "tags": [
+          "Episodes",
+          "animated"
+        ],
+        "producer": "Aardman Animations",
+        "running_time": 56,
+        "image": "https://m.media-amazon.com/images/I/71ICSsBcp7L._AC_UF894,1000_QL80_.jpg",
+        "description": "A collection of stop-motion Shaun the Sheep adventures from Mossy Bottom Farm.",
+        "episodes": 8,
+        "episode_runtime": 7
+      },
+      "HF": {
+        "title": "Shaun the Sheep: Abracadabra",
+        "genre": [
+          "Children"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Shaun the Sheep",
+        "series_position": null,
+        "tags": [
+          "Episodes",
+          "animated"
+        ],
+        "producer": "Aardman Animations",
+        "running_time": 56,
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSow-CV3omCagTp6Yp0m_kIcXvZ152920IfJVf1GEKEI41CTtSJf3JkcOsB&s=10",
+        "description": "A collection of stop-motion Shaun the Sheep adventures from Mossy Bottom Farm.",
+        "episodes": 8,
+        "episode_runtime": 7
+      },
+      "HG": {
+        "title": "Shaun the Sheep: Saturday Night Shaun",
+        "genre": [
+          "Children"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Shaun the Sheep",
+        "series_position": null,
+        "tags": [
+          "Episodes",
+          "animated"
+        ],
+        "producer": "Aardman Animations",
+        "running_time": 56,
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTpcEbmQuUe8rYqcUwHdY1jO9ZDjB9IVLIN0a4WZ9NpQUMcs9HJqLyPbulz&s=10",
+        "description": "A collection of stop-motion Shaun the Sheep adventures from Mossy Bottom Farm.",
+        "episodes": 8,
+        "episode_runtime": 7
+      },
+      "HH": {
+        "title": "Octonauts: Ready for Action",
+        "genre": [
+          "Children"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Octonauts",
+        "series_position": null,
+        "tags": [
+          "Episodes",
+          "animated"
+        ],
+        "producer": "BBC",
+        "running_time": 80,
+        "image": "https://m.media-amazon.com/images/I/81jyKi9dwBL._AC_UF894,1000_QL80_.jpg",
+        "description": "Captain Barnacles and the Octonauts take on ocean rescues in this animated adventure collection.",
+        "episodes": 9,
+        "episode_runtime": 9
+      },
+      "HI": {
+        "title": "Wallace and Gromit: The Curse of the Were-Rabbit",
+        "genre": [
+          "Children",
+          "Comedy"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Wallace and Gromit",
+        "series_position": 5,
+        "tags": [
+          "animated"
+        ],
+        "producer": "Aardman Animations",
+        "running_time": 85,
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSc-n3wrAUPyCk_wvBosl7m_-6CV6NGVddyqKU0NvfqzWMA4pQWNcot6ho&s=10",
+        "description": "Wallace and Gromit confront a giant, vegetable-devouring beast threatening Tottington Hall's annual giant vegetable competition.",
+        "episodes": null,
+        "episode_runtime": null
+      },
+      "HJ": {
+        "title": "Minions: The Rise of Gru",
+        "genre": [
+          "Children",
+          "Comedy"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Minions",
+        "series_position": 5,
+        "tags": [
+          "animated"
+        ],
+        "producer": "Universal Studios",
+        "running_time": 87,
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRaDQgbBzaSDI_vRK-kQApl4gklaN-Kq0bFbPKqiS8VcWF_xqZe1ChrPzc&s=10",
+        "description": "Young Gru joins a supervillain team and relies on the Minions to help him prove he belongs.",
+        "episodes": null,
+        "episode_runtime": null
+      },
+      "HK": {
+        "title": "Wacky Races Volume 3",
+        "genre": [
+          "Children"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Wacky Races",
+        "series_position": 32,
+        "tags": [
+          "Episodes",
+          "animated"
+        ],
+        "producer": null,
+        "running_time": 132,
+        "image": "https://m.media-amazon.com/images/I/815kcPd6bbL._AC_UF894,1000_QL80_.jpg",
+        "description": "A collection of animated Wacky Races episodes featuring Dick Dastardly, Muttley and the rest of the colorful competitors.",
+        "episodes": 12,
+        "episode_runtime": 11
+      },
+      "HL": {
+        "title": "The Snowman",
+        "genre": [
+          "Children"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": null,
+        "series_position": null,
+        "tags": [
+          "Christmas",
+          "animated"
+        ],
+        "producer": "Universal",
+        "running_time": 26,
+        "image": "https://m.media-amazon.com/images/I/91q-dYLNjRL._AC_UF894,1000_QL80_.jpg",
+        "description": "A young boy befriends a snowman that comes to life and takes him on a magical Christmas Eve journey.",
+        "episodes": null,
+        "episode_runtime": null
+      },
+      "HM": {
+        "title": "Wacky Races Volume 2",
+        "genre": [
+          "Children"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Wacky Races",
+        "series_position": 31,
+        "tags": [
+          "Episodes",
+          "animated"
+        ],
+        "producer": null,
+        "running_time": 126,
+        "image": "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcRA6eDoRT6O-j1MPjAVvuNmzQmh6vnFZMmX5j4jkSPIS7Qe1kLmuwtkWyI&s=10",
+        "description": "A collection of animated Wacky Races episodes featuring Dick Dastardly, Muttley and the rest of the colorful competitors.",
+        "episodes": 11,
+        "episode_runtime": 11
+      },
+      "HN": {
+        "title": "Wacky Races Volume 1",
+        "genre": [
+          "Children"
+        ],
+        "location": "Big shelf",
+        "condition": "U",
+        "series": "Wacky Races",
+        "series_position": 30,
+        "tags": [
+          "Episodes",
+          "animated"
+        ],
+        "producer": null,
+        "running_time": 127,
+        "image": "https://m.media-amazon.com/images/I/51yagTLZPUL._AC_UF894,1000_QL80_.jpg",
+        "description": "A collection of animated Wacky Races episodes featuring Dick Dastardly, Muttley and the rest of the colorful competitors.",
+        "episodes": 11,
+        "episode_runtime": 11
       }
     }
   }
