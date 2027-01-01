@@ -352,6 +352,8 @@
     }
     .modal-image .image-unavailable {
       width: 100%;
+      aspect-ratio: 2 / 3;
+      border-radius: 4px;
       box-shadow: 0 2px 6px rgba(0,0,0,0.15);
     }
     .grid img:hover,
@@ -832,12 +834,12 @@
         : baseUrl + imgPath.replace(/^\.?\//, '');
     }
 
-    function createUnavailableTile(title, message = 'Image unavailable') {
+    function createUnavailableTile(title, message = 'no image provided') {
       const tile = document.createElement('div');
       tile.className = 'image-unavailable';
-      tile.textContent = message;
+      tile.textContent = `${title} (${message})`;
       tile.setAttribute('role', 'img');
-      tile.setAttribute('aria-label', `${message}: ${title}`);
+      tile.setAttribute('aria-label', `${title} (${message})`);
       return tile;
     }
 
