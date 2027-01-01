@@ -1160,13 +1160,14 @@
         params.set(paramKey, paramVal);
         card.href = '?' + params.toString().replace(/%2C/gi, ',');
 
-        // Pick a random item from this genre's pool for the background image
-        if (pool && pool.length > 0) {
-          const randomItem = pool[Math.floor(Math.random() * pool.length)];
-          if (typeof randomItem.image === 'string' && randomItem.image.trim() !== '') {
-            const bgUrl = resolveImageUrl(randomItem.image);
-            card.style.backgroundImage = `url("${bgUrl.replace(/"/g, '\\"')}")`;
-          }
+        // Pick a random item with an image from this genre's pool for the background image
+        const imagePool = pool.filter(item =>
+          typeof item.image === 'string' && item.image.trim() !== ''
+        );
+        if (imagePool.length > 0) {
+          const randomItem = imagePool[Math.floor(Math.random() * imagePool.length)];
+          const bgUrl = resolveImageUrl(randomItem.image);
+          card.style.backgroundImage = `url("${bgUrl.replace(/"/g, '\\"')}")`;
         }
 
         const contentDiv = document.createElement('div');
