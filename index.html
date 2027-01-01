@@ -247,14 +247,13 @@
     }
     .runtime-range-labels {
       display: flex;
-      justify-content: space-between;
+      justify-content: center;
       gap: 8px;
       color: #777;
       font-size: 11px;
     }
     .runtime-range-labels output {
       color: #333;
-      font-weight: 600;
       text-align: center;
     }
 
@@ -1454,10 +1453,6 @@
 
         const rangeLabels = document.createElement('div');
         rangeLabels.className = 'runtime-range-labels';
-        const minLabel = document.createElement('span');
-        minLabel.id = 'runtime-min-label';
-        const maxLabel = document.createElement('span');
-        maxLabel.id = 'runtime-max-label';
         const selectedLabel = document.createElement('output');
         selectedLabel.id = 'runtime-max-value';
         selectedLabel.htmlFor = 'runtime-max';
@@ -1466,16 +1461,11 @@
           maxRuntime = Number(maxSlider.value) < Number(maxSlider.max)
             ? Number(maxSlider.value)
             : null;
-          selectedLabel.textContent = maxRuntime === null
-            ? 'Any duration'
-            : `${formatRunningTime(maxRuntime)} or less`;
           isAllView = true;
           applyFilters();
         });
 
-        rangeLabels.appendChild(minLabel);
         rangeLabels.appendChild(selectedLabel);
-        rangeLabels.appendChild(maxLabel);
         rangeDiv.appendChild(maxSlider);
         rangeDiv.appendChild(rangeLabels);
         details.appendChild(rangeDiv);
@@ -1488,7 +1478,7 @@
       const slider = document.getElementById('runtime-max');
       if (!slider) return;
 
-      const runtimes = allItems
+      const runtimes = getItemsMatchingFilters(false)
         .map(getEffectiveRuntimeMinutes)
         .filter(minutes => minutes !== null);
       const { shortestRuntime, longestRuntime } = runtimes.length
@@ -1509,10 +1499,8 @@
 
       const sliderValue = maxRuntime === null ? longestRuntime : maxRuntime;
       slider.value = String(sliderValue);
-      document.getElementById('runtime-min-label').textContent = formatRunningTime(shortestRuntime);
-      document.getElementById('runtime-max-label').textContent = formatRunningTime(longestRuntime);
       document.getElementById('runtime-max-value').textContent = maxRuntime === null
-        ? 'Any duration'
+        ? `${formatRunningTime(longestRuntime)} or less`
         : `${formatRunningTime(maxRuntime)} or less`;
     }
 
@@ -1767,8 +1755,7 @@
     clearFiltersBtn.addEventListener('click', clearAllFilters);
 
     function applyFilters(updateUrl = true, pushHistory = false) {
-      const query = searchInput.value.trim().toLowerCase();
-      const filterKeys = Object.keys(activeFilters);
+      updateRuntimeSlider();
 
       clearFiltersBtn.disabled = !hasSpecificFilterCriteria();
       updateMobileFilterBadge();
@@ -1777,7 +1764,17 @@
         syncFiltersToUrl(pushHistory);
       }
 
-      const filtered = allItems.filter(item => {
+      const filtered = getItemsMatchingFilters();
+
+      const sortedAndFiltered = sortItems(filtered);
+      renderGrid(sortedAndFiltered);
+    }
+
+    function getItemsMatchingFilters(includeRuntimeFilter = true) {
+      const query = searchInput.value.trim().toLowerCase();
+      const filterKeys = Object.keys(activeFilters);
+
+      return allItems.filter(item => {
         // 1. Search query match
         if (query) {
           const titleText = String(item.title || item.name || '').toLowerCase();
@@ -1805,16 +1802,13 @@
         }
 
         // 4. Maximum running time filter
-        if (maxRuntime !== null && !isNaN(maxRuntime)) {
+        if (includeRuntimeFilter && maxRuntime !== null && !isNaN(maxRuntime)) {
           const mins = getEffectiveRuntimeMinutes(item);
           if (mins === null || mins > maxRuntime) return false;
         }
 
         return true;
       });
-
-      const sortedAndFiltered = sortItems(filtered);
-      renderGrid(sortedAndFiltered);
     }
 
     function createDetailRow(key, value, item) {
