@@ -356,6 +356,7 @@
     }
     .image-unavailable {
       display: flex;
+      flex-direction: column;
       align-items: center;
       justify-content: center;
       padding: 12px;
@@ -758,7 +759,7 @@
             <option value="za">Sort: Alphabetical (Z–A)</option>
             <option value="rt_asc">Sort: Running time (Shortest)</option>
             <option value="rt_desc">Sort: Running time (Longest)</option>
-            <option value="series_position">Sort: Series Order</option>
+            <option value="series_position" id="series-position-option" hidden disabled>Sort: Series Order</option>
           </select>
         </div>
       </div>
@@ -850,7 +851,11 @@
     function createUnavailableTile(title, message = 'no image provided') {
       const tile = document.createElement('div');
       tile.className = 'image-unavailable';
-      tile.textContent = `${title} (${message})`;
+      const titleElement = document.createElement('strong');
+      titleElement.textContent = title;
+      const messageElement = document.createElement('span');
+      messageElement.textContent = `(${message})`;
+      tile.replaceChildren(titleElement, messageElement);
       tile.setAttribute('role', 'img');
       tile.setAttribute('aria-label', `${title} (${message})`);
       return tile;
@@ -1164,7 +1169,43 @@
         });
       });
 
-      cards.forEach(({ label, paramKey, paramVal, pool }) => {
+      const cardsByImagePoolSize = cards.map(card => ({
+        card,
+        imagePool: card.pool.filter(item =>
+          typeof item.image === 'string' && item.image.trim() !== ''
+        )
+      })).sort((a, b) => a.imagePool.length - b.imagePool.length);
+      const thumbnailOwners = new Map();
+      const thumbnailByCard = new Map();
+
+      function assignThumbnail(candidate, visitedItems) {
+        const shuffledImagePool = [...candidate.imagePool];
+        for (let i = shuffledImagePool.length - 1; i > 0; i--) {
+          const j = Math.floor(Math.random() * (i + 1));
+          [shuffledImagePool[i], shuffledImagePool[j]] = [shuffledImagePool[j], shuffledImagePool[i]];
+        }
+
+        for (const item of shuffledImagePool) {
+          if (visitedItems.has(item)) continue;
+          visitedItems.add(item);
+
+          const previousOwner = thumbnailOwners.get(item);
+          if (!previousOwner || assignThumbnail(previousOwner, visitedItems)) {
+            thumbnailOwners.set(item, candidate);
+            return true;
+          }
+        }
+        return false;
+      }
+
+      // Reassign shared candidates where possible to give every card a unique thumbnail.
+      cardsByImagePoolSize.forEach(candidate => {
+        assignThumbnail(candidate, new Set());
+      });
+      thumbnailOwners.forEach((candidate, item) => thumbnailByCard.set(candidate.card, item));
+
+      cards.forEach(cardData => {
+        const { label, paramKey, paramVal, pool } = cardData;
         const card = document.createElement('a');
         card.className = 'genre-card';
 
@@ -1172,13 +1213,9 @@
         params.set(paramKey, paramVal);
         card.href = '?' + params.toString().replace(/%2C/gi, ',');
 
-        // Pick a random item with an image from this genre's pool for the background image
-        const imagePool = pool.filter(item =>
-          typeof item.image === 'string' && item.image.trim() !== ''
-        );
-        if (imagePool.length > 0) {
-          const randomItem = imagePool[Math.floor(Math.random() * imagePool.length)];
-          const bgUrl = resolveImageUrl(randomItem.image);
+        const thumbnailItem = thumbnailByCard.get(cardData);
+        if (thumbnailItem) {
+          const bgUrl = resolveImageUrl(thumbnailItem.image);
           card.style.backgroundImage = `url("${bgUrl.replace(/"/g, '\\"')}")`;
         }
 
@@ -1212,6 +1249,7 @@
     function updateViewVisibility() {
       const hasUrlParams = window.location.search.replace(/^\?/, '').trim() !== '';
       const showFilterView = hasUrlParams || hasAnyActiveFilter();
+      updateSeriesSortVisibility();
 
       if (showFilterView) {
         genreLanding.style.display = 'none';
@@ -1548,6 +1586,25 @@
       return isAllView || hasSpecificFilterCriteria();
     }
 
+    function updateSeriesSortVisibility() {
+      const seriesKey = urlParamToKey['s'];
+      const viewingSeries = Object.entries(activeFilters).some(([key, values]) => {
+        const isSeriesKey = seriesKey
+          ? key === seriesKey
+          : key.toLowerCase().replace(/[_-]/g, '') === 'series';
+        return isSeriesKey && values && values.size > 0;
+      });
+      const seriesPositionOption = document.getElementById('series-position-option');
+
+      seriesPositionOption.hidden = !viewingSeries;
+      seriesPositionOption.disabled = !viewingSeries;
+
+      if (!viewingSeries && currentSort === 'series_position') {
+        currentSort = 'az';
+        sortSelect.value = 'az';
+      }
+    }
+
     // Write active filter & sort state into the URL query string
     function syncFiltersToUrl(pushHistory = false) {
       const params = new URLSearchParams();
@@ -1764,6 +1821,7 @@
     clearFiltersBtn.addEventListener('click', clearAllFilters);
 
     function applyFilters(updateUrl = true, pushHistory = false) {
+      updateSeriesSortVisibility();
       updateRuntimeSlider();
 
       clearFiltersBtn.disabled = !hasSpecificFilterCriteria();
