@@ -245,7 +245,7 @@
         "episode_runtime": null
       },
       "O": {
-        "title": "A Bridge too Far",
+        "title": "A Bridge Too Far",
         "genre": [
           "War"
         ],
@@ -796,7 +796,7 @@
         "description": "After refusing to cover up a fatal counter-terrorism shooting, Detective Sergeant Steve Arnott is transferred to AC-12."
       },
       "AR": {
-        "title": "Norman Wisdom on the beat",
+        "title": "Norman Wisdom on the Beat",
         "genre": [
           "Comedy",
           "Detective"
@@ -1156,6 +1156,7 @@
         "series": null,
         "series_position": null,
         "tags": [
+          "Christmas",
           "animated"
         ],
         "producer": "Nelvana",
@@ -2067,7 +2068,7 @@
         "episode_runtime": null
       },
       "DI": {
-        "title": "Pillars of the Earth",
+        "title": "The Pillars of the Earth",
         "genre": [
           "Fiction",
           "Drama"
@@ -2105,7 +2106,7 @@
         "episode_runtime": null
       },
       "DK": {
-        "title": "Rabbit-proof Fence",
+        "title": "Rabbit-Proof Fence",
         "genre": [
           "Drama"
         ],
@@ -2851,7 +2852,7 @@
         "description": "Under the sea."
       },
       "EZ": {
-        "title": "Deuce Bigalow, male gigolo",
+        "title": "Deuce Bigalow, Male Gigolo",
         "genre": [
           "Comedy"
         ],
@@ -2921,7 +2922,7 @@
         "description": "Step beyond the castle walls and battlefield legends to discover what everyday existence was really like in the Middle Ages."
       },
       "FD": {
-        "title": "Les adventures de Babar",
+        "title": "Les aventures de Babar",
         "genre": [
           "Children"
         ],
@@ -3525,7 +3526,9 @@
         "condition": "U",
         "series": null,
         "series_position": null,
-        "tags": null,
+        "tags": [
+          "Christmas"
+        ],
         "producer": "BBC",
         "running_time": 177,
         "episode_runtime": null,
@@ -4158,7 +4161,7 @@
         "description": "A documentary series imagining how buildings, transport and the wider environment would change if humanity disappeared."
       },
       "HR": {
-        "title": "A little piece of sunshine",
+        "title": "A Little Piece of Sunshine",
         "genre": [
           "Drama",
           "Fiction"
@@ -4215,7 +4218,7 @@
         "description": "American and British intelligence agents race to determine whether a high-ranking KGB defector is telling the truth—or whether he is."
       },
       "HU": {
-        "title": "Pride and extreme prejudice",
+        "title": "Pride and Extreme Prejudice",
         "genre": [
           "Drama",
           "Fiction"
@@ -4295,7 +4298,7 @@
         "description": "When a police officer investigates his activist daughter’s murder."
       },
       "HY": {
-        "title": "The life and loves of a she-devil",
+        "title": "The Life and Loves of a She-Devil",
         "genre": [
           "Drama",
           "Comedy"
@@ -4316,7 +4319,7 @@
         "description": "A mother abandoned by her unfaithful husband sets out on an elaborate and ruthless programme of revenge in this dark."
       },
       "HZ": {
-        "title": "Ightam Mote: the ten million pound house",
+        "title": "Ightham Mote: The Ten Million Pound House",
         "genre": [
           "Documentary"
         ],
@@ -4411,7 +4414,7 @@
         "description": "Ishmael retells Jesus’s parable of the rich farmer in this lively, family-friendly musical special."
       },
       "IE": {
-        "title": "Event horizon",
+        "title": "Event Horizon",
         "genre": [
           "Science Fiction",
           "Horror"
