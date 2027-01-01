@@ -232,19 +232,30 @@
       font-size: 11px;
     }
 
-    /* Max Running Time Input */
+    /* Maximum Running Time Slider */
     .range-inputs {
       display: flex;
-      align-items: center;
-      gap: 6px;
+      flex-direction: column;
+      gap: 4px;
       margin-top: 6px;
     }
-    .range-inputs input {
+    .range-inputs input[type="range"] {
       width: 100%;
-      padding: 5px 6px;
-      border: 1px solid #ccc;
-      border-radius: 4px;
-      font-size: 12px;
+      margin: 0;
+      accent-color: #333;
+      cursor: pointer;
+    }
+    .runtime-range-labels {
+      display: flex;
+      justify-content: space-between;
+      gap: 8px;
+      color: #777;
+      font-size: 11px;
+    }
+    .runtime-range-labels output {
+      color: #333;
+      font-weight: 600;
+      text-align: center;
     }
 
     /* Main Content Area */
@@ -587,9 +598,8 @@
         padding: 3px 0;
         gap: 10px;
       }
-      .range-inputs input {
-        padding: 9px 10px;
-        font-size: 16px;
+      .range-inputs input[type="range"] {
+        min-height: 24px;
       }
 
       /* Sticky Mobile Top Bar */
@@ -1313,6 +1323,7 @@
       epLengthCheckbox.checked = true;
       epLengthCheckbox.addEventListener('change', () => {
         useEpisodeLength = epLengthCheckbox.checked;
+        updateRuntimeSlider();
         isAllView = true;
         applyFilters();
       });
@@ -1435,23 +1446,74 @@
         const rangeDiv = document.createElement('div');
         rangeDiv.className = 'range-inputs';
 
-        const maxInput = document.createElement('input');
-        maxInput.type = 'number';
-        maxInput.placeholder = 'Max minutes';
-        maxInput.min = '0';
-        maxInput.id = 'runtime-max';
-        maxInput.setAttribute('aria-label', 'Maximum running time in minutes');
+        const maxSlider = document.createElement('input');
+        maxSlider.type = 'range';
+        maxSlider.id = 'runtime-max';
+        maxSlider.step = '1';
+        maxSlider.setAttribute('aria-label', 'Maximum running time in minutes');
 
-        maxInput.addEventListener('input', () => {
-          maxRuntime = maxInput.value !== '' ? parseInt(maxInput.value, 10) : null;
+        const rangeLabels = document.createElement('div');
+        rangeLabels.className = 'runtime-range-labels';
+        const minLabel = document.createElement('span');
+        minLabel.id = 'runtime-min-label';
+        const maxLabel = document.createElement('span');
+        maxLabel.id = 'runtime-max-label';
+        const selectedLabel = document.createElement('output');
+        selectedLabel.id = 'runtime-max-value';
+        selectedLabel.htmlFor = 'runtime-max';
+
+        maxSlider.addEventListener('input', () => {
+          maxRuntime = Number(maxSlider.value) < Number(maxSlider.max)
+            ? Number(maxSlider.value)
+            : null;
+          selectedLabel.textContent = maxRuntime === null
+            ? 'Any duration'
+            : `${formatRunningTime(maxRuntime)} or less`;
           isAllView = true;
           applyFilters();
         });
 
-        rangeDiv.appendChild(maxInput);
+        rangeLabels.appendChild(minLabel);
+        rangeLabels.appendChild(selectedLabel);
+        rangeLabels.appendChild(maxLabel);
+        rangeDiv.appendChild(maxSlider);
+        rangeDiv.appendChild(rangeLabels);
         details.appendChild(rangeDiv);
         filterContainer.appendChild(details);
+        updateRuntimeSlider();
       }
+    }
+
+    function updateRuntimeSlider() {
+      const slider = document.getElementById('runtime-max');
+      if (!slider) return;
+
+      const runtimes = allItems
+        .map(getEffectiveRuntimeMinutes)
+        .filter(minutes => minutes !== null);
+      const { shortestRuntime, longestRuntime } = runtimes.length
+        ? runtimes.reduce((bounds, minutes) => ({
+          shortestRuntime: Math.min(bounds.shortestRuntime, minutes),
+          longestRuntime: Math.max(bounds.longestRuntime, minutes)
+        }), { shortestRuntime: runtimes[0], longestRuntime: runtimes[0] })
+        : { shortestRuntime: 0, longestRuntime: 0 };
+
+      slider.min = String(shortestRuntime);
+      slider.max = String(longestRuntime);
+      slider.disabled = shortestRuntime === longestRuntime;
+
+      if (maxRuntime !== null) {
+        maxRuntime = Math.max(shortestRuntime, Math.min(longestRuntime, maxRuntime));
+        if (maxRuntime === longestRuntime) maxRuntime = null;
+      }
+
+      const sliderValue = maxRuntime === null ? longestRuntime : maxRuntime;
+      slider.value = String(sliderValue);
+      document.getElementById('runtime-min-label').textContent = formatRunningTime(shortestRuntime);
+      document.getElementById('runtime-max-label').textContent = formatRunningTime(longestRuntime);
+      document.getElementById('runtime-max-value').textContent = maxRuntime === null
+        ? 'Any duration'
+        : `${formatRunningTime(maxRuntime)} or less`;
     }
 
     function getActiveSidebarFilterCount() {
@@ -1554,8 +1616,7 @@
       filterContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => {
         cb.checked = cb.id === 'use-episode-length-checkbox';
       });
-      const maxEl = document.getElementById('runtime-max');
-      if (maxEl) maxEl.value = '';
+      updateRuntimeSlider();
       updateMobileFilterBadge();
     }
 
@@ -1596,14 +1657,10 @@
         // 2. Max running time (r=100)
         if (param === 'r' || param === 'runtime' || param === 'running_time') {
           const parsed = parseInt(val, 10);
-          const maxEl = document.getElementById('runtime-max');
           if (!isNaN(parsed) && parsed >= 0) {
             maxRuntime = parsed;
-            if (maxEl) {
-              maxEl.value = parsed;
-              const parentDetails = maxEl.closest('details');
-              if (parentDetails) parentDetails.open = true;
-            }
+            const parentDetails = document.getElementById('runtime-max')?.closest('details');
+            if (parentDetails) parentDetails.open = true;
           }
           return;
         }
@@ -1655,6 +1712,8 @@
               if (parentDetails) parentDetails.open = true;
             }
           });
+
+          updateRuntimeSlider();
         }
       });
     }
