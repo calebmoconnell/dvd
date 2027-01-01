@@ -832,12 +832,12 @@
         : baseUrl + imgPath.replace(/^\.?\//, '');
     }
 
-    function createUnavailableTile(title) {
+    function createUnavailableTile(title, message = 'Image unavailable') {
       const tile = document.createElement('div');
       tile.className = 'image-unavailable';
-      tile.textContent = 'Image unavailable';
+      tile.textContent = message;
       tile.setAttribute('role', 'img');
-      tile.setAttribute('aria-label', `Image unavailable: ${title}`);
+      tile.setAttribute('aria-label', `${message}: ${title}`);
       return tile;
     }
 
@@ -1161,8 +1161,10 @@
         // Pick a random item from this genre's pool for the background image
         if (pool && pool.length > 0) {
           const randomItem = pool[Math.floor(Math.random() * pool.length)];
-          const bgUrl = resolveImageUrl(randomItem.image);
-          card.style.backgroundImage = `url("${bgUrl.replace(/"/g, '\\"')}")`;
+          if (typeof randomItem.image === 'string' && randomItem.image.trim() !== '') {
+            const bgUrl = resolveImageUrl(randomItem.image);
+            card.style.backgroundImage = `url("${bgUrl.replace(/"/g, '\\"')}")`;
+          }
         }
 
         const contentDiv = document.createElement('div');
@@ -1816,11 +1818,15 @@
 
     function showDetails(item, resolvedImgSrc) {
       const title = item.title || item.name || 'DVD Cover';
-      const img = document.createElement('img');
-      img.alt = title;
-      img.addEventListener('error', () => img.replaceWith(createUnavailableTile(title)), { once: true });
-      modalImage.replaceChildren(img);
-      img.src = resolvedImgSrc;
+      if (resolvedImgSrc) {
+        const img = document.createElement('img');
+        img.alt = title;
+        img.addEventListener('error', () => img.replaceWith(createUnavailableTile(title)), { once: true });
+        modalImage.replaceChildren(img);
+        img.src = resolvedImgSrc;
+      } else {
+        modalImage.replaceChildren(createUnavailableTile(title, 'no image provided'));
+      }
       modalTitle.textContent = item.title || item.name || 'Details';
       modalBody.innerHTML = '';
 
@@ -1973,12 +1979,20 @@
       status.style.display = 'none';
 
       itemsToRender.forEach(obj => {
-        const img = document.createElement('img');
-
-        const resolvedSrc = resolveImageUrl(obj.image);
         const title = obj.title || obj.name || 'DVD Cover';
+        const hasImage = typeof obj.image === 'string' && obj.image.trim() !== '';
+        const resolvedSrc = hasImage ? resolveImageUrl(obj.image) : null;
         const showItemDetails = () => showDetails(obj, resolvedSrc);
 
+        if (!hasImage) {
+          const tile = createUnavailableTile(title, 'no image provided');
+          tile.title = 'Click for details';
+          tile.addEventListener('click', showItemDetails);
+          grid.appendChild(tile);
+          return;
+        }
+
+        const img = document.createElement('img');
         img.alt = title;
         img.loading = 'lazy';
         img.title = 'Click for details';
@@ -2025,7 +2039,8 @@
         function collectItems(obj) {
           if (!obj || typeof obj !== 'object') return;
 
-          if (typeof obj.image === 'string' && obj.image.trim() !== '') {
+          if (Object.prototype.hasOwnProperty.call(obj, 'title') ||
+              Object.prototype.hasOwnProperty.call(obj, 'name')) {
             items.push(obj);
           }
 
