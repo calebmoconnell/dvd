@@ -325,24 +325,37 @@
       grid-template-columns: repeat(auto-fill, minmax(190px, 1fr));
       gap: 16px;
     }
-    .grid img {
+    .grid img,
+    .grid .image-unavailable {
       width: 100%;
       aspect-ratio: 2 / 3;
-      object-fit: cover;
-      object-position: center;
-      display: block;
       border-radius: 4px;
       box-shadow: 0 2px 5px rgba(0,0,0,0.1);
-      background: #ddd;
       cursor: pointer;
       transition: transform 0.2s ease, box-shadow 0.2s ease;
     }
-    .grid img.cover-unavailable,
-    .modal-image img.cover-unavailable {
-      object-fit: contain;
-      background: #e5e7eb;
+    .grid img {
+      display: block;
+      object-fit: cover;
+      object-position: center;
+      background: #ddd;
     }
-    .grid img:hover {
+    .image-unavailable {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      background: #e5e7eb;
+      color: #4b5563;
+      text-align: center;
+      font-size: 16px;
+    }
+    .modal-image .image-unavailable {
+      width: 100%;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.15);
+    }
+    .grid img:hover,
+    .grid .image-unavailable:hover {
       transform: scale(1.03);
       box-shadow: 0 6px 14px rgba(0,0,0,0.2);
     }
@@ -637,7 +650,8 @@
         grid-template-columns: repeat(3, minmax(0, 1fr));
         gap: 10px;
       }
-      .grid img:hover {
+      .grid img:hover,
+      .grid .image-unavailable:hover {
         transform: none;
         box-shadow: 0 2px 5px rgba(0,0,0,0.1);
       }
@@ -743,7 +757,6 @@
     <div class="modal-content">
       <button class="modal-close" id="modal-close" aria-label="Close">&times;</button>
       <div class="modal-image">
-        <img id="modal-img" src="" alt="">
       </div>
       <div class="modal-details">
         <h2 id="modal-title"></h2>
@@ -758,10 +771,6 @@
   <script>
     const jsonUrl = 'https://calebmoconnell.github.io/dvd/data.json';
     const baseUrl = 'https://calebmoconnell.github.io/dvd/';
-    const coverFallbackSrc = 'data:image/svg+xml,' + encodeURIComponent(
-      '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 600"><rect width="400" height="600" fill="#e5e7eb"/><path d="M150 225h100v90H150z" fill="#9ca3af"/><text x="200" y="365" text-anchor="middle" font-family="sans-serif" font-size="24" fill="#4b5563">Cover unavailable</text></svg>'
-    );
-
     const genreLanding = document.getElementById('genre-landing');
     const genreGrid = document.getElementById('genre-grid');
     const appLayout = document.getElementById('app-layout');
@@ -780,7 +789,7 @@
 
     const modal = document.getElementById('info-modal');
     const modalClose = document.getElementById('modal-close');
-    const modalImg = document.getElementById('modal-img');
+    const modalImage = document.querySelector('.modal-image');
     const modalTitle = document.getElementById('modal-title');
     const modalSubtitle = document.getElementById('modal-subtitle');
     const modalSeries = document.getElementById('modal-series');
@@ -823,10 +832,13 @@
         : baseUrl + imgPath.replace(/^\.?\//, '');
     }
 
-    function setCoverFallback(img, title) {
-      img.classList.add('cover-unavailable');
-      img.alt = `Cover unavailable: ${title}`;
-      img.src = coverFallbackSrc;
+    function createUnavailableTile(title) {
+      const tile = document.createElement('div');
+      tile.className = 'image-unavailable';
+      tile.textContent = 'Image unavailable';
+      tile.setAttribute('role', 'img');
+      tile.setAttribute('aria-label', `Image unavailable: ${title}`);
+      return tile;
     }
 
     function openMobileSidebar() {
@@ -1804,10 +1816,11 @@
 
     function showDetails(item, resolvedImgSrc) {
       const title = item.title || item.name || 'DVD Cover';
-      modalImg.classList.remove('cover-unavailable');
-      modalImg.alt = title;
-      modalImg.onerror = () => setCoverFallback(modalImg, title);
-      modalImg.src = resolvedImgSrc;
+      const img = document.createElement('img');
+      img.alt = title;
+      img.addEventListener('error', () => img.replaceWith(createUnavailableTile(title)), { once: true });
+      modalImage.replaceChildren(img);
+      img.src = resolvedImgSrc;
       modalTitle.textContent = item.title || item.name || 'Details';
       modalBody.innerHTML = '';
 
@@ -1963,15 +1976,21 @@
         const img = document.createElement('img');
 
         const resolvedSrc = resolveImageUrl(obj.image);
+        const title = obj.title || obj.name || 'DVD Cover';
+        const showItemDetails = () => showDetails(obj, resolvedSrc);
 
-        img.src = resolvedSrc;
-        img.alt = obj.title || obj.name || 'DVD Cover';
+        img.alt = title;
         img.loading = 'lazy';
         img.title = 'Click for details';
-        img.addEventListener('error', () => setCoverFallback(img, img.alt), { once: true });
+        img.addEventListener('error', () => {
+          const tile = createUnavailableTile(title);
+          tile.title = 'Click for details';
+          tile.addEventListener('click', showItemDetails);
+          img.replaceWith(tile);
+        }, { once: true });
+        img.addEventListener('click', showItemDetails);
 
-        img.addEventListener('click', () => showDetails(obj, resolvedSrc));
-
+        img.src = resolvedSrc;
         grid.appendChild(img);
       });
     }
