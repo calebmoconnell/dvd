@@ -4777,7 +4777,7 @@
         "episode_runtime": null,
         "episodes": null,
         "image": null,
-        "description": "Belle is drawn into an enchanted castle and discovers the gentle heart of a beast."
+        "description": "The 1991 Disney adaptation: Belle is drawn into an enchanted castle and discovers the gentle heart of a beast."
       },
       "IY": {
         "title": "The Imposter",
@@ -4829,9 +4829,9 @@
           "Classics"
         ],
         "producer": "Halas and Batchelor",
-        "running_time": 260,
+        "running_time": 150,
         "episode_runtime": 5,
-        "episodes": 52,
+        "episodes": 30,
         "image": null,
         "description": "The complete collection of the classic animated adventures of Rhubarb and Custard."
       },
@@ -4912,7 +4912,7 @@
         "episode_runtime": null,
         "episodes": null,
         "image": null,
-        "description": "An orphaned girl discovers a hidden garden and begins to transform a lonely manor."
+        "description": "The 1993 adaptation: an orphaned girl discovers a hidden garden and begins to transform a lonely manor."
       },
       "JF": {
         "title": "Billy Elliot",
@@ -4960,12 +4960,13 @@
         "series": null,
         "series_position": null,
         "tags": [
+          "Episodes",
           "Classics"
         ],
         "producer": "BBC",
-        "running_time": 90,
-        "episode_runtime": null,
-        "episodes": null,
+        "running_time": 250,
+        "episode_runtime": 25,
+        "episodes": 10,
         "image": null,
         "description": "A television adaptation of Gerald Durrell's account of his family's life on Corfu."
       },
@@ -5100,9 +5101,9 @@
           "Classics"
         ],
         "producer": "Hanna-Barbera",
-        "running_time": 176,
-        "episode_runtime": 22,
-        "episodes": 8,
+        "running_time": 170,
+        "episode_runtime": 11,
+        "episodes": 16,
         "image": null,
         "description": "The mild-mannered Penrod Pooch becomes the masked crime-fighter Hong Kong Phooey."
       },
