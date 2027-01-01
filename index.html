@@ -187,6 +187,10 @@
       text-transform: capitalize;
       user-select: none;
     }
+    .runtime-filter-title {
+      display: block;
+      font-weight: 600;
+    }
     .filter-group summary::-webkit-details-marker {
       display: none;
     }
@@ -988,8 +992,7 @@
 
     function getEffectiveRuntimeMinutes(item) {
       if (useEpisodeLength && isEpisodeItem(item)) {
-        const epMins = getEpisodeRuntimeMinutes(item);
-        if (epMins !== null) return epMins;
+        return getEpisodeRuntimeMinutes(item);
       }
       return getFullRuntimeMinutes(item);
     }
@@ -1332,9 +1335,56 @@
       epLengthRow.appendChild(epLengthLabel);
       filterContainer.appendChild(epLengthRow);
 
+      const hasRunningTimeKey = items.some(item =>
+        Object.keys(item).some(key => {
+          const lowerKey = key.toLowerCase();
+          return lowerKey === 'running_time' || lowerKey === 'runningtime';
+        })
+      );
+
+      if (hasRunningTimeKey) {
+        const runtimeGroup = document.createElement('div');
+        runtimeGroup.className = 'filter-group';
+
+        const runtimeTitle = document.createElement('label');
+        runtimeTitle.className = 'runtime-filter-title';
+        runtimeTitle.htmlFor = 'runtime-max';
+        runtimeTitle.textContent = 'Max. running time';
+        runtimeGroup.appendChild(runtimeTitle);
+
+        const rangeDiv = document.createElement('div');
+        rangeDiv.className = 'range-inputs';
+
+        const maxSlider = document.createElement('input');
+        maxSlider.type = 'range';
+        maxSlider.id = 'runtime-max';
+        maxSlider.step = '1';
+        maxSlider.setAttribute('aria-label', 'Maximum running time in minutes');
+
+        const rangeLabels = document.createElement('div');
+        rangeLabels.className = 'runtime-range-labels';
+        const selectedLabel = document.createElement('output');
+        selectedLabel.id = 'runtime-max-value';
+        selectedLabel.htmlFor = 'runtime-max';
+
+        maxSlider.addEventListener('input', () => {
+          maxRuntime = Number(maxSlider.value) < Number(maxSlider.max)
+            ? Number(maxSlider.value)
+            : null;
+          isAllView = true;
+          applyFilters();
+        });
+
+        rangeLabels.appendChild(selectedLabel);
+        rangeDiv.appendChild(maxSlider);
+        rangeDiv.appendChild(rangeLabels);
+        runtimeGroup.appendChild(rangeDiv);
+        filterContainer.appendChild(runtimeGroup);
+        updateRuntimeSlider();
+      }
+
       // Discover all keys across all items
       const keyValueCounts = new Map();
-      let hasRunningTimeKey = null;
 
       items.forEach(item => {
         Object.keys(item).forEach(key => {
@@ -1342,7 +1392,6 @@
           if (excludedKeys.has(lowerKey)) return;
 
           if (lowerKey === 'running_time' || lowerKey === 'runningtime') {
-            hasRunningTimeKey = key;
             return;
           }
 
@@ -1432,46 +1481,6 @@
         details.appendChild(optionsDiv);
         filterContainer.appendChild(details);
       });
-
-      // Add maximum running time filter if running_time exists in the JSON (collapsed by default)
-      if (hasRunningTimeKey) {
-        const details = document.createElement('details');
-        details.className = 'filter-group';
-
-        const summary = document.createElement('summary');
-        summary.textContent = 'Max. running time (mins)';
-        details.appendChild(summary);
-
-        const rangeDiv = document.createElement('div');
-        rangeDiv.className = 'range-inputs';
-
-        const maxSlider = document.createElement('input');
-        maxSlider.type = 'range';
-        maxSlider.id = 'runtime-max';
-        maxSlider.step = '1';
-        maxSlider.setAttribute('aria-label', 'Maximum running time in minutes');
-
-        const rangeLabels = document.createElement('div');
-        rangeLabels.className = 'runtime-range-labels';
-        const selectedLabel = document.createElement('output');
-        selectedLabel.id = 'runtime-max-value';
-        selectedLabel.htmlFor = 'runtime-max';
-
-        maxSlider.addEventListener('input', () => {
-          maxRuntime = Number(maxSlider.value) < Number(maxSlider.max)
-            ? Number(maxSlider.value)
-            : null;
-          isAllView = true;
-          applyFilters();
-        });
-
-        rangeLabels.appendChild(selectedLabel);
-        rangeDiv.appendChild(maxSlider);
-        rangeDiv.appendChild(rangeLabels);
-        details.appendChild(rangeDiv);
-        filterContainer.appendChild(details);
-        updateRuntimeSlider();
-      }
     }
 
     function updateRuntimeSlider() {
