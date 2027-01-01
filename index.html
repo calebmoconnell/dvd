@@ -1824,7 +1824,7 @@
       if (resolvedImgSrc) {
         const img = document.createElement('img');
         img.alt = title;
-        img.addEventListener('error', () => img.replaceWith(createUnavailableTile(title)), { once: true });
+        img.addEventListener('error', () => img.replaceWith(createUnavailableTile(title, 'image unavailable')), { once: true });
         modalImage.replaceChildren(img);
         img.src = resolvedImgSrc;
       } else {
@@ -2000,7 +2000,7 @@
         img.loading = 'lazy';
         img.title = 'Click for details';
         img.addEventListener('error', () => {
-          const tile = createUnavailableTile(title);
+          const tile = createUnavailableTile(title, 'image unavailable');
           tile.title = 'Click for details';
           tile.addEventListener('click', showItemDetails);
           img.replaceWith(tile);
