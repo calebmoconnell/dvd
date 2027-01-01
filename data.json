@@ -1004,8 +1004,6 @@
         ],
         "location": "Big shelf",
         "condition": "U",
-        "series": "Marcella",
-        "series_position": 1,
         "tags": [
           "Episodes"
         ],
@@ -4284,8 +4282,6 @@
         ],
         "location": "Big shelf",
         "condition": "U",
-        "series": "Edge of Darkness",
-        "series_position": 1,
         "tags": [
           "Episodes",
           "Classics"
@@ -4305,8 +4301,6 @@
         ],
         "location": "Big shelf",
         "condition": "U",
-        "series": "The life and loves of a she-devil",
-        "series_position": 1,
         "tags": [
           "Episodes",
           "Classics"
@@ -4609,8 +4603,6 @@
         ],
         "location": "Big shelf",
         "condition": "U",
-        "series": "The Prisoner",
-        "series_position": null,
         "tags": [
           "Episodes",
           "Classics"
@@ -4669,8 +4661,8 @@
         ],
         "location": "Big shelf",
         "condition": "U",
-        "series": "The Lion King",
-        "series_position": 1,
+        "series": "Disney Classics",
+        "series_position": 4,
         "tags": [
           "animated"
         ],
@@ -4766,8 +4758,8 @@
         ],
         "location": "Big shelf",
         "condition": "U",
-        "series": "Beauty and the Beast",
-        "series_position": 1,
+        "series": "Disney Classics",
+        "series_position": 3,
         "tags": [
           "animated",
           "Classics"
@@ -5093,8 +5085,8 @@
         ],
         "location": "Big shelf",
         "condition": "U",
-        "series": "Hong Kong Phooey",
-        "series_position": 1,
+        "series": "Hanna-Barbera",
+        "series_position": 40,
         "tags": [
           "Episodes",
           "animated",
