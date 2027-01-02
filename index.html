@@ -825,6 +825,7 @@
     let isAllView = false;
     // Current sort mode ('az', 'za', 'rt_asc', 'rt_desc', 'series_position')
     let currentSort = 'az';
+    let hasExplicitSort = false;
     // Maps discovered JSON keys -> URL param aliases (and vice versa)
     let keyToUrlParam = {};
     let urlParamToKey = {};
@@ -1486,6 +1487,10 @@
             }
             if (checkbox.checked) {
               activeFilters[key].add(val);
+              if (isSeriesFilterKey(key) && currentSort === 'az' && !hasExplicitSort) {
+                currentSort = 'series_position';
+                sortSelect.value = 'series_position';
+              }
             } else {
               activeFilters[key].delete(val);
               if (activeFilters[key].size === 0) {
@@ -1586,13 +1591,16 @@
       return isAllView || hasSpecificFilterCriteria();
     }
 
-    function updateSeriesSortVisibility() {
+    function isSeriesFilterKey(key) {
       const seriesKey = urlParamToKey['s'];
+      return seriesKey
+        ? key === seriesKey
+        : key.toLowerCase().replace(/[_-]/g, '') === 'series';
+    }
+
+    function updateSeriesSortVisibility() {
       const viewingSeries = Object.entries(activeFilters).some(([key, values]) => {
-        const isSeriesKey = seriesKey
-          ? key === seriesKey
-          : key.toLowerCase().replace(/[_-]/g, '') === 'series';
-        return isSeriesKey && values && values.size > 0;
+        return isSeriesFilterKey(key) && values && values.size > 0;
       });
       const seriesPositionOption = document.getElementById('series-position-option');
 
@@ -1602,6 +1610,7 @@
       if (!viewingSeries && currentSort === 'series_position') {
         currentSort = 'az';
         sortSelect.value = 'az';
+        hasExplicitSort = false;
       }
     }
 
@@ -1665,6 +1674,7 @@
       isAllView = false;
       searchInput.value = '';
       currentSort = 'az';
+      hasExplicitSort = false;
       sortSelect.value = 'az';
 
       filterContainer.querySelectorAll('input[type="checkbox"]').forEach(cb => {
@@ -1731,6 +1741,7 @@
           if (VALID_SORT_MODES.has(normalizedSort)) {
             currentSort = normalizedSort;
             sortSelect.value = normalizedSort;
+            hasExplicitSort = true;
           }
           return;
         }
@@ -1770,6 +1781,14 @@
           updateRuntimeSlider();
         }
       });
+
+      const viewingSeries = Object.entries(activeFilters).some(([key, values]) =>
+        isSeriesFilterKey(key) && values.size > 0
+      );
+      if (viewingSeries && !hasExplicitSort && currentSort === 'az') {
+        currentSort = 'series_position';
+        sortSelect.value = 'series_position';
+      }
     }
 
     // Navigate to a specific series filter view sorted by series_position
@@ -2139,6 +2158,7 @@
 
     sortSelect.addEventListener('change', () => {
       currentSort = sortSelect.value;
+      hasExplicitSort = true;
       isAllView = true;
       applyFilters(true);
     });
